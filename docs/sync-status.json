@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-28T19:00:11.436608+00:00",
-  "status": "PUBLICATION PREPARED; inspect commit for remote result",
+  "checked_utc": "2026-11-28T19:05:05Z",
+  "status": "Published and verified: main points to 225f7a2d3b123471c56987175b5c77f9dad2800d; the complete recursive file tree and packaged x64 build blob match local Git object hashes. All 543 editor source dependencies are unchanged, so no rebuild was needed. SFM compatibility remains incomplete and experimental.",
   "repository": "wigwoo1/SFM1-64-Bit"
 }
