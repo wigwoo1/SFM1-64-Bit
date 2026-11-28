@@ -2,6 +2,7 @@
 #include "source_phy_point_support_binding_candidate.h"
 #include "source_physics_hull_ray_preparation_candidate.h"
 #include "source_physics_leaf_candidate.h"
+#include "source_phy_aabb_candidate.h"
 struct SourcePhysicsHullTraceStatisticsCandidate {
     std::array<uint32_t,5> outcomes{};
     uint32_t packedSearches=0,walkSearches=0;
@@ -20,6 +21,9 @@ public:
         for(const auto& node:geometry.collisionTrees[0])if(!node.raw[0]){if(node.ledge>=seen.size()||seen[node.ledge])throw std::runtime_error("hull trace ledge mapping");seen[node.ledge]=true;}
         for(bool present:seen)if(!present)throw std::runtime_error("hull trace unreachable ledge");
         metadata=sourcePhysicsSupportMetadataTableCandidate(geometry.solids[0]);
+    }
+    std::array<float,6> bounds(const std::array<float,3>& origin,const std::array<float,3>& angles)const{
+        return sourcePhyAabbCandidate(geometry,metadata,origin,angles);
     }
     SourcePhysicsSearchTraceCandidate traceHull(const SourceServerHullRayCandidate& ray,
         const std::array<float,3>& origin,const std::array<float,3>& angles,uint32_t mask,

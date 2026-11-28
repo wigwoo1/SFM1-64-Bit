@@ -603,3 +603,65 @@ Private images/assets/disassembly/receipts remain excluded from publication.
 ## Available hull asset ownership checked (2026-11-28)
 
 An available-only immutable MDL/PHY hull asset owner now retains checked studio contents, a shared one-solid hull shape and its source path. The derived owned x64 probe matched 103,771 saved queries twice against the accepted original-engine traces, dispatch records and contents callbacks. Caller-lifetime and rejection checks passed. This is compatibility research, not map asset discovery or editor integration: real BSP static-prop population, cache policy and partition registration remain unverified. The current editor build is unchanged. Private inputs and receipts stay local.
+
+
+## Retained hull registration bounds checked (2026-11-28)
+
+Hull shapes now expose bounds through the existing checked geometry helper. Fresh original x86 and owned x64 programs, each repeated twice, match 20,786 poses across 61 supported models, including 778 registration poses. Bounds safety checks pass; a rebuilt owned x64 studio probe also matches all 103,771 saved native traces, events and contents streams twice. The original trace executable was not rerun for that replay.
+
+This removes a hull registration prerequisite. Actual BSP population, unavailable collision state, registration and full partition/world/prop composition remain separate gates. The editor package is unchanged. Original binaries, assets and private evidence stay local.
+
+
+## Prepared BSP hull population checked (2026-11-28)
+
+An immutable hull snapshot now reads actual benchmark prop poses/model ordinals and retains explicitly supplied available hull assets. It computes physical registration bounds and delegates ordered queries to the verified hull partition. Fresh original registration (3,859cases, twice) and partition comparisons match the485-prop/145registered benchmark. All2,648hull queries, repeated twice for both missing/empty cache fixtures, match full ordered lists and stored bounds/masks. Ownership/identity rejection checks pass, and unsupported solid2 rejects before query output. All three builds have zero warnings.
+
+Cache states remain explicit completed host fixtures; the helper does not equate loose-file absence with native cache absence or implement general archive lookup. Original registration and full partition run in separate reference processes. Combined world/prop collision, material binding, dynamics, spawn and editor integration remain unverified. The current editor package is unchanged; private original inputs/records stay local.
+
+
+## Registered prop hull contact binding checked (2026-11-28)
+
+Registry-backed hull clipping now retains the registered asset and uses each actual BSP prop pose/reference handle. Fresh original x86 and owned x64 programs, each repeated twice, match26,100queries over145registered props/38models: complete92-byte traces, dispatch/hit records and contents callback streams. Cases include stationary and player hulls, explicit swept zero-delta and far misses.142props produce contacts in this corpus; no exhaustive coverage is claimed. Both builds have zero warnings, and invalid/disabled identity requests reject before callbacks.
+
+Cache/model/surface/world services remain explicit fixture inputs. This gate verifies individual prop contacts; it does not perform broadphase/world/outer merging, production lookup, spawn or editor acceptance. The current editor package remains unchanged, and original binaries/assets/private records stay excluded from publication.
+
+
+## Prepared world and registered prop hull tracing checked (2026-11-28)
+
+A new derived fixture connects actual benchmark prop poses/retained hull assets to the original spatial partition and prepared brush/displacement world traces. Fresh native x86 and owned x64 programs, each repeated twice, match19,264profile/case combinations in modes0/3: complete92-byte final traces, shortened rays, ordered resolution/filter/clip events, per-prop contacts and registration records. Props win552cases and the world wins9,180. Both builds have zero warnings. The original generic partition pool-release executes normally; the declared world work-pool/cache/material services remain supplied.
+
+This verifies prepared collision composition. Native whole-engine startup, general resource/cache discovery, production material IDs, dynamics/server filters, measured spawn and editor acceptance remain incomplete. Wiring currently resides in research fixtures and needs a bounded reusable x64 adapter extraction. The current editor package is unchanged. Original binaries/assets, private permutation data and records remain excluded from publication.
+
+
+### Registered static-hull trace adapter (2026-11-28)
+
+Added a synchronous x64 adapter that composes the existing prepared-world trace, registered static-prop hull scene, and hull clip service while preserving candidate order, mode policy, and the outer 1024-item cap. The derived isolated x64 replay matched five pinned earlier native-x86 streams in two profiles and two repeats with zero compiler warnings. This remains a controlled fixture gate; production surface resolution, live asset discovery, dynamic entities, and editor integration are incomplete. No original game files or benchmark assets are included in the publication snapshot.
+
+
+### Configured material surface names in hull traces (2026-11-28)
+
+A new isolated comparison connects the existing configured loose-file material resolver to registered static-hull tracing. Owned resolution of 79 model/bone surface records matches pinned original parser evidence. Fresh original x86 world/partition/studio/physics execution and owned x64 geometry agree on five output streams for 19,264 profile/query combinations, twice per architecture, with zero build warnings. Original x86 clipping receives explicitly supplied parser-derived prop surface IDs. Cache completion, prepared-world services and world identity remain test inputs; live resource discovery and benchmark spawn/editor acceptance remain incomplete. The editor package is unchanged. Private reference binaries, data and receipts remain excluded from publication.
+
+
+### Measured benchmark spawn contacts (2026-11-28)
+
+New isolated probes evaluate all four actual map spawn origins with the installed standing hull and500-unit downward trace. Fresh original x86 collision routines and owned x64 geometry match in both face modes and repeated runs, with zero warnings. All eight mode/origin cases hit the world without starting solid. This gate verifies contacts only: actual spawn selection, server filter wrapper, placement/setter composition, dynamic entities and editor behavior remain incomplete. No editor build changed; private game data and native evidence remain excluded from publication.
+
+
+### Placement composed with live collision queries (2026-11-28)
+
+New isolated tests execute original placement and server trace-wrapper routines, forwarding their live requests to original collision geometry in a child test process. Independent owned placement and collision execute x64. Four supplied benchmark spawn origins in both face modes match on full traces, requested positions and setter/reset order, twice per architecture; all four programs build with zero warnings. Native ray padding is preserved in execution and normalized only in semantic comparison. This remains static geometry with supplied spawn/cache/world services and observed setters; live team selection, dynamic actors, full world-material resolution and editor acceptance remain incomplete. No editor package changed; private original data and reference artifacts stay excluded.
+
+
+### Effective world material table in combined hull traces (2026-11-28)
+
+New isolated tests compose the checked BSP collision surface table with registered hull traces. Eight supplied effective-material scenarios match native collision geometry and owned x64 results in both trace profiles and repeated runs, with zero warnings. Full geometry remains unchanged while intended surface properties vary; unknown names and secondary displacement properties are exercised on actual contacts. Original geometry uses pinned earlier original surface-policy output; owned tables are independently built from supplied parameter inputs. Automatic material-file/shader resolution remains incomplete. No editor package changed; private inputs and original reference artifacts remain excluded.
+
+
+### World material files and initialized collision fields (2026-11-28)
+
+The actual87world materials, including a packed patch, now pass original-versus-owned file/patch loading, complete parameter initialization and collision string-field comparisons. Three additional controls cover primary/secondary fields, authored empty leaves and patch behavior. Both declared HDR/LDR profiles pass twice with zero build warnings. A new adapter snapshots string-valued collision fields from initialized material state; failed/error materials and generic non-string fields remain outside its scope. Full world-trace integration with these file-derived outputs is the next step. Explicit mount/profile services remain bounded inputs; no full material lifecycle, live startup or editor completion claim. Private reference data remain excluded; editor package unchanged.
+
+### Real world material trace wiring (2026-11-28)
+
+The actual 87 benchmark world-material files and initialized collision strings now feed the combined original-versus-owned static hull trace gate. The original x86 surface-policy probe receives fields from the original material pipeline, while owned x64 table construction receives the separate owned pipeline output. Fresh x86/x64 trace builds pass in native modes 0 and 3, across both material profiles and two repeats per architecture; complete trace/event/ray/leaf/registration streams match. Material contact IDs and hit counts were extracted from the verified outputs. This remains a bounded test adapter using explicit native services and accepted RX fragments; full engine startup, dynamic content, editor integration and complete SFM compatibility remain unverified. No editor build was needed and no proprietary test data is included here.

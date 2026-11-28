@@ -34,7 +34,7 @@
       "size": 4462
     },
     "docs/sync-status.json": {
-      "sha256": "12923572ef241a5df335439568cc2416e689d446c27fd90160a298bc10fa6836",
+      "sha256": "45478350e78c0c2f85536b6a2340a5c322b5c6d60a17848de8994193e5266a97",
       "size": 165
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
@@ -42,8 +42,8 @@
       "size": 1351033
     },
     "publication/README.md": {
-      "sha256": "eaffe7649489f7b9cc329d45501c76bef0ece539504d885246b27fa7623b76e2",
-      "size": 45926
+      "sha256": "2fc9df2bdb3ca50e30daad481508822abffe39d2d40d0c28177370ad8ebb4c88",
+      "size": 55406
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -108,6 +108,10 @@
     "work/analyze_empty_dags.cpp": {
       "sha256": "e74f5802933aede04a8ef4af6adb2943a5fd4842de606ff65ef95c8da3a4bb4d",
       "size": 4979
+    },
+    "work/analyze_world_hull_actual_material_contacts.py": {
+      "sha256": "1d770122f886b1ede818f0f4f7595c5cdf2d2690160039f750f1a80674f5abe9",
+      "size": 4128
     },
     "work/anchored_document_time_candidate.h": {
       "sha256": "99901432559e13fb998aab75224d98138745925a4ea99bf0e73555cb4e32aad4",
@@ -2665,6 +2669,10 @@
       "sha256": "1d20a363787b663f5df58019ce6cd1f260ac69595a21351ecac5a9955676d8ec",
       "size": 465
     },
+    "work/build_live_spawn_placement_composition.cmd": {
+      "sha256": "94b852b7a5963746d93fdf3d4ec76f5853fd10572a77230416ff0dbf272cbfca",
+      "size": 1720
+    },
     "work/build_loose_collision_scene.cmd": {
       "sha256": "282aca2a127877e1f39074ef93e7578c90b162d18f8f9257ea87a9514856f687",
       "size": 2148
@@ -3232,6 +3240,10 @@
     "work/build_mdl_flex_rules_test.cmd": {
       "sha256": "effd0ab1f3f1c78fcf994ebfbb230a87ed1e3d59752d788293824dd220ed7ca4",
       "size": 509
+    },
+    "work/build_measured_spawn_hull_contacts.cmd": {
+      "sha256": "ed756f54ccb667c649feee4c6edcdd62b391fea843905b8955829cbf2fc53a23",
+      "size": 1148
     },
     "work/build_mesh_flex_decoder_test.cmd": {
       "sha256": "164788cdd5fc2884f09c53c6a03d05ee48b304072d40f6d729895a213433af53",
@@ -4149,6 +4161,10 @@
       "sha256": "29deb24f88adbe486f0d1eb2fef067447faea471febc1af5e26f73249329cd31",
       "size": 346
     },
+    "work/build_owned_hull_asset_bounds.cmd": {
+      "sha256": "4304f40353eefdf1224acb73d0c53594031fe92b781dfdcbb92475ab2ae8be5d",
+      "size": 1668
+    },
     "work/build_owned_keyvalues_cleanup.cmd": {
       "sha256": "b39449d250d3016d22ebabf94ecfc9a4ea2c6b3e81a11f92df0a0c8ed82df62c",
       "size": 470
@@ -4669,6 +4685,14 @@
       "sha256": "4129f889e91f55546071bf1a666d1fad0b142069c8167e9fca64f9e99ff9f16f",
       "size": 396
     },
+    "work/build_registered_hull_resolved_surfaces.cmd": {
+      "sha256": "04a946e25929e5928e06f979c90afa3161638bc633e84168f2c87c6771e83c3a",
+      "size": 1178
+    },
+    "work/build_registered_hull_trace_services_x64.cmd": {
+      "sha256": "7ac37b8906e1be9a7eea66190ce13957f434ec02b370a7a5ff23d4035131d8ff",
+      "size": 693
+    },
     "work/build_registered_operator_build_tests.cmd": {
       "sha256": "07e90dde87b914a0be5d150aaeb4aa2a2493a327f7f291daee428ff963a52ef1",
       "size": 388
@@ -4684,6 +4708,10 @@
     "work/build_registered_session_operations_tests.cmd": {
       "sha256": "44f2cad0ef73f980a59d0389c3895daecdadb42a5016ee592a89aa833a270ffe",
       "size": 400
+    },
+    "work/build_registered_static_prop_hull_clip.cmd": {
+      "sha256": "60a817865d402b674122e51b6151cb580480a90005ac7c936b6ebacdfa6ed4d4",
+      "size": 1111
     },
     "work/build_reload_playback_rate_test.cmd": {
       "sha256": "0be4063a6e72781749ac853dc8d3c78f93227b463854cd993f375cb4df95847e",
@@ -5616,6 +5644,10 @@
     "work/build_static_prop_binding.cmd": {
       "sha256": "d138d29d6240e8e031ffe06eb4fe59fd4081a1a30633ee54dd3cd0b428d91588",
       "size": 1143
+    },
+    "work/build_static_prop_hull_spatial.cmd": {
+      "sha256": "71519c54162e56af9cb459f2b48eb21066b792bdb01b45f0c20b88b4ac25c032",
+      "size": 1393
     },
     "work/build_static_prop_partition_registration.cmd": {
       "sha256": "1e55277922ab04193bcee087c2c2e190a61258ad51c2383dea5538802d50ace5",
@@ -7033,13 +7065,29 @@
       "sha256": "32acd547d0f661d0a2ae573ca890dcc43430ecaa00e368408814b01295abc613",
       "size": 1154
     },
+    "work/build_world_engine_registered_hull.cmd": {
+      "sha256": "54f224c5aca5e9cb7512953df1a6f9ab3e18c24aefa46cccaad76f2d0b73e63b",
+      "size": 1148
+    },
     "work/build_world_engine_swept_hull.cmd": {
       "sha256": "0aa4293b4c5da6d6067c0b973237c342f00b7bce8c4f6d8a8cd4d9a03ed3281e",
       "size": 982
     },
+    "work/build_world_hull_actual_material_trace.cmd": {
+      "sha256": "0fba98775837165d46c424f04d48cdea01c4fcf0423bf0b530e85e2641479d97",
+      "size": 1156
+    },
+    "work/build_world_hull_effective_materials.cmd": {
+      "sha256": "276603c9c6d7ad5a39a8f42f1071f0cbc9ca04ae41bcfe7cf6d3e6afe77fe52d",
+      "size": 1160
+    },
     "work/build_world_light_entity_filter.cmd": {
       "sha256": "edafe79486c9445fd2243eba52e89d9f4d7dd2bd4e34ff7d37b74042e95ae12a",
       "size": 1155
+    },
+    "work/build_world_material_file_parameters.cmd": {
+      "sha256": "15b059d9047c1eada3d1f83fe24a377bb1e696d3f049ebda0fb1e4178dce82a9",
+      "size": 1925
     },
     "work/build_world_physics_bridge_corpora.cmd": {
       "sha256": "e8bf16ae93ac27beb43b378706d795fecb96f7e6d7b9daa1cdce9ebec534405b",
@@ -8416,6 +8464,46 @@
     "work/dependencies/vulkan-headers-6802bb4733b6/Vulkan-Headers-6802bb4733b63ed5efd3adb308a6c885ef180ea1/include/vulkan/vulkan_xlib_xrandr.h": {
       "sha256": "188233d112d812cca1777cfa6c1585073f1f2b033fa08b2f11c8d0757fcc232e",
       "size": 1504
+    },
+    "work/derive_live_spawn_placement_composition.py": {
+      "sha256": "5aad8532e2968da04bd8c165f32727301335efd419b0d3712c21daee6550fd92",
+      "size": 10815
+    },
+    "work/derive_measured_spawn_hull_contacts.py": {
+      "sha256": "cccbd1d9677d674d1d294839806623e567050769f5a9d629c536bcdca05bd39d",
+      "size": 2063
+    },
+    "work/derive_registered_hull_resolved_surfaces.py": {
+      "sha256": "426bf5eb9fa438259de0107410164fc55c3892c08b5b66b3badfe3d209255788",
+      "size": 3739
+    },
+    "work/derive_registered_hull_trace_services.py": {
+      "sha256": "18027382bfd194f140a6444a099eb4c91b51bca6ac510f9356895fa2b2a8abfb",
+      "size": 9863
+    },
+    "work/derive_verify_measured_spawn_hull_contacts.py": {
+      "sha256": "43b4172944edf080dea9fb1b2b39304707d6a22b8c5aaee725dc67742ab45d48",
+      "size": 5385
+    },
+    "work/derive_verify_registered_hull_resolved_surfaces.py": {
+      "sha256": "0f0ed77284e822a250809ee2890e01808cc564fb17de196155a263bf1adab4ae",
+      "size": 4915
+    },
+    "work/derive_verify_world_hull_effective_materials.py": {
+      "sha256": "64d67a2db0dff19fa8574eaf445e4ef2363bec9b94677fbfc8cbdd7688a2f5b1",
+      "size": 5213
+    },
+    "work/derive_world_hull_actual_material_trace.py": {
+      "sha256": "75b51965c308286db38f3f7c6b1342aa2782f8c83a0754aed40c965f88a6e4c1",
+      "size": 2179
+    },
+    "work/derive_world_hull_effective_materials.py": {
+      "sha256": "1f7e37f6266a137e4228f0e4525c20d6594dd3b7e35f5aaca20a3f66d6e35106",
+      "size": 1602
+    },
+    "work/derive_world_material_file_parameters.py": {
+      "sha256": "1452770e4535989f5410c2a18af71f65fbde3d35947f50d1134ec149570749c8",
+      "size": 3923
     },
     "work/device_event_query_native_init.h": {
       "sha256": "3971127ae8c743e55c73a858eaf750275b8d8eb06f78e8f21cd9477c514ad097",
@@ -13337,6 +13425,14 @@
       "sha256": "bf1411d4b657231cd5cbc9800a8b3b2e3c25137dddd4f5b2c08d710a1b30259f",
       "size": 8191
     },
+    "work/probe_live_spawn_collision_child.cpp": {
+      "sha256": "040e2f00911f860ddbf869ea269f02d327678e40b18ffa80216a8b463b5d29be",
+      "size": 27247
+    },
+    "work/probe_live_spawn_placement_composition.cpp": {
+      "sha256": "c9ae285f61893de1da41df2f0ab1006b31c10db11e2e2e22c6095659326d01f2",
+      "size": 13064
+    },
     "work/probe_loose_collision_scene.cpp": {
       "sha256": "31952305d1323a398c1bd7df31ec4f4cbcb91e7dc2edf8eeb9727d98b7a89f95",
       "size": 2614
@@ -13804,6 +13900,10 @@
     "work/probe_matrix_orientation.cpp": {
       "sha256": "e3e037552133efc98f710c697b5a598e42b71bea6008e4d4044c871ccae3b434",
       "size": 4819
+    },
+    "work/probe_measured_spawn_hull_contacts.cpp": {
+      "sha256": "bec4a49794ca026080c3de77a7042fbb64213e7eb8fee0e89df4fc04dd3a4a0a",
+      "size": 26861
     },
     "work/probe_metadata_queue.cpp": {
       "sha256": "2efb7391ae7dab7114e7fd87100b3d3c6cffff1845660b84bc5aaf746b194c03",
@@ -14449,6 +14549,10 @@
       "sha256": "205340425d2381f42b2aa03ead84be2b88562363a43c85adf06a3a8a3a483ba0",
       "size": 1567
     },
+    "work/probe_owned_hull_asset_bounds.cpp": {
+      "sha256": "a8efd79f394e531f26f99973774b3f3a56e3e709fb2575033a4bf2eedd437aca",
+      "size": 4088
+    },
     "work/probe_owned_phy_compact_geometry.cpp": {
       "sha256": "2a29f0ee70baf78ba4cf4d369aeb0bce53f278892157cfba06474d483611d893",
       "size": 1535
@@ -14705,6 +14809,18 @@
       "sha256": "5311da8265ed34ac712e6fc2acb30c2ddf97963e37704bbc6beb996f07ac41cc",
       "size": 10301
     },
+    "work/probe_registered_hull_resolved_surfaces.cpp": {
+      "sha256": "c243a83644ecfa4a0c71a30580b3f9cf8558490c8e9ab00a2cf571d747bd5f4e",
+      "size": 28517
+    },
+    "work/probe_registered_hull_trace_services.cpp": {
+      "sha256": "597952a7c659a6182cfca660bffb9e67838c6edfc5efc9bbc1cf580d865c225a",
+      "size": 30202
+    },
+    "work/probe_registered_static_prop_hull_clip.cpp": {
+      "sha256": "ac35b3558469c99d7457611581c340def32401ba9c92d26e9f43a365c3744d70",
+      "size": 3017
+    },
     "work/probe_retained_model_texture_gpu_x64.cpp": {
       "sha256": "73cdc7c095b199c02c7b4d91e90019c6e4e18560fce59b2619d0a5bcb78a683a",
       "size": 14332
@@ -14884,6 +15000,10 @@
     "work/probe_static_prop_binding.cpp": {
       "sha256": "e69866e2f3b78a9f9dfe726ce38ad6aade8370ce37b89b3356face5813eb0bdb",
       "size": 8216
+    },
+    "work/probe_static_prop_hull_spatial.cpp": {
+      "sha256": "7b82be79b7de7b60d7c1c9930c8258957929831863149c769da372d13c12f8da",
+      "size": 6310
     },
     "work/probe_static_prop_partition_registration_native.cpp": {
       "sha256": "600e8945c0d3153a29fe25837e02ef16ed1746851755af32ec6a5994660ce670",
@@ -15253,13 +15373,33 @@
       "sha256": "204ba999ab9b61c235d1bf1ada61e5f2cd8ef94b4bdc7cf7f11fb72db57a6ef1",
       "size": 28058
     },
+    "work/probe_world_engine_registered_hull.cpp": {
+      "sha256": "df65ffdc371f2134c752c47d531274bb7f6c56c20a3f87a9e633913b9e753c26",
+      "size": 28424
+    },
     "work/probe_world_engine_swept_hull.cpp": {
       "sha256": "2f873c756a3a8e7e8cda69db849a8c3b0d524902ca20fb40fd4ee14eeeab1c7a",
       "size": 27407
     },
+    "work/probe_world_hull_actual_material_trace.cpp": {
+      "sha256": "16be2d9c67edd5c58b7420bab8c140bb5da4ee9bb579804dc3989ad73f438c75",
+      "size": 28728
+    },
+    "work/probe_world_hull_effective_materials.cpp": {
+      "sha256": "3596c439243b41217ac925d9abe6f71ec8e143dc7859b2910956f097a468970a",
+      "size": 28911
+    },
     "work/probe_world_light_entity_filter.cpp": {
       "sha256": "1609d6c4454a84a17461fe1198d9cb7bb2bdbdf0c62fc5da5e07f34a683711ee",
       "size": 5960
+    },
+    "work/probe_world_material_file_parameters.cpp": {
+      "sha256": "c1968689a270944260b03304db8195df3fdc08f51bcc94627914dc265d90e092",
+      "size": 9575
+    },
+    "work/probe_world_material_parameters_native.cpp": {
+      "sha256": "f573c25996595c1744c31bced5571a1e8bc785fe578bd6ee7245b6f34dbf916c",
+      "size": 14537
     },
     "work/probe_world_physics_stationary_hull.cpp": {
       "sha256": "107d271e13373c4e2cf9dc02cd61226b9f241a8f3a3d0b80e14a86e74aa5f350",
@@ -17765,6 +17905,10 @@
       "sha256": "9e32ca96f91515f296b0b133737ab5aed30384a7080ddac8be531b1347c33192",
       "size": 1080
     },
+    "work/registered_hull_scene_test_fixture.h": {
+      "sha256": "b26c7cf19b1645697b1180da62ac6d79630b7a50abba9ae6a04c59e190834632",
+      "size": 1716
+    },
     "work/registered_operator_build.h": {
       "sha256": "c3d1b46c6db96168bd245e76c8ba68db627415d2d10ea402ed9fc17d93ec8e88",
       "size": 1399
@@ -19458,8 +19602,8 @@
       "size": 7289
     },
     "work/source_phy_hull_trace_candidate.h": {
-      "sha256": "d66f1a1774a51d12932cd778aea865ae7cbfec12000db4bb367156ca23596d1a",
-      "size": 4521
+      "sha256": "c568a7235ea240071756f3531d6d9050663547bcf423e53f759f2ab53a75208e",
+      "size": 4744
     },
     "work/source_phy_point_support_binding_candidate.h": {
       "sha256": "c172f1d86a307c8e1379c7922adfe8e725479711221ed1ce613ad130529177c7",
@@ -19573,6 +19717,14 @@
       "sha256": "40a8348183a16ac618a0ddd293acb61bc8ea5134097d3ea7a8e425a8177e1098",
       "size": 2343
     },
+    "work/source_registered_static_hull_trace_candidate.h": {
+      "sha256": "26f57043e00951ea8f1d55353ef7be043dc841ee9b9450eb24c8cf98524c6ac7",
+      "size": 3706
+    },
+    "work/source_registered_static_prop_hull_clip_candidate.h": {
+      "sha256": "72d637e17c44d30e04cf2bee4d16430b806fb874cbedaba918d1e0241fc73dd0",
+      "size": 1949
+    },
     "work/source_render_sample_accumulation_candidate.h": {
       "sha256": "86c1b8faf0fc37ef87b145ffcd37a8c32a95bbaa2267170b659cc54c1af8f28a",
       "size": 396
@@ -19644,6 +19796,10 @@
     "work/source_spatial_point_ray_adapter_candidate.h": {
       "sha256": "a953bfb89e3fc3a46b3f5252fbb1a06f10a776e082c6b490c7aaeb3fb42d6c05",
       "size": 577
+    },
+    "work/source_static_prop_hull_spatial_candidate.h": {
+      "sha256": "10a2f70adf7b23b1a37948534269801f29b7ae9533a7206f3ac79d996444c7a2",
+      "size": 5101
     },
     "work/source_static_prop_point_registry_candidate.h": {
       "sha256": "2af39df5db8413f6f4c10a0bbeafdbfd34bda79e462843f531422b73e5906eda",
@@ -19756,6 +19912,10 @@
     "work/source_vertex_local_light_candidate.h": {
       "sha256": "7c5b03be29767bb2bb44a3feed5cbfc71dc051eecf4ed37d5be9925822f6162e",
       "size": 2281
+    },
+    "work/source_world_collision_material_parameters_candidate.h": {
+      "sha256": "7a95ad89e1150f80f0db04f0c8bf6120e0c1cd203f40e761cc6ca6fadf095a36",
+      "size": 1940
     },
     "work/source_world_light_entity_filter_candidate.h": {
       "sha256": "24b62d55e29af1fd556d6fb483bad225a20634e5393c580b9f62c690206eb3dc",
@@ -22264,6 +22424,10 @@
     "work/test_hierarchy_typed_play_x64.cpp": {
       "sha256": "2642196f9285d7b8afd6c69de13256067b8a76e2c85b6031e10ee7dbcfe79c38",
       "size": 2712
+    },
+    "work/test_hull_asset_bounds.cpp": {
+      "sha256": "2436556f0ea4926b4886097579e4ac9d2f6f86740eea625507e3cd827d0f0203",
+      "size": 2760
     },
     "work/test_ifm_animated_bounds.cpp": {
       "sha256": "5152d03a05c6ac08184ccb905be25fd8b58105fbb99b22a231419facb949be1c",
@@ -26833,6 +26997,10 @@
       "sha256": "96d5082d12821533f9dafa3d232725b5400d6ee040fa7b152db650aa8b6f19ec",
       "size": 974
     },
+    "work/verify_live_spawn_placement_composition.py": {
+      "sha256": "e1adf864ed4f935950c074234c9482271604ccd3f33cedb6899c4f3e0421c8f2",
+      "size": 10787
+    },
     "work/verify_live_tick_grid.py": {
       "sha256": "fe03a12394efacc6262a4ef16aac6a0fa8468035c581a6effd554a53bf8dc386",
       "size": 1617
@@ -27321,6 +27489,10 @@
       "sha256": "f42315d18ba210d627e24c0f7c8f5ea093df45ef5ce8992d780a27a1870c3056",
       "size": 5864
     },
+    "work/verify_measured_spawn_hull_contacts.py": {
+      "sha256": "e76d6fe053697a7393d55f4c9439ae09184d663d59e9ab0c3b353662cca2b490",
+      "size": 15339
+    },
     "work/verify_metadata_queue.py": {
       "sha256": "a08945e9ec5aed2f0128b68aab4baf18b12b68edf3b610de0f0bdce0aacf05fb",
       "size": 1294
@@ -27561,6 +27733,10 @@
       "sha256": "e91633cbb779db615b83d99c9187ae016715c9c7cf45610f8881a3155d7ce626",
       "size": 1545
     },
+    "work/verify_owned_hull_asset_bounds.py": {
+      "sha256": "e1b73bbd4a1d47dff59bf73a9aa95f1f163cc229eddc6a3a085943e2eb46b446",
+      "size": 8937
+    },
     "work/verify_owned_optimized_box.py": {
       "sha256": "fdd31fe0eadf875696f6e93c76bf02f8645ccc079df6f14cbb55830370c433c5",
       "size": 2324
@@ -27784,6 +27960,18 @@
     "work/verify_reference_lighting_policy.py": {
       "sha256": "9a90e8e04be1f34cf028f81aa1be828ed71c94ce0eeb82f443c913cf5dd0f8a8",
       "size": 7805
+    },
+    "work/verify_registered_hull_resolved_surfaces.py": {
+      "sha256": "4f88575847e73ba80e34153e5783489b6e4a44a7b3035e3b9715ace00e0ae222",
+      "size": 12154
+    },
+    "work/verify_registered_hull_trace_services.py": {
+      "sha256": "79a324429416d3f151fea418a6040685403deb3ebcb685d32b9c8275bcca4076",
+      "size": 12461
+    },
+    "work/verify_registered_static_prop_hull_clip.py": {
+      "sha256": "62cdcae62e86c405acec03992bea391d644e412711b7c06a047d6264ea7b32be",
+      "size": 10787
     },
     "work/verify_reload_playback_rate_gpu.py": {
       "sha256": "098921c8884bf1cde718b41d9a2e5bbc1e734511c32b1c4a2d4521d8dca2da8d",
@@ -28240,6 +28428,10 @@
     "work/verify_static_prop_binding.py": {
       "sha256": "a53a820fc0b3c99faa8be597f1b745e5e6b64f4871593d033e27123e92bdc5c7",
       "size": 8712
+    },
+    "work/verify_static_prop_hull_spatial.py": {
+      "sha256": "4d618078fb7926ce82988842519db142fcd1da29ed6fc8c5445a5ffc1800e31e",
+      "size": 11416
     },
     "work/verify_static_prop_partition_registration.py": {
       "sha256": "61adcdabe35f2b8c18ed91df813713fb78cbb693d0a7bd9d5b8aed13d8d16974",
@@ -28741,13 +28933,33 @@
       "sha256": "ac48a5a456b6a822426af09c5da164027e844287282701b91811451c65f75597",
       "size": 15340
     },
+    "work/verify_world_engine_registered_hull.py": {
+      "sha256": "77df93aa173690904d87ee04c8cfda888418a1e544de514966042210f123cacd",
+      "size": 8853
+    },
     "work/verify_world_engine_swept_hull.py": {
       "sha256": "6f36d314405de9ff2a3d1b4a3cc555a431db09c1712b5e1efd7a22581717f669",
       "size": 11391
     },
+    "work/verify_world_hull_actual_material_trace.py": {
+      "sha256": "334ae192ab660e343e09274acd7a2ea65b1379e18f618b24fc884d37db9e6c1b",
+      "size": 16043
+    },
+    "work/verify_world_hull_actual_material_trace_generated.py": {
+      "sha256": "9d87736b835507c1b9fe66ec5ae6cd76cd369f4ff942376ca12e5fe83f7b2ae8",
+      "size": 18510
+    },
+    "work/verify_world_hull_effective_materials.py": {
+      "sha256": "387f36e726dc53e98343adc7736b18681e8f459a295dadacfaec06173971d631",
+      "size": 15125
+    },
     "work/verify_world_light_entity_filter.py": {
       "sha256": "84ddbb2294afb012a9f7364acb0a6dc4786e64992b4ec50219dad73e1627204e",
       "size": 8677
+    },
+    "work/verify_world_material_file_parameters.py": {
+      "sha256": "3a80938f0ab50f51d9166fa59d34bfc75430cd081aa6ddf237eb652ff97279aa",
+      "size": 12098
     },
     "work/verify_world_physics_bridge_corpora.py": {
       "sha256": "6e7698a8f5d7c5e43b9a15969a6c771b02cf72351041195e84a7467fcb969c67",
@@ -29037,17 +29249,69 @@
       "sha256": "1141fcfd4df87938358dfee77562022d1cb06eee3e54646b61345031ab6b9921",
       "size": 16639
     },
+    "work/world_engine_registered_hull_fixture.h": {
+      "sha256": "1b6aec19b1bdd38215cc90212d9ed7102c8d3d7bad609c406e1b897cb92e5ee8",
+      "size": 16648
+    },
+    "work/world_engine_registered_hull_geometry_fixture.h": {
+      "sha256": "d722ea790ce726c5a3b341525b98ffc37f633dbcd68abf5ef2070ab89584332b",
+      "size": 13580
+    },
+    "work/world_engine_registered_hull_partition_fixture.h": {
+      "sha256": "726fba9a6e1cd918d1c379005894570da28152842255d494a2d374a375741148",
+      "size": 4751
+    },
     "work/world_engine_swept_hull_fixture.h": {
       "sha256": "adf5aae1310a17ea3361be469ee8be49e9e28152c80140923ed78608cb5873d2",
       "size": 9601
+    },
+    "work/world_hull_actual_material_bindings_fixture.h": {
+      "sha256": "991e32f782d23efcf35e4ac935d1869f0f3a80ae16239918f1ee8acf059cbf83",
+      "size": 4322
+    },
+    "work/world_hull_actual_material_geometry_fixture.h": {
+      "sha256": "22b2e90709de4479a374392304ca709f9f15bf2ebe92c59ef773d85d64037bc6",
+      "size": 15418
+    },
+    "work/world_hull_actual_material_x64_fixture.h": {
+      "sha256": "1e8f51cb8992fe3407ffc1400a3ace21ef5f62994cfdd10c12e5bd793a26ce2e",
+      "size": 17844
+    },
+    "work/world_hull_actual_material_x86_fixture.h": {
+      "sha256": "1f8202ad358a03144d74ef754e5d4fdd2a90c180bbf343171b822b6cda606085",
+      "size": 16471
+    },
+    "work/world_hull_effective_material_bindings_fixture.h": {
+      "sha256": "991e32f782d23efcf35e4ac935d1869f0f3a80ae16239918f1ee8acf059cbf83",
+      "size": 4322
     },
     "work/world_light_overflow_composite_fixture.h": {
       "sha256": "9d3bb4a54f05153c61476e747194eaa457bf5f5dd7acce97c2f750c5567237d6",
       "size": 1217
     },
+    "work/world_material_file_parameters_native_fixture.h": {
+      "sha256": "2300930ddc29f0336580936afae3ef4fdb2e2c99d622b9eb29e4b474d1700530",
+      "size": 1757
+    },
     "work/world_physics_bridge_corpus_fixture.h": {
       "sha256": "cd934bc36b6146306f0122276f49a0094158dbfb450e5560bbee9f7965cc9788",
       "size": 3532
+    },
+    "work/world_registered_hull_resolved_geometry_fixture.h": {
+      "sha256": "22b2e90709de4479a374392304ca709f9f15bf2ebe92c59ef773d85d64037bc6",
+      "size": 15418
+    },
+    "work/world_registered_hull_resolved_x64_fixture.h": {
+      "sha256": "0e496e59f5df48121237d8755d4894f1ed14dd7ebb801dd98af15a16d6556ba9",
+      "size": 18072
+    },
+    "work/world_registered_hull_resolved_x86_fixture.h": {
+      "sha256": "1d32ca5e58aceb6f6754b56fc932a4e568c6df1bfa08d34c40bca18bc58d7170",
+      "size": 16650
+    },
+    "work/world_registered_hull_trace_services_fixture.h": {
+      "sha256": "713354b03e0a117bcb0e7065849d8c9cd30ea5726f355d4c729e7bf213314597",
+      "size": 18070
     },
     "work/world_transition_init_candidate.h": {
       "sha256": "de9d71f9a3c7da165d4daa3524dd6fe25df02e194a04c66711fbbe113981514c",
