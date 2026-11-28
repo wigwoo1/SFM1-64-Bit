@@ -34,7 +34,7 @@
       "size": 4462
     },
     "docs/sync-status.json": {
-      "sha256": "57b646a9e1f9c408fdfc7445fcc79af2cd4eb00a04774b47ad3c027d8d2b7f80",
+      "sha256": "12923572ef241a5df335439568cc2416e689d446c27fd90160a298bc10fa6836",
       "size": 165
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
@@ -42,8 +42,8 @@
       "size": 1351033
     },
     "publication/README.md": {
-      "sha256": "a43df2fde94ad04288409706f48e46e6efdab3650da2cf08f78036ff6cdb34bd",
-      "size": 42741
+      "sha256": "eaffe7649489f7b9cc329d45501c76bef0ece539504d885246b27fa7623b76e2",
+      "size": 45926
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -4173,6 +4173,10 @@
       "sha256": "04f4d9a11b995e3e1ee3b4e5d2697039d139760fa9ba7f030c02d6f69d9cd1aa",
       "size": 461
     },
+    "work/build_owned_studio_hull_asset.cmd": {
+      "sha256": "e1f73d85173f6a8b75be5f40de9f8001e909c247c94131a14314c2cbe74b609a",
+      "size": 1056
+    },
     "work/build_owner_post_reset_candidate.cmd": {
       "sha256": "8e96fe21b4d0f34f3ee6096a3fb5de9ee8e02b460746bc47eb2b3717b61849c4",
       "size": 430
@@ -5588,6 +5592,10 @@
     "work/build_source_world_light_visibility.cmd": {
       "sha256": "5ab53595ac2c1143c6fca1294491f0ee964702965a8d1b1084179e1cd9f263ce",
       "size": 2100
+    },
+    "work/build_spatial_hull_partition.cmd": {
+      "sha256": "1065af14a079359060f1e19edc8e68c94f17fed21fb4d28ef51eb59ab56d4b23",
+      "size": 969
     },
     "work/build_spatial_point_partition.cmd": {
       "sha256": "6325fdabe9c930192481491264d61980d73763ade648f2890ca5cecefb9a1998",
@@ -7020,6 +7028,10 @@
     "work/build_world_engine_mixed_hull.cmd": {
       "sha256": "e9636458068c94e1c8db55fd1abf5dc228ac57a442955a293285d34a79c11044",
       "size": 982
+    },
+    "work/build_world_engine_real_static_hull.cmd": {
+      "sha256": "32acd547d0f661d0a2ae573ca890dcc43430ecaa00e368408814b01295abc613",
+      "size": 1154
     },
     "work/build_world_engine_swept_hull.cmd": {
       "sha256": "0aa4293b4c5da6d6067c0b973237c342f00b7bce8c4f6d8a8cd4d9a03ed3281e",
@@ -14325,6 +14337,10 @@
       "sha256": "9ecbb58f43873dfe0f549339b620eabd7874e0dfaf685cc4aef5c170f3e6412c",
       "size": 2550
     },
+    "work/probe_native_spatial_hull_partition.cpp": {
+      "sha256": "350f5e0b28625cb011b968df55c25feaddc967f9e7d2298b6bc02f1c7748bc22",
+      "size": 9664
+    },
     "work/probe_native_spatial_partition.cpp": {
       "sha256": "492586e5de6e8a849528c06677a9d4948c09761e76dd808b1879af7d68e8589a",
       "size": 11516
@@ -14448,6 +14464,10 @@
     "work/probe_owned_phy_tree_traversal.cpp": {
       "sha256": "6e96c5ca2b2c711e857b6f187e137f76e9465c3a344021f65d8685151c9ca96e",
       "size": 2567
+    },
+    "work/probe_owned_studio_hull_asset.cpp": {
+      "sha256": "01af8a675179edc68b75d078b22206cfbca33312076056e0e0cbb2eb6ad1eb45",
+      "size": 15510
     },
     "work/probe_particle_trace_filter.cpp": {
       "sha256": "af361dbb1fed24cc8b3a68df3c4837ac924761941c7850b7f4dd8eb4cf7ff11a",
@@ -14853,6 +14873,10 @@
       "sha256": "a6649c15ba5b6c2e34cdcc800f6ff5a9f917202bcd2b722cb6cfbfb78ba95a95",
       "size": 12651
     },
+    "work/probe_spatial_hull_partition.cpp": {
+      "sha256": "5de4b1f3923a92f56acb4955d1e957e326c20e1e0c603500cac4ee0d7016ffb4",
+      "size": 2644
+    },
     "work/probe_spatial_point_partition.cpp": {
       "sha256": "2a40b2f2cce5b3b6ae688b34bb81b9297f6f07c57f77a2ba5410a68d8449ebdd",
       "size": 4620
@@ -15224,6 +15248,10 @@
     "work/probe_world_engine_mixed_hull.cpp": {
       "sha256": "3a0175f27ab569966a213e8f3dacf139b4bb6396d7d73e66fe373807197c1204",
       "size": 27503
+    },
+    "work/probe_world_engine_real_static_hull.cpp": {
+      "sha256": "204ba999ab9b61c235d1bf1ada61e5f2cd8ef94b4bdc7cf7f11fb72db57a6ef1",
+      "size": 28058
     },
     "work/probe_world_engine_swept_hull.cpp": {
       "sha256": "2f873c756a3a8e7e8cda69db849a8c3b0d524902ca20fb40fd4ee14eeeab1c7a",
@@ -19605,6 +19633,10 @@
       "sha256": "aeebaeba39cd8118d6aeacdba805686dfd6bda1dd2f48e68b1b6cb9c97188a77",
       "size": 4374
     },
+    "work/source_spatial_hull_partition_candidate.h": {
+      "sha256": "31d9825478ad19eb1d91fcaeeadfcf8b47a846da9cf56b07267617875a80a0e7",
+      "size": 9018
+    },
     "work/source_spatial_point_partition_candidate.h": {
       "sha256": "93dd4054162be78c94d97c04c4bd472ce7655fbe9ac5a8b60f535e352a423eb8",
       "size": 14644
@@ -19672,6 +19704,10 @@
     "work/source_studio_loose_collision_asset_candidate.h": {
       "sha256": "7deb737de486e7532c500b4c6e1194a3f333dd9ecb6a69ea79747bd63a3b3cea",
       "size": 5281
+    },
+    "work/source_studio_loose_hull_collision_asset_candidate.h": {
+      "sha256": "39b7285a8136f83c079421acb5ab1fd6fc780d740171fa3ac1a654d591f4fd34",
+      "size": 1848
     },
     "work/source_studio_physics_contents_candidate.h": {
       "sha256": "6d2f3ee0f6f4294506a02ef475a751fb065384c8472cba5caf9d3cc30248d607",
@@ -23512,6 +23548,10 @@
     "work/test_owned_shutdown_services.cpp": {
       "sha256": "ee932769fecb91b59fc71b6c5af31e76289e5e995d33ef04c4eee9453af6e5e4",
       "size": 2556
+    },
+    "work/test_owned_studio_hull_asset.cpp": {
+      "sha256": "3a4b136a1e96a403b56b25b3ae5424c0da98e6b17b8637648b1e0b7aa3e17ebc",
+      "size": 6239
     },
     "work/test_owned_typed_write_x64.cpp": {
       "sha256": "bc7bc64ecf528ad7cf39a5d8a187044020a40e571a027ae5d61831a79f1e4a15",
@@ -27525,6 +27565,10 @@
       "sha256": "fdd31fe0eadf875696f6e93c76bf02f8645ccc079df6f14cbb55830370c433c5",
       "size": 2324
     },
+    "work/verify_owned_studio_hull_asset.py": {
+      "sha256": "f9ad5b5ac47513ae52e833faddb3e42864c3acea07a2394a1c8611133261d049",
+      "size": 20831
+    },
     "work/verify_parallel_scene_pose_equivalence.py": {
       "sha256": "99974ab4d9312cd0e187116667d18e197179f43b9f1582a5e0eaab09849d8cb7",
       "size": 1805
@@ -28177,6 +28221,10 @@
       "sha256": "f3d51ea2eb70f7c1c88584b4501fb7bb9e929f576cf0a1fbeadcabb93681a0c6",
       "size": 16875
     },
+    "work/verify_spatial_hull_partition.py": {
+      "sha256": "bc240484d5c49a2a0440f80541fa39939227f043b15b986e0105cc337bdb021c",
+      "size": 15497
+    },
     "work/verify_spatial_point_partition.py": {
       "sha256": "0b3bad5f466f63b01e04fa290be5c51310c02a08f06f8f6015e09bf45ab9768a",
       "size": 7287
@@ -28689,6 +28737,10 @@
       "sha256": "36b99d0877c7bfd3106ed0cad310b088abc13117c7b2f539ce5bf757a28667bc",
       "size": 12694
     },
+    "work/verify_world_engine_real_static_hull.py": {
+      "sha256": "ac48a5a456b6a822426af09c5da164027e844287282701b91811451c65f75597",
+      "size": 15340
+    },
     "work/verify_world_engine_swept_hull.py": {
       "sha256": "6f36d314405de9ff2a3d1b4a3cc555a431db09c1712b5e1efd7a22581717f669",
       "size": 11391
@@ -28976,6 +29028,14 @@
     "work/world_engine_mixed_hull_fixture.h": {
       "sha256": "364cb2c3da66d88019b683be4f9e37bb6403a02f140749cb63ce8fa9d6bd1d35",
       "size": 18036
+    },
+    "work/world_engine_real_static_geometry_fixture.h": {
+      "sha256": "0323ca58856c9b37144b6854e1d8988922397f06ccfd0e70031ac5e2368f0acb",
+      "size": 12232
+    },
+    "work/world_engine_real_static_hull_fixture.h": {
+      "sha256": "1141fcfd4df87938358dfee77562022d1cb06eee3e54646b61345031ab6b9921",
+      "size": 16639
     },
     "work/world_engine_swept_hull_fixture.h": {
       "sha256": "adf5aae1310a17ea3361be469ee8be49e9e28152c80140923ed78608cb5873d2",

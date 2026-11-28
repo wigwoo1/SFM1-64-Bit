@@ -557,3 +557,49 @@ The native full geometry executes directly without observers, patches or supplie
 The owned studio clip now combines the verified collideable dispatch, actual PHY hull geometry and parsed MDL model/bone contents. Fresh warning-free x86/x64 builds each repeated twice pass103771queries across61supported models and2controlled copies, preserving25079point baseline results. Complete92-byte collision metadata, dispatch events and99792contents callbacks match. The intact native engine and real VPhysics geometry execute; model/cache/pose/root/world-list providers remain explicit fixtures. The API distinguishes known cache absence from unresolved assets and guards unsupported custom/hitbox/transform inputs.
 
 All543editor dependencies remain unchanged; this produces no new editor build. Scope remains studio solid6 static props, fresh scratch, supported loose one-solid assets and caller-established identity root. Production cache/material/registry/spatial bindings, real entities, benchmark spawn and editor acceptance remain pending. Native code/assets/copies/observations and local test receipts are excluded from publication.
+
+
+## Real studio hull geometry in outer world traces verified (2026-11-28)
+
+A separate fixture now runs the intact original outer engine trace, prepared
+benchmark BSP brush/displacement geometry, original studio clip and real
+VPhysics contacts. Fresh warning-free PE32/PE32+ builds, each repeated twice,
+match77056queries across two supported loose models and four controlled
+profiles. Complete92-byte traces, outer callback order and full80-byte
+shortened/input ray checks pass. Each prop clip is independently replayed
+through the accepted native studio test;7866non-solid ties keep the first prop.
+
+Prop placements and enumeration order are explicit controlled fixtures, not
+actual BSP prop population or native hull spatial ordering. Model/cache/pose,
+material/world and work-storage services remain supplied. Server and client
+annotation world identities are explicitly bound; their general equivalence
+is not assumed. Only available loose one-solid studio solid6 props, fresh
+scratch, modes0/3 and null query transforms are admitted. Dynamic entities,
+production resource ownership, benchmark spawn and editor integration remain
+unverified. All543editor dependencies and the existing experimental build are
+unchanged. Prior receipts are preservation guards, not freshly rerun tests.
+Original images/assets/tables and local evidence remain excluded from publication.
+
+
+## Fixed-insertion native hull partition ordering verified (2026-11-28)
+
+A separate additive hull partition now matches the actual original stationary
+box and swept-hull candidate order. Fresh zero-warning PE32/PE32+ builds, each
+repeated twice, pass10876queries and14386callbacks, including4766player hulls,
+explicit swept zero-delta flags, grid/world boundaries, wide identities, masks,
+coarse options, duplicate suppression and exact early-stop prefixes.1598queries
+differ from insertion order. Independent membership checks supplement the native
+ordered-list comparison. No original code/data arrays are embedded.
+
+Inputs are prepared registered benchmark boxes or controlled boxes. Native
+allocator/locks and complete partition routines execute with explicit cache-scope
+and profiling services. Fixed insertion only; mutations/concurrency, actual BSP
+loading/population, full world+prop geometry through this partition, spawn and
+editor integration remain unverified. Existing point components and all543editor
+dependencies are unchanged; the experimental editor package is unchanged.
+Private images/assets/disassembly/receipts remain excluded from publication.
+
+
+## Available hull asset ownership checked (2026-11-28)
+
+An available-only immutable MDL/PHY hull asset owner now retains checked studio contents, a shared one-solid hull shape and its source path. The derived owned x64 probe matched 103,771 saved queries twice against the accepted original-engine traces, dispatch records and contents callbacks. Caller-lifetime and rejection checks passed. This is compatibility research, not map asset discovery or editor integration: real BSP static-prop population, cache policy and partition registration remain unverified. The current editor build is unchanged. Private inputs and receipts stay local.
