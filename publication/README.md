@@ -665,3 +665,150 @@ The actual87world materials, including a packed patch, now pass original-versus-
 ### Real world material trace wiring (2026-11-28)
 
 The actual 87 benchmark world-material files and initialized collision strings now feed the combined original-versus-owned static hull trace gate. The original x86 surface-policy probe receives fields from the original material pipeline, while owned x64 table construction receives the separate owned pipeline output. Fresh x86/x64 trace builds pass in native modes 0 and 3, across both material profiles and two repeats per architecture; complete trace/event/ray/leaf/registration streams match. Material contact IDs and hit counts were extracted from the verified outputs. This remains a bounded test adapter using explicit native services and accepted RX fragments; full engine startup, dynamic content, editor integration and complete SFM compatibility remain unverified. No editor build was needed and no proprietary test data is included here.
+### File-derived surface properties in measured spawn placement (2026-11-28)
+
+Fresh original x86 and owned x64 placement/collision test programs agree across four supplied spawn origins, both material profiles and face modes, each repeated twice. All four builds have zero warnings. The64live requests compute collision geometry, matching placement and setter behavior while using independently supplied original/owned file-derived material inputs. Contact property IDs are0and9. Material generation is authenticated earlier evidence, not rerun here. Selection/team eligibility, dynamic actors, live setters/startup and editor acceptance remain unverified; the test process boundary is not editor architecture. The editor package is unchanged and private data remains excluded.
+### Team spawn traversal (2026-11-28)
+
+An owned x64 traversal helper matches the complete original x86 chooser on17,185stable-list cases, each architecture repeated twice with zero build warnings. Comparisons include selected IDs, success and lookup/predicate/dirty-origin event order across normal and relaxed passes, cached hints and zero origins. Entity lookup, eligibility and dirty transform services remain explicit fixtures. Actual team eligibility, occupancy, live startup/list/cache behavior and editor integration are pending; this does not establish the benchmark's selected entity. The editor package is unchanged; proprietary reference evidence remains private.
+### Team spawn eligibility policy (2026-11-28)
+
+New owned x64 eligibility policy matches the complete original game-rule routine across21,504controlled cases, each architecture repeated twice, with zero warnings. The actual team-spawn class predicate is identified through installed RTTI/vtable evidence and executes in the native comparison. Team/disabled branches, bounds and dirty-origin services, strict occupancy requests and relaxed trace requests/results match. Occupancy, type resolution and initialized runtime state remain declared test services. Actual chooser composition, live entity/team/cache state, dynamic occupants and editor acceptance remain incomplete. The editor package is unchanged; original binaries and private reference evidence remain excluded.
+### Spawn occupancy and composed selection policies (2026-11-28)
+
+The strict occupancy adapter now matches the complete original routine on14,784cases, including exact floating-point request bits and the actual player collision mask. A second test executes original chooser, eligibility and occupancy routines together against independently composed x64 helpers:80,128cases agree on selection, event order, requests and dirty state. Each architecture repeats twice; all four fresh builds have zero warnings. Final collision results and entity/startup services remain supplied fixtures, so actual geometry composition, live map selection, dynamic occupants and editor acceptance are still pending. The editor package is unchanged; private evidence remains excluded.
+### Stationary geometry selection integration — incomplete (2026-11-28)
+
+The experimental selection bridge now carries exact stationary trace requests into original and owned geometry tests. Fresh parent/child builds have zero warnings and one start-solid query matches completely. A later clear/miss query crashes in the original x86 reference child while the owned x64 query completes; the full integration test fails. New stationary adapters and test fixtures remain unverified and are not connected to the editor. Existing verified policy tests and editor package remain unchanged. Diagnosis is handed to Sol Very High; private crash inputs/logs/reference binaries remain excluded.
+### Stationary selection reference crash diagnosis — integration incomplete (2026-11-28)
+
+A private diagnostic traced the original-reference crash to missing nested visit-buffer services in the new test fixture. The corrected fixture now reaches a complete comparison, but a clear/miss result differs in plane and surface metadata between original and owned code. The full integration test still fails; new stationary adapters remain experimental and outside editor use. Fresh builds have zero warnings. Existing verified policy tests, swept tracing and editor package remain unchanged. Sol Max is the next debugging step; proprietary diagnostic data remains excluded.
+### Stationary miss discrepancy resolved; contact comparisons pass (2026-11-28)
+
+The apparent stationary miss-metadata difference came from omitted native fixture bounds, normals and leaf contents. Supplying the established stationary inputs makes original and owned traces agree without changing geometry or metadata-reset algorithms. Fresh live selection tests pass112collision requests, including strict/relaxed paths and all child streams. A separate1,014-box stationary contact corpus passes all16runs across both architectures, material/face profiles and modes0/3 with zero warnings. Distinct coverage includes2,012prop winners across129props, world hits, misses and controlled predicate accepts/rejects. Old native data selects test locations only; combined expectations are freshly executed original results.
+
+These are bounded static-scene comparisons. Actual runtime entity-list/cache/team initialization, dynamic actors and editor acceptance remain incomplete. The editor package and543dependencies are unchanged, and original SFM files were read-only. Private game data, reference binaries, logs and receipts remain excluded. Sol High is sufficient for the next entity-lookup investigation; Sol Max is no longer needed for the resolved discrepancy.
+### Server classname lookup milestone (2026-11-28)
+
+An owned lookup policy now matches complete original server lookup and classname matching on47,142stable-list cases, each architecture repeated twice with zero compiler warnings. Inputs include93actual map classnames and controlled list orders, missing slots, previous handles and pointer-identity cases. Selected IDs and full node/handle/warning/ASCII folding events agree. Actual runtime list creation/order, cache/lifetime/team state, full chooser wiring and editor acceptance remain pending. The editor package is unchanged; original reference/game data stays private.
+### Actual classname lookup and spawn chooser together (2026-11-28)
+
+The original classname lookup, matcher and spawn chooser now execute together against independently composed owned x64 helpers, replacing the earlier supplied selected-ID lookup callback in this test. All42,336stable-list cases match complete result/event/dirty-state streams, twice per architecture; fresh x86/x64 builds have zero compiler warnings. Inputs include93actual map classname/origin records plus controlled alternatives and declared list orders/handles. Missing-slot warning callbacks are expected test events, not compiler warnings.
+
+Eligibility answers, ASCII folding, dirty recomputation and stable entity state remain explicit services. Actual runtime creation/order/team/cache/lifetime, full eligibility/geometry composition and editor acceptance are still incomplete. The editor package and543dependencies are unchanged. Original reference/game data, test inputs, binaries and private logs/receipts remain excluded. Sol High remains appropriate for the next bounded composition gate.
+
+
+### Lookup, chooser, eligibility and occupancy together (2026-11-28)
+
+The intact original lookup, matcher, chooser, eligibility and occupancy routines now execute together against independently composed owned x64 policies. All 16,128 clean-state cases match full results and service/request events, twice per architecture. Both fresh builds have zero warnings. The corpus covers declared map/classname lists, previous handles, teams, disabled/type states, zero origins, and both clear/blocked results for normal and relaxed collision requests.
+
+Final collision results, type resolution, bounds, ASCII folding and initialized stable entity state remain explicit test services. Real geometry with this lookup provider, runtime creation/team/cache/lifetime, dynamic actors and editor acceptance remain incomplete. The editor package and its 543 dependencies are unchanged. Private original/game data, inputs, reference binaries, logs and receipts remain excluded. Sol High remains appropriate for the next bounded geometry integration.
+
+
+### Actual lookup with freshly computed static collision (2026-11-28)
+
+The original classname lookup and spawn-selection policies now run together with freshly computed original/owned world and registered-prop collision results. Eight repeated runs across both architectures and material profiles pass 160 live collision requests, including clear, blocked, normal and relaxed paths. All final selection/event/state output and all five child-data streams agree. Four fresh builds have zero warnings; the editor package and its 543 dependencies are unchanged.
+
+This remains a clean-state static-scene comparison with explicit list/team/type/bounds services. Runtime creation/order, initialized team/cache/handle lifetime, dynamic actors and editor acceptance are incomplete. The synchronous child boundary is test-only. The verifier additionally authenticates the model manifest against pinned asset-scope records. Original game/reference data, private inputs, binaries, logs and receipts remain excluded. Sol High remains appropriate for the outer selector/cache boundary.
+
+
+### Outer spawn selector and cache composition (2026-11-28)
+
+The original outer selector now runs with actual lookup, chooser, eligibility and occupancy policies against independently composed x64 helpers. All 1,512 controlled cases match twice per architecture, including valid/stale/null/invalid cached handles, full serial checks, failed selections retaining a candidate, typed-state updates and world fallback. Two fresh builds have zero warnings.
+
+A second comparison includes freshly computed original/owned world and registered-prop collision: eight runs across architectures and material profiles pass 112 current collision requests. Final selection, cache, typed state, all events and all five child-data streams agree. All four fresh parent/child builds have zero warnings. The editor package and its 543 dependencies remain unchanged.
+
+Stable initialized state, type resolution, bounds, character folding and world interfaces remain explicit services. Runtime startup/team/list/cache ownership and lifetime, dynamic actors and editor acceptance are incomplete; the next task investigates those inputs rather than guessing them. The child boundary remains test-only. Original/game/reference data, private inputs, binaries, logs and receipts remain excluded. Continue Sol High for startup-state recovery.
+
+
+### Spawn startup provenance — partial (2026-11-28)
+
+The actual server cache initializer is now verified against an owned x64 helper: it establishes four invalid recent-spawn handles. Both architectures pass16initial patterns twice with zero warnings, preserving surrounding memory. Its registration in the installed CRT initialization sequence is statically authenticated; full original startup is not executed.
+
+The map's authored TeamNum targets an initial-team field, while selection reads a separate active-team field. Authored zero therefore does not establish the player's runtime team. Disabled-field mapping and factory writes are identified, but actual base construction, keyvalue application, team mutation, entity/handle/string lifetime and player/world initialization remain incomplete. These must be established before editor integration. The editor package and543dependencies are unchanged; private original/reference data, binaries, logs and receipts remain excluded. Continue Sol High for native construction and field-transfer recovery.
+
+
+### Initial-to-active team transfer (2026-11-28)
+
+Actual original base Spawn and team mutation now match independently composed x64 policies on1,680controlled cases, twice per architecture. Both fresh builds have zero warnings. Complete entity/edict/notification state and event output agree, including unchanged-team behavior, notification ordering and preservation of active team when initial team is zero.
+
+This comparison supplies only the notification accessor and excludes other Spawn model/targetname services. It does not execute construction or keyvalue parsing. The actual player has a different team-change override, so base/CTFTeamSpawn results are not claimed as player behavior. Native string dispatch and complete startup provenance remain the next work. The editor package and543dependencies are unchanged; private original data, binaries, logs and receipts remain excluded. Continue Sol High.
+
+
+### Team-spawn startup key parsing (2026-11-28)
+
+Actual original derived/base string handlers, field parser, decimal conversion and base team-transfer path now match owned x64 policies on2,028cases, twice per architecture. Both fresh strict builds have zero warnings; complete entity, key-buffer, notification and error state agree. Actual target field descriptions are generated by original metadata initializers. The checks cover malformed text, decimal saturation, case variations, key suffix removal and the authored zero/zero field pair.
+
+This is a bounded TeamNum/StartDisabled comparison, with explicit static C locale/debug-filter configuration and external registration/storage/notification services. Other valid keys, full construction, allocation/list/handle/string lifetime, player-specific behavior and editor integration remain incomplete. The editor package and543dependencies are unchanged. Private original/reference data, inputs, disassembly, binaries, logs and receipts remain excluded. Continue Sol High for allocation and constructor-service provenance.
+
+### Entity memory and network-component initialization (2026-11-28)
+
+Actual original entity allocation now demonstrably clears deliberately nonzero storage, using both original clearing paths. The original network-component constructor also matches owned x64 initialization, alone and after allocation. Both fresh strict builds pass1,792cases twice per architecture, with zero warnings and full surrounding-memory preservation. Allocation sizes include the reference factory size; owned state preserves native-width identities.
+
+Only successful storage requests and bounded network-component initialization are covered. Underlying storage/release are supplied owner services; complete entity construction, real owner/list/handle/string lifetime, player/world startup and editor integration remain incomplete. The editor package and543dependencies are unchanged. Private original/reference data, inputs, disassembly, binaries, logs and receipts remain excluded. Continue Sol High for the remaining constructor services.
+
+### Complete fresh-zero base entity construction (2026-11-28)
+
+The complete original base constructor now executes without replacing its callees and matches independently reconstructed x64 logical defaults. Both fresh strict builds pass640cases twice per architecture, with zero warnings and complete object, guard and construction-event agreement. Storage, declared clock and shared-origin inputs remain explicit; original constructor field writes execute directly.
+
+This establishes controlled fresh-zero/no-edict construction, with native-width owned bindings and a separate reference-format comparison adapter. It does not implement original C++ ABI objects, owning runtime entities or later player/world initialization. Full derived factory, classname interning and edict/list/handle/string lifetime remain incomplete. The editor package and543dependencies are unchanged. Private original/reference data, inputs, disassembly, binaries, logs and receipts remain excluded. Continue Sol High for derived creation and attachment.
+
+### Network owner and engine-record attachment (2026-11-28)
+
+Actual original network attachment and owner lookup now match owned x64 state, both independently and after complete controlled base construction. Both fresh strict builds pass324cases twice per architecture, with zero warnings. Full entity/record/neighbor state and storage-request events agree, including flag replacement and preservation of serial/networkable data. Owned pointer fields retain native64 width.
+
+Engine record storage remains a supplied retained-memory service; real allocation/retirement, serial generation and owner-list registration are incomplete. Complete classname handling additionally requires verified string-pool ownership and registration/list notifications before full derived factory or editor integration. The editor package and543dependencies are unchanged. Private original/reference data, inputs, disassembly, binaries, logs and receipts remain excluded. Continue Sol High for classname-pool lifetime.
+
+### Classname string ownership and cleanup (2026-11-28)
+
+Actual original classname-pool initialization, string copying, interning, lookup, growth, clear and pool destruction now match independently owned native64 strings. Both fresh strict builds pass1,302lookups across two lifetimes twice per architecture, zero warnings. First spelling and equal-name pointer identity survive caller-buffer mutation and12forced-moving original node reallocations; all685owned strings per run and original node storage are released with guards intact.
+
+The owned pool preserves the wrapper's ASCII-insensitive identity and stable-copy lifetime, using native pointers and a separate container. Original tree ABI/capacity/failure behavior and full game-system shutdown are not claimed. Entity-owner/list/serial initialization, full derived factory/registration and editor integration remain incomplete. The editor package and543dependencies are unchanged. Private original/reference data, inputs, disassembly, binaries, logs and receipts remain excluded. Continue Sol High for initialized entity ownership.
+
+### Entity-owner slot and serial initialization (2026-11-28)
+
+The original base/global entity-list constructors now match independently owned native64 initialization. Both fresh strict builds pass20whole-owner configurations twice, zero warnings, checking all8,192slots and163,840declared random-service requests per run. Serial assignment, reciprocal free-list links, exact membership, headers, tail fields and padding agree; surrounding private image data is preserved.
+
+Random streams are controlled test inputs, not a claim to reproduce the live engine seed or runtime serial sequence. The owned logical layout uses native-width entity identities and separate indexed links. Actual registration/retirement, handle updates, listener ownership, full derived factory and editor integration remain incomplete. The editor package and543dependencies are unchanged. Private original/reference data, inputs, disassembly, binaries, logs and receipts remain excluded. Continue Sol High for registration and lifecycle verification.
+
+### Reserved entity registration and handle assignment (2026-11-28)
+
+Actual original registration now matches independently owned native64 state on freshly initialized owners and fully constructed controlled base entities. Both fresh strict builds pass96sequences of five registrations twice per architecture, zero warnings. Whole slot/entity/record state and1,680intermediate callback observations agree, including active-list order, serial overrides, packed handles and owner counts. Native pointer width is preserved independently of the comparison format.
+
+This is a bounded compatibility probe, not editor integration. It covers fresh reserved slots and empty listeners; general allocation/removal, stale handles, listener ownership, full derived factory and real world/player startup remain incomplete. Original engine record serial and entity handle are explicitly separate. The editor package and543dependencies are unchanged. Private original/reference data, inputs, disassembly, binaries, logs and receipts remain excluded. Continue Sol High for entity retirement and lifecycle verification.
+
+
+### Entity removal, serial retirement and reuse (2026-11-28)
+
+Actual original removal, free-slot allocation and handle resolution now match independently owned native64 lifecycle state. Fresh strict x86/x64 builds each pass36sequences twice, zero warnings:360occupied removals,360empty no-ops,360registrations,1,602intermediate observations and12,096handle lookups per run. Full slot/entity/record state agrees, including serial wraparound and rejection of old handles after the same entity and slot are reused.
+
+This verifies logical registration/removal with retained test storage, not original destruction or engine-record retirement. Free-list exhaustion, listeners, full factory/classname notifications and editor integration remain incomplete. The editor package and543dependencies are unchanged; private original/reference inputs, disassembly, binaries, logs and receipts remain excluded. Continue Sol High for complete classname and factory composition.
+
+
+### Complete fresh team-spawn entity creation (2026-11-28)
+
+The complete original team-spawn factory now matches independently owned native64 creation state, composing the verified constructor, classname pool, record attachment, owner registration and fresh notification path. Fresh strict x86/x64 builds pass48scenarios with240creations twice per architecture, zero warnings. Full entity/owner/record state, retained classname text and960intermediate observations agree. Tests cover null/empty/case-equivalent names, supplied/new records and boundary indices.
+
+This verifies fresh controlled creation, not complete gameplay startup or editor integration. Active notification scheduling, real engine-record producer/retirement and post-creation keyvalue/Spawn composition remain incomplete. The editor package and543dependencies are unchanged. Private original/reference inputs, disassembly, binaries, logs and receipts stay excluded. Continue Sol High for fully constructed spawn initialization and team behavior.
+
+
+### Constructed team transfer with real engine accessor (2026-11-28)
+
+Actual complete spawn factories now feed verified team changes through the real server-to-engine accessor path in the private reference test. Fresh strict x86/x64 builds each pass600team calls twice, zero warnings. All owner/entity/record/accessor state and1,260call observations agree, including unchanged-team no-ops and preservation of neighboring records. The owned native64 test remains independent of original DLL inputs.
+
+This verifies team transfer, not complete derived Spawn or gameplay startup. Engine storage is retained test input; allocation/retirement and the derived world-hull trace remain incomplete. The editor package and543dependencies are unchanged. Private original/reference artifacts stay excluded. Next is bounded TeamNum/StartDisabled integration under Luna Medium, then Sol High for full Spawn geometry.
+
+
+### Stationary world trace and prop-contact verification (2026-11-28)
+
+The current native reference probe now matches the independent 64-bit implementation for the formerly failing stationary clear-trace metadata case. A fresh stationary selection matrix passes for both supported material profiles and x86/x64 builds. A separate 8,112-query stationary world/static-prop batch verifies miss, world-hit, prop-hit, and filter cases across repeated native and 64-bit runs.
+
+These results cover the declared static geometry fixtures. They do not establish dynamic actor filtering, live game startup state, or full editor compatibility. Original installation files and private test artifacts remain excluded from publication.
+
+### Spawn classname lookup in chooser tests
+
+The spawn-selection compatibility tests now execute the original entity lookup and chooser together in the x86 reference run and compare them with the owned 64-bit lookup/traversal implementation. The deterministic controlled fixture suite passes 42,336 cases per run, with matching results across repeated x86 and x64 executions. It covers lookup order, prior handles, classname matching, and chooser traversal while keeping test services for selected eligibility and dirty transforms explicit. Runtime entity creation order, full game startup state, dynamic actors, and editor integration remain unverified; this is a bounded compatibility result, not a complete SFM port.
+
+### Static spawn-startup provenance review
+
+A read-only review of the benchmark map and server startup code verified the authored team-spawn fields and the native server's initial invalid-handle values for its four spawn-cache slots. This is static evidence only: it does not establish live player/team selection, world/game-rules initialization, or full map-load behavior. Those lifecycle integrations remain incomplete. Private reverse-engineering artifacts and original game files are not included.
