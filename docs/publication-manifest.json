@@ -34,7 +34,7 @@
       "size": 4665
     },
     "docs/sync-status.json": {
-      "sha256": "939be9fddf384f372fc6aa5dc8a8b685842698cc044f6fd038cad94a1bb4bbce",
+      "sha256": "c7d0c02013fd7549d7a966a72e76dad04803e4364f9c399e54ec985a3108bb54",
       "size": 165
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
@@ -42,8 +42,8 @@
       "size": 1351033
     },
     "publication/README.md": {
-      "sha256": "f879e82384f68116440ef98db7317a019bfc749b3289bac33827392f18356566",
-      "size": 105408
+      "sha256": "07a7f902e225bcedc5f7676f459a61771edb7668de336cee1cf85776eceaf541",
+      "size": 106791
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -2732,6 +2732,10 @@
     "work/build_index_buffer_creation_native.cmd": {
       "sha256": "39b720aa33c3c4d929c6fa9daa228fdc767e7915efb9ea1cd6904a211a55be0e",
       "size": 465
+    },
+    "work/build_inherited_rules_construction.cmd": {
+      "sha256": "db88f262b17518e7eac3e1ab0ceb5c9803938d02dced2f2bb2067f97f456fbc0",
+      "size": 574
     },
     "work/build_inline_map_cache_test.cmd": {
       "sha256": "42328174c5c280319428b7eca796d6774b03d2d928b8946afe94a314c48a23a7",
@@ -5816,6 +5820,14 @@
     "work/build_skill_config_global_table.cmd": {
       "sha256": "e4bc16f194b02fb12b828ddc926ade808ece26e540a42db4fa4895e4b823f323",
       "size": 565
+    },
+    "work/build_skill_config_owned.cmd": {
+      "sha256": "e43c720dbf932a3240d5cbdf9778c0d0828ad8672cc3320be43cfe22c0d35f18",
+      "size": 544
+    },
+    "work/build_skill_config_reference.cmd": {
+      "sha256": "486d2cf849e5aae547fdc65984185047870d6664baeacbd62ba7c0de525d6f93",
+      "size": 556
     },
     "work/build_skill_helper_composition.cmd": {
       "sha256": "cd8445a94d9d7b1deec3893c9a10eb8a3ba187c5fa2138d63137df888f5c2248",
@@ -10737,6 +10749,10 @@
       "sha256": "a4fa3587942649509178306237049c0145e641c0b302c1a306fd0d40d73f6afe",
       "size": 1486
     },
+    "work/inherited_rules_reference_fixture.h": {
+      "sha256": "18d6b44909b99c31c49ef67d36e15f41ffc7a00041c1c5d4cd5404d452052a1c",
+      "size": 6318
+    },
     "work/initialize_float_layer_keys.h": {
       "sha256": "f20c53e6dacd026208f0024f35aaa12eaced68434462e53c4cbd3e0e999a6b99",
       "size": 1399
@@ -14077,6 +14093,10 @@
       "sha256": "5faa61a64a9326a4c2f9011837c81f3bdb315cbd4d9e2d9bf3fe7bb5d63ae205",
       "size": 4614
     },
+    "work/probe_inherited_rules_construction.cpp": {
+      "sha256": "d63dc709e8085547d7b137c0e1ceb655ac1025cca2e2550bfa376f08bab57a07",
+      "size": 15880
+    },
     "work/probe_keyvalues_int32_string.cpp": {
       "sha256": "476613d6be43e02f4d145c14dda4d4244d77d3e33f2a306c45a984a84d94a9e3",
       "size": 12802
@@ -15672,6 +15692,14 @@
     "work/probe_skill_config_global_table.cpp": {
       "sha256": "9c9d612993d3b8397d0f7ef429bc3a6cc9350d8f708f95186898fa1fde036cc1",
       "size": 4506
+    },
+    "work/probe_skill_config_owned.cpp": {
+      "sha256": "5f6d568eac499e00111e6c5747e2980d72671db852f9f0e71b156c07e5c75bcc",
+      "size": 3988
+    },
+    "work/probe_skill_config_reference.cpp": {
+      "sha256": "048a6221831d8908f67c129a8188e09197c3c71d67ad9efa2ebcab24584c8776",
+      "size": 17595
     },
     "work/probe_skill_helper_composition.cpp": {
       "sha256": "4569d1d26c6c77f36f1cb9a5cefaef1b602482aa0f0dfe0da3f47a3c27ca2034",
@@ -20297,6 +20325,10 @@
       "sha256": "53a09e7fb9bfd6794a2ea59924892e500e200a57339bc2bd84a809f1991eb31a",
       "size": 1602
     },
+    "work/source_inherited_rules_candidate.h": {
+      "sha256": "6290355e0487cf265edbfdf3a674055b59f8b8e0be896226307ab9bdccdf8157",
+      "size": 4215
+    },
     "work/source_keyvalues_int32_string_candidate.h": {
       "sha256": "4fe743f1c6e64b9c0d9a49493ddac83446ec0f881fdeb6c194d7fcde1d2de0c8",
       "size": 1039
@@ -20768,6 +20800,10 @@
     "work/source_shadow_settings_candidate.h": {
       "sha256": "6e8d91d3934c35c733d53a07846cb9b869aa26e190bfe52587ad12b67523c118",
       "size": 1632
+    },
+    "work/source_skill_config_execution_candidate.h": {
+      "sha256": "b157b524d3f3939a1e96a48966e5bb3a96f74209e12e1ffff94245d7dd8940da",
+      "size": 1700
     },
     "work/source_sliding_door_motion_candidate.h": {
       "sha256": "e108982d41bf81e0a421b32834ca89f526da461cf3814d1e8f912f78bfd28f26",
@@ -28077,6 +28113,10 @@
       "sha256": "c9c38ad77e6e1f545eedf44499e6403857f98ee463575bbb273b200b0a96b721",
       "size": 5442
     },
+    "work/verify_inherited_rules_construction.py": {
+      "sha256": "43833af323461c5b383b88e098de10df97a78ee37a504da9d0775aebe45358b7",
+      "size": 9714
+    },
     "work/verify_initial_timeline_blank_gpu.py": {
       "sha256": "06dc3bae0d48b8a133bf969c84f8980775d1b461da7ee8cc35170455c5adb38a",
       "size": 2045
@@ -29572,6 +29612,10 @@
     "work/verify_skill_config_global_table.py": {
       "sha256": "3fdcb6d287014de38b839062975a9591cc1ad8dcfd8132be0d04e584b0b0da8d",
       "size": 4969
+    },
+    "work/verify_skill_config_owned.py": {
+      "sha256": "e0e76240b9431ea872a1867ca8b729be1965d15f523695dff9e2e005d8a53e5c",
+      "size": 11540
     },
     "work/verify_skill_helper_composition.py": {
       "sha256": "8e3c57dc50d26034e73945cd92780d2db608c4060502a7a737a33ede09f8101d",

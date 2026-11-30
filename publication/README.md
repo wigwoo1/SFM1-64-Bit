@@ -980,3 +980,25 @@ New isolated tests exercise actual command-buffer initialization, client and con
 A separate original-engine reference test now composes the complete skill-config helper with genuinely constructed base rules, its global processed-config table, a genuinely registered default skill control, and the real config executor/filesystem. Forced loading and subsequent nonforced skipping pass twice with zero warnings, alongside state preservation and cleanup checks. This is a pre-system-start fixture with an empty map name. The native skill-helper translation, broader config cases, started-system and inherited-constructor integration remain unverified.
 
 These are isolated research components, not editor integration or complete SFM compatibility. All 543 editor dependencies are unchanged, so the retained experimental editor package is unchanged and was not rebuilt for this check. Original binaries, configs, assets, private disassembly and runtime evidence remain excluded.
+
+### Native skill helper and inherited-construction reference (2026-11-30)
+
+The bounded native x64 skill-helper test now matches four original-engine state
+snapshots and an independent Python prediction, with two runs of each freshly
+built target and zero compiler warnings. It verifies default skill configuration,
+the processed-config skip, delayed callbacks and recording-hook text. The x64
+test directly imports only KERNEL32 and runs without original runtime inputs.
+
+A separate original x86 reference gate executes the complete inherited rules
+factory and deleting destructor, including synchronous skill configuration,
+deferred listen-server configuration and one authored voice-command menu. Its
+fresh test build passed twice with zero warnings. This is a pre-system-start,
+nondedicated reference fixture; complete native x64 inherited construction and
+started-system/world integration are not yet verified. The newly added
+`work/source_inherited_rules_candidate.h` is an unfinished, uncompiled candidate,
+not an accepted implementation or editor feature.
+
+The complete editor and its 543 source dependencies are unchanged. The current
+published package is retained byte for byte; no editor rebuild or new runtime
+test was performed for this synchronization. Private reference binaries, inputs,
+disassembly and receipts remain excluded. Full SFM compatibility is incomplete.
