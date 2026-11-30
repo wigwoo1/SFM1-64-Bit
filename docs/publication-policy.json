@@ -6,6 +6,10 @@
       "embedded original instruction array"
     ],
     [
+      "audit_event_definition_loader.py",
+      "private disassembly instruction anchors"
+    ],
+    [
       "audit_ifm_display_route_candidate.py",
       "private disassembly instruction anchors"
     ],
@@ -156,6 +160,10 @@
     [
       "shutdown_chain_native_init.h",
       "embedded original instruction array"
+    ],
+    [
+      "verify_engine_crt_lifetime.py",
+      "private disassembly instruction anchors"
     ],
     [
       "vertex_constant_runs_native_init.h",

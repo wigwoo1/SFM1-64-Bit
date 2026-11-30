@@ -12,6 +12,8 @@ PRIVATE_REFERENCE_SOURCES={
  'audit_ifm_display_route_candidate.py',
  'audit_ifm_target_mode_candidate.py',
  'audit_ifm_viewport_copy_candidate.py',
+ 'audit_event_definition_loader.py',
+ 'verify_engine_crt_lifetime.py',
 }
 RAW=re.compile(r'(?:Bytes\d*|static (?:const )?(?:unsigned char|uint8_t)[^\n]*?)\[\]\s*=\s*\{[0-9, ]{500}')
 SECRET=[re.compile(p) for p in [r'gh[pousr]_[A-Za-z0-9]{30,}',r'github_pat_[A-Za-z0-9_]{30,}',r'sk-proj-[A-Za-z0-9_-]{25,}',r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----']]

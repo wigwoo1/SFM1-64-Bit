@@ -812,3 +812,171 @@ The spawn-selection compatibility tests now execute the original entity lookup a
 ### Static spawn-startup provenance review
 
 A read-only review of the benchmark map and server startup code verified the authored team-spawn fields and the native server's initial invalid-handle values for its four spawn-cache slots. This is static evidence only: it does not establish live player/team selection, world/game-rules initialization, or full map-load behavior. Those lifecycle integrations remain incomplete. Private reverse-engineering artifacts and original game files are not included.
+
+
+### Constructed spawn keyvalue compatibility
+
+The reference tests now apply startup keyvalues to completely factory-created, registered spawn entities and compare them with the owned x64 adapter. Fresh x86 and x64 builds pass 1,800 sequential keyvalue operations per run in two runs each, with zero compiler warnings. Full entity, identity, list, classname, record, notification and accessor state checks confirm that only the intended startup fields change. The tests cover numeric limits, overflow, text values, repeated assignments, key casing and suffixes.
+
+This verifies a bounded factory/parser composition. Derived spawn geometry, normal game startup and editor integration remain incomplete. Private reference artifacts and original game files remain excluded from publication.
+
+
+### Derived spawn dependency audit
+
+A static audit now identifies the derived spawn method's rules, bounds, trace interface and collision-filter dependencies. It also documents how its trace request differs from the earlier placement fixture. Complete rules/world lifetimes, origin setup and full spawn execution integration remain unverified. This audit changed no editor behavior or build package; private original-code evidence remains excluded.
+
+
+### Rules object lifecycle provenance
+
+The static audit now identifies the real rules factory, constructor chain and destructor/release path. It also establishes that the rules pointer is published before derived construction finishes, so pointer presence alone cannot prove readiness. Game-system membership, transitive initialization services and runtime lifetime integration remain unverified. Editor behavior and build packages are unchanged.
+
+
+### Executed game-system ownership comparison
+
+A new isolated native-reference versus owned x64 test verifies construction, deferred startup, registration and retirement for the per-frame game-system base used by rules objects. Both system collections and all three-object removal orders match independent expected results across repeated runs. Fresh builds have zero warnings. Collection growth and complete rules/world/editor integration remain incomplete; editor packages are unchanged.
+
+
+### Growing game-system collections
+
+The isolated game-system comparison now covers real collection growth beyond the initial capacity. Both x86 reference and owned x64 builds match independent expectations for 5, 9 and 17 objects through startup and retirement, including all stored entries and allocation guards. Seventy-two process runs passed with zero build warnings. Allocation failure and complete rules/world/editor integration remain outside this verified domain; editor build packages are unchanged.
+
+
+### Listener initialization provenance
+
+A static audit identifies the rules constructor's event-listener service and its registration/removal paths. All five event definitions exist in the installed resource, but runtime definition loading and successful subscriptions remain unverified. The constructor's listener flag alone does not establish subscription success. Manager and schema lifetimes are the next integration dependencies. Editor behavior and packages are unchanged.
+
+
+### Empty event-manager initialization and cleanup
+
+An isolated reference-versus-owned x64 test now verifies complete empty event-manager construction, repeated reset and cleanup. Fresh x86 and x64 builds each passed two runs with zero warnings, matching independent full-state expectations and allocation guards. This is a bounded compatibility test, not an editor feature: event definition loading, subscriptions, dispatch and complete rules/world integration remain unverified. Editor behavior and build packages are unchanged; private reference artifacts and original game files remain excluded from publication.
+
+
+### Event-definition loader ownership audit
+
+A static audit identifies the event loader's file handling, temporary parsed trees, persistent descriptor ownership and cleanup dependencies. It also confirms that an existing KeyValues provider can be reused for the matching constructor. Runtime definition loading, subscriptions and complete rules/world integration remain unverified. This work changes no editor behavior or build package; original files and private reference artifacts remain excluded from publication.
+
+
+### Executed engine KeyValues node lifetime
+
+The isolated reference-versus-owned x64 tests now cover actual engine KeyValues construction, genuine symbol lookup, integer fields, nested keys, duplicate siblings and cleanup. Fresh x86 and x64 builds each passed two runs with zero warnings, matching independent state expectations. Existing owned data and lookup helpers were reused. String payloads, full event-file parsing, subscriptions and complete rules/world integration remain unverified. Editor behavior and build packages are unchanged; private reference providers and artifacts remain excluded from publication.
+
+
+### KeyValues string ownership and parser prerequisites
+
+New isolated tests verify genuine engine string allocation, replacement and cleanup against the owned x64 data helper, including empty values, longer strings and nested fields. Fresh builds passed twice per architecture with zero warnings. The audit also identifies the C runtime thread initialization needed before the engine's document parser can be tested. Full parser execution, event schemas and subscriptions remain unverified. Editor behavior and build packages are unchanged; original files and private evidence remain excluded from publication.
+
+
+### Engine C runtime thread lifetime
+
+An isolated test now executes the original engine's C runtime thread initialization, thread-local error storage and cleanup. Fresh x86 and x64 builds each passed twice with zero warnings, including worker-thread isolation and retirement. This closes a prerequisite for testing the engine's event-definition parser; document parsing and event subscriptions remain unverified. Editor behavior and build packages are unchanged, and private reference artifacts remain excluded from publication.
+
+
+### Engine event-definition buffer parsing
+
+The actual engine buffer parser now matches the existing owned x64 parser on 25 checked documents, including the installed event-definition resource. Fresh builds each passed twice with zero warnings. Tests cover nested data, duplicate keys, numeric types, long tokens and error state carried between documents, with source and allocation guards. This verifies raw parsing within the tested grammar. Persistent event schemas, filesystem loading, subscriptions and full rules/world integration remain incomplete. Editor behavior and build packages are unchanged; original resources and private evidence remain excluded from publication.
+
+
+### Persistent event-schema ownership
+
+New isolated tests verify that parsed string-valued event definitions become independently owned persistent schemas and survive deletion of their temporary input. Fresh x86 and owned x64 builds each passed twice with zero warnings, covering 512 definitions, duplicate replacement, flags, field types, growth and cleanup. The installed event-definition resource is included in the read-only comparison. Numeric value-to-string conversion remains explicitly unsupported in this bounded candidate until verified; filesystem loading, subscriptions and full rules/world/editor integration remain incomplete. Editor behavior and build packages are unchanged; original files and private evidence remain excluded from publication.
+
+
+### Numeric event flags and conversion ownership
+
+The isolated event-definition tests now cover signed integer values as well as strings. They verify the original number-to-text mutation and allocation lifetime, then use that behavior in persistent schema registration, including minimum and maximum integers and numeric flags. Fresh x86 and owned x64 conversion, registration and previous string-only regression builds all passed twice, with zero warnings. Floating-point and wider numeric conversion, filesystem loading, event subscriptions and full rules/world/editor integration remain incomplete. Editor behavior and build packages are unchanged; original files and private evidence remain excluded from publication.
+
+
+### Event debug configuration lifetime
+
+Isolated tests now verify the original event-debug variables’ constructors and cleanup, including their real parent pointers, copied default strings and numeric caches. Fresh x86 and owned x64 builds each passed twice with zero warnings. This closes a prerequisite for testing listener registration. The verified scope is the pending default configuration; public console registration, enabled logging, listener memberships and full rules/world/editor integration remain incomplete. Editor behavior and build packages are unchanged; original files and private evidence remain excluded from publication.
+
+
+### Executed listener membership and ownership
+
+New isolated tests execute listener registration and removal with genuinely parsed event definitions and initialized debug controls. Fresh x86 and owned x64 builds each passed twice with zero warnings, covering 63 operations per run: duplicates, multiple events, growth, removal, re-addition, active schema reload and reset. Tests also check allocation counts, inactive slots and unchanged borrowed listener objects. Callback dispatch, real event-file loading, full console registration and complete rules/world/editor integration remain incomplete. Editor behavior and build packages are unchanged; original files and private evidence remain excluded from publication.
+
+
+### Filesystem-backed event definitions
+
+New isolated tests execute the complete original event-file loader through a real filesystem interface and compare it with the independent x64 implementation. Fresh builds each passed twice with zero warnings: 58 operations per run, including the installed definitions, missing and empty files, changed contents at the same filename, path lookup, numeric flags and the 512-definition limit. Tests check filename tracking, storage growth, temporary-data cleanup and read-only input preservation. The owned implementation reuses the existing parser and schema components. Full console registration, broader file grammar, event dispatch and complete rules/world/editor integration remain incomplete. Editor behavior and build packages are unchanged; original resources and private evidence remain excluded from publication.
+
+
+### Registered console and event service composition
+
+New isolated tests register the event-debug controls through the original console provider, then load event files and exercise listener membership in the same process. Fresh x86 and independent x64 builds each passed twice with zero warnings. Seventeen lifecycle snapshots cover named lookups, repeated initialization, preserved values, event-file loading, listener add/remove and cleanup in the required order. The implementation reuses the existing startup and event components. This verifies the tested default configuration; broader console behavior, callback dispatch and full rules/world/editor startup remain incomplete. Editor behavior and build packages are unchanged; original resources and private evidence remain excluded from publication.
+
+
+### Team construction and initialization prerequisite
+
+New isolated tests execute original team construction and name/index initialization, comparing the results with independent x64 code that reuses the existing entity and network helpers. Fresh x86 and x64 builds each passed twice with zero warnings: 320 construction cases and 360 initialization operations per run. Tests cover name padding/truncation, repeated updates, direct and deferred notification inputs, and real server-to-engine change-accessor calls in the reference process. Whole guarded object and record storage matches independent expectations. This is a tested prerequisite, not integrated editor behavior. Full registered team-manager creation, classname indexing, scheduling, entity destruction and complete rules/world/editor startup remain incomplete. The manager's tracking-list cleanup is separate from entity destruction. Editor dependencies and build packages are unchanged; original files and private reference artifacts remain excluded from publication.
+
+
+### Registered team factory and name ownership
+
+New isolated tests now create real reference team entities through the original registered factory and compare them with the independent x64 implementation. Fresh builds each passed twice with zero warnings: 140 registrations, 283 lookups and 60 team creations per run. Tests cover registry growth, case-insensitive lookup, missing-factory refusal, copied names, record and entity registration, and cleanup. Clearing the registry preserves live entities' separately owned classnames. The implementation reuses existing entity, string-pool and network components. Classname grouping/index creation, scheduling, complete entity destruction and full team-manager/rules/world/editor startup remain incomplete. Editor dependencies and build packages are unchanged; original files and private reference artifacts remain excluded from publication.
+
+
+### Indexed entity creation and classname groups
+
+New isolated tests exercise the original entity-creation path through factory creation, classname grouping and later unlinking, alongside the independent x64 implementation. Fresh builds each passed twice with zero warnings: 120 indexed creations and 337 index-state snapshots per run. Tests cover repeated classnames, explicit record requests, removal from the beginning/middle/end of groups, repeated removal and cleanup. The audit identified pointer-based classname grouping, which the x64 code preserves with native-width bindings; allocation-dependent original bucket numbers remain private comparison details. Complete original bucket state is checked separately against recorded pointer values. Timed network scheduling, complete entity destruction and full team-manager/rules/world/editor startup remain incomplete. Editor dependencies and build packages are unchanged; original files and private reference artifacts remain excluded from publication.
+
+
+### Complete default teams and timed network scheduling
+
+New isolated tests create the four default teams through the original registered creation path and compare them with independent x64 code. Fresh x86 and x64 builds each passed twice with zero warnings: 24 complete loads, 96 teams and 408 checked states per run. Tests verify names, indices, colors, scheduled deadlines, rescheduling, removal, ordering and cleanup. A discovered compatibility detail is preserved: removing a timer leaves its historical flag set, so actual queue membership must be checked separately. The manager owns its tracking list, while team and timer lifetimes remain separate. The reference uses an explicitly declared record-storage boundary; this does not implement the original engine allocator. Timer callback execution, complete entity destruction and full rules/world/editor startup remain incomplete. Editor dependencies and build packages are unchanged; original resources and private reference artifacts remain excluded from publication.
+
+
+### Event payloads, callbacks and consuming cleanup
+
+New isolated tests now create events, set integer fields, deliver them to the appropriate server or client listener and release their storage. Fresh x86 reference and independent x64 builds each passed twice with zero warnings. Sixteen delivered events per run cover signed split-screen contexts and extreme integer values; additional checks cover refused creation, forced creation, explicit deletion and empty inputs. Tests verify that callbacks see the expected names and values, and that firing consumes the event. Reference tests also authenticate the required console-control and per-thread storage lifetimes. Network broadcasting, other payload types, callback mutation and complete rules/world/editor startup remain incomplete. Editor dependencies and build packages are unchanged; original resources and private reference artifacts remain excluded from publication.
+
+
+### Isolated server and engine reference composition
+
+New test infrastructure lets the original server and engine coexist at different memory addresses in an isolated reference process. Tests independently verify every byte of the relocated server image, then execute 72 notification cases, including 12 real server-to-engine accessor calls per reference run. The existing independent x64 notification components produce matching results. Fresh x86 and x64 builds each passed twice with zero warnings; earlier event-delivery tests also remain passing. This closes a test prerequisite and does not add an original 32-bit dependency to the owned editor. The server runtime, remaining-time control and complete rules/world/editor startup still need verification. Editor dependencies and build packages are unchanged; original files and private reference memory images remain excluded from publication.
+
+
+### Server time-limit control and remaining-time events
+
+New isolated tests initialize the original server thread runtime alongside the engine runtime, construct the real time-limit control and execute the complete remaining-time event helper. Fresh x86 and independent x64 builds each passed twice with zero warnings. Checks cover negative time-limit resets, extreme integer values, floating-point rounding, one event refusal without subscribers and 32 successful event deliveries. Tests also verify control strings, callbacks, separate runtime ownership and cleanup. The owned implementation covers the tested pending-control and finite-clock configuration. Public server console registration, complete rules construction and full world/editor startup remain incomplete. Editor dependencies and build packages are unchanged; original resources and private reference images remain excluded from publication.
+
+
+### Base rules construction and retirement
+
+An isolated compatibility gate now executes the complete original base rules constructor and destructor and compares their behavior with independent native x64 logic. Both fresh test builds passed twice with zero warnings across 16 input profiles, totaling 64 isolated runs and 320 checked states. Tests cover signed client-limit clamping, buffer bindings, bounds reset data, early rules publication, clearing that pointer during destruction, system membership and storage cleanup. Original files are read-only throughout. This verifies a bounded prerequisite in an already-started system collection; the complete derived rules object, world startup and editor integration remain incomplete. The editor dependencies and current build packages are unchanged. Private reference code and memory evidence remain excluded from publication.
+
+
+### Skill state and inherited constructor prerequisites
+
+A new isolated gate verifies the skill getter, signed clamp and change notification through a fully constructed base rules object. Fresh x86 and independent native x64 test builds passed twice with zero warnings: 64 isolated runs, 640 settings and 960 checked states. Notifications occur after storing a changed effective value and are omitted for repeated values. Earlier base construction, ownership and cleanup checks still pass. Static review also identified the next constructor's command execution, console controls and voice-command file dependencies; these require further runtime verification. Full inherited construction and editor integration remain incomplete. Editor dependencies and current build packages are unchanged, and original files and private reference evidence remain excluded from publication.
+
+
+### Configuration strings and control lifetime
+
+Isolated tests now construct the original server and listen-server configuration controls and next-map control, exercise their complete string setters, and verify cleanup against independent native x64 behavior. Both fresh test builds passed twice with zero warnings, covering 264 settings and 288 states. Checks include copied strings, repeated values, buffer growth, retained capacity, numeric conversion, color parsing and release of owned storage. Earlier event and runtime tests remain passing. This closes another startup prerequisite; the voice-command loader, command execution and complete inherited rules construction still require verification. Editor dependencies and build packages are unchanged. Original files and private reference evidence remain excluded from publication.
+
+
+### Server file parsing prerequisite for voice commands
+
+Isolated tests now exercise the original server file loader, its separate KeyValues parser and complete parsed-tree cleanup against independent native x64 behavior. Fresh x86 and x64 test builds each passed twice with zero warnings across eight disposable file cases, including missing and empty files, nested data, repeated keys, long strings and multiple roots. Checks cover parsed results, retained parser state, storage ownership and cleanup. Earlier runtime, event and configuration tests remain passing. This verifies a prerequisite; full voice-command conversion, concept mapping, nested menu ownership and inherited startup remain incomplete. Editor dependencies and build packages are unchanged. Original files and private reference evidence remain excluded from publication.
+
+
+### Complete bounded voice-command loading and ownership
+
+An isolated gate now runs the complete original voice-command loader and compares it with independent native x64 logic. Both fresh test builds passed twice with zero warnings. Checks cover all 63 concept identifiers, nested menus, activity truncation, missing fields, unknown-concept warnings, the nine-item limit, repeated loading and exact nested buffer cleanup. Concept spellings and order match the corresponding prefix of the [official published SDK catalog](https://github.com/ValveSoftware/source-sdk-2013/blob/3e957b70b167929f120360115d359d1ecb4c1699/src/game/shared/mp_shareddefs.cpp). Original files remain read-only. This test uses an explicit empty vector input; composing it with actual base rules construction and completing inherited startup remain outstanding. The editor and its build packages are unchanged. Private reference binaries, assets, code dumps and runtime evidence remain excluded from publication.
+
+
+### Actual base rules and voice ownership composed
+
+A bounded isolated test now composes actual base rules construction and retirement with the verified voice-command loader. Twelve authored fixtures, including a repeated load, run while the base object is registered in both root-system collections. The test retires nested voice storage before the base object, then runs both captured collection cleanup callbacks. Independent native x64 logical state matches all 51 reference lifecycle states, and the test also preserves the previously verified event, configuration, time and voice-file outputs. Fresh x86 and x64 test builds each passed twice with zero warnings; both directly import only KERNEL32, and the x64 test runs without original runtime DLL inputs.
+
+This verifies a bounded composition test, not full inherited rules or world startup, the remaining skill-command enqueue/execution helper, editor integration, or a complete native 64-bit SFM application. The complete editor and its build packages were unchanged. Original SFM files remain read-only, and private reference images and test artifacts are excluded.
+
+
+### Bounded config execution and skill-helper research (2026-11-30)
+
+New isolated tests exercise actual command-buffer initialization, client and console registration, queued callbacks, and config-file execution against disposable authored files. An independent native x64 config-execution profile matches original-engine observations and a separate Python expectation across three queue snapshots, with two runs of each freshly built target and zero compiler warnings. The comparison checks callback arguments/order, delayed commands, file-read count, and the original shared-argument-buffer recording-hook behavior. The native test uses no original runtime inputs.
+
+A separate original-engine reference test now composes the complete skill-config helper with genuinely constructed base rules, its global processed-config table, a genuinely registered default skill control, and the real config executor/filesystem. Forced loading and subsequent nonforced skipping pass twice with zero warnings, alongside state preservation and cleanup checks. This is a pre-system-start fixture with an empty map name. The native skill-helper translation, broader config cases, started-system and inherited-constructor integration remain unverified.
+
+These are isolated research components, not editor integration or complete SFM compatibility. All 543 editor dependencies are unchanged, so the retained experimental editor package is unchanged and was not rebuilt for this check. Original binaries, configs, assets, private disassembly and runtime evidence remain excluded.

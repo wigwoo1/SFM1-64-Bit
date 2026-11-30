@@ -1,0 +1,99 @@
+#include "engine_keyvalues_reference_fixture.h"
+#include "engine_crt_reference_fixture.h"
+#include "engine_event_debug_reference_fixture.h"
+#include "event_schema_reference_inspection_fixture.h"
+#include "source_event_listener_registry_candidate.h"
+#ifdef _WIN64
+#include "source_material_keyvalues_parser_candidate.h"
+#include "source_event_debug_configuration_candidate.h"
+#endif
+#include <cstdarg>
+#include <functional>
+#include <sstream>
+#include <new>
+template<class T>T read(std::istream& in){T v;require(bool(in.read(reinterpret_cast<char*>(&v),sizeof(v))),"input scalar");return v;}
+std::string readText(std::istream& in){auto n=read<uint32_t>(in);require(n<1u<<20,"text extent");std::string s(n,char(0));require(bool(in.read(s.data(),n)),"input text");return s;}
+void writeNode(std::ostream& out,const SourceMaterialPatchNodeCandidate& n){text(out,n.key);emit(out,n.kind);emit(out,n.bits);if(n.kind==1)text(out,n.text);emit(out,uint32_t(n.children.size()));for(const auto& c:n.children)writeNode(out,c);}
+struct Listener {virtual void receive(void*){throw std::runtime_error("dispatch excluded from identity fixture");}uint32_t id=0;};
+struct ListenerGuard {std::array<uint64_t,4> before;Listener value;std::array<uint64_t,4> after;};
+std::vector<std::unique_ptr<ListenerGuard>> borrowed;std::vector<std::array<uint8_t,sizeof(Listener)>> borrowedBytes;
+uintptr_t listenerPointer(uint32_t id){if(!id)return 0;require(id<=borrowed.size(),"borrowed listener ID");auto p=uintptr_t(&borrowed[id-1]->value);
+#ifdef _WIN64
+require(p>UINT32_MAX,"borrowed native64 listener address above4GiB");
+#endif
+return p;}
+uint32_t listenerID(uintptr_t p){for(uint32_t i=1;i<=borrowed.size();++i)if(listenerPointer(i)==p)return i;throw std::runtime_error("unknown borrowed listener address");}
+void listenerGuards(){uint32_t id=0;for(const auto& v:borrowed){++id;for(auto x:v->before)require(x==0xc1c2c3c4c5c6c7c8ull,"listener prefix");for(auto x:v->after)require(x==0xc1c2c3c4c5c6c7c8ull,"listener suffix");require(v->value.id==id&&std::memcmp(&v->value,borrowedBytes[id-1].data(),sizeof(Listener))==0,"whole borrowed listener object unchanged");}}
+struct WrapperHistory {uintptr_t pointer;uint32_t listener,mode;};std::vector<WrapperHistory> history;
+uint32_t wrapperID(uintptr_t p){for(uint32_t i=0;i<history.size();++i)if(history[i].pointer==p)return i+1;throw std::runtime_error("unknown wrapper identity");}
+void remember(uintptr_t p,uintptr_t listener,uint32_t mode){for(const auto& v:history)if(v.pointer==p)return;require(mode<=1,"wrapper mode");history.push_back({p,listenerID(listener),mode});}
+std::vector<std::string> warnings;
+#ifndef _WIN64
+constexpr uintptr_t managerAddress=0x106443c8;auto* const manager=reinterpret_cast<uint8_t*>(managerAddress);
+unsigned exits=0,workerEntries=0,recursiveEntries=0,removeEntries=0;uint32_t retainedCount=0;uintptr_t retainedTree=0;
+std::array<uint8_t,0xa8> emptyManager{};
+void managerRegistration(unsigned slot,CONTEXT& c){require(slot==0&&rd<uint32_t>(reinterpret_cast<void*>(c.Esp),4)==0x10317540&&++exits==1,"actual manager cleanup registration");PrivateX86BoundaryObserverFixture::returnCdecl(c);}
+void membershipObservation(unsigned slot,CONTEXT& c){require((slot==1?c.Esi:c.Ecx)==managerAddress,"real membership receiver");const auto owner=rd<uint32_t>(manager,0x9c),depth=rd<uint32_t>(manager,0xa0);if(slot==0){require(owner==GetCurrentThreadId()&&depth==1,"actual outer add lock");++workerEntries;}else if(slot==1){require(owner==GetCurrentThreadId()&&depth==2,"actual recursive worker lock");++recursiveEntries;}else{require(slot==2&&owner==0&&depth==0,"remove entry unlocked");++removeEntries;}c.EFlags|=0x10000;}
+void __fastcall forbiddenLock(void*,void*,uint32_t,uint32_t){throw std::runtime_error("unexpected contention");}
+void __cdecl forbiddenMessage(const char*,...){throw std::runtime_error("unexpected diagnostic");}
+void __cdecl missingMessage(const char* fmt,...){require(uintptr_t(fmt)==0x103554e0,"actual missing event format");va_list args;va_start(args,fmt);auto* name=va_arg(args,const char*);require(name!=nullptr,"missing event name argument");warnings.emplace_back(name);va_end(args);}
+void claim(std::vector<const void*>& a,const void* p,size_t size);
+void inspectSlots(std::ostream& out,const void* vector,std::vector<const void*>& allocations,bool global){auto pointer=rd<uint32_t>(vector,0),cap=rd<uint32_t>(vector,4),count=rd<uint32_t>(vector,12);require(rd<uint32_t>(vector,8)==0&&rd<uint32_t>(vector,16)==pointer&&count<=cap,"all five pointer vector fields");require(cap==0||(cap>=8&&cap<=128&&(cap&(cap-1))==0),"pointer capacity growth");emit(out,cap);emit(out,count);if(!cap){require(pointer==0&&count==0,"empty vector storage");return;}auto* data=reinterpret_cast<const uint8_t*>(uintptr_t(pointer));claim(allocations,data,size_t(cap)*4);std::vector<uint32_t> active;
+ for(uint32_t i=0;i<cap;++i){auto raw=rd<uint32_t>(data,i*4);if(i<count){auto* w=reinterpret_cast<void*>(uintptr_t(raw));require(live(w)&&block(w).size==8,"live original wrapper");if(global){remember(raw,rd<uint32_t>(w,0),rd<uint32_t>(w,4));claim(allocations,w,8);}}uint32_t id=raw==0xa5a5a5a5?UINT32_MAX:wrapperID(raw);emit(out,id);if(i<count){require(id!=UINT32_MAX&&std::find(active.begin(),active.end(),id)==active.end(),"unique active wrapper entries");active.push_back(id);}}
+}
+#else
+struct Storage {
+ uintptr_t* allocate(size_t bytes){return reinterpret_cast<uintptr_t*>(::allocate(bytes));}
+ uintptr_t* reallocate(uintptr_t* p,size_t bytes){return reinterpret_cast<uintptr_t*>(resize(p,bytes));}
+ void release(uintptr_t* p){::release(p);}
+ uintptr_t newWrapper(uintptr_t listener,uint32_t mode){auto* p=new(::allocate(sizeof(SourceEventListenerWrapperCandidate))) SourceEventListenerWrapperCandidate{listener,mode};require(uintptr_t(p)>UINT32_MAX,"owned wrapper above4GiB");remember(uintptr_t(p),listener,mode);return uintptr_t(p);}
+ SourceEventListenerWrapperCandidate& wrapper(uintptr_t p){require(live(reinterpret_cast<void*>(p)),"owned live wrapper");return *reinterpret_cast<SourceEventListenerWrapperCandidate*>(p);}
+ void retireWrapper(uintptr_t p){wrapper(p).~SourceEventListenerWrapperCandidate();::release(reinterpret_cast<void*>(p));}
+} storage;
+struct Guarded {std::array<uint64_t,4> before;SourceEventSchemaRegistryCandidate schemas;SourceEventDebugConfigurationCandidate debug;std::array<uint64_t,4> after;};
+void ownGuards(const Guarded& g){for(auto v:g.before)require(v==0xf1e2d3c4b5a69788ull,"owned prefix");for(auto v:g.after)require(v==0xf1e2d3c4b5a69788ull,"owned suffix");require(uintptr_t(&g)>UINT32_MAX,"owned manager above4GiB");require(!g.debug.values[1].enabled(),"constructed default debug config");}
+using Registry=SourceEventListenerRegistryCandidate<Storage>;
+void writeSlots(std::ostream& out,const Registry::Slots& s){emit(out,uint32_t(s.capacity));emit(out,s.count);if(s.capacity)require(uintptr_t(s.data)>UINT32_MAX&&live(s.data)&&block(s.data).size==size_t(s.capacity)*sizeof(uintptr_t),"native-width owned storage");for(int32_t i=0;i<s.capacity;++i){auto raw=s.data[i];emit(out,raw==uintptr_t(0xa5a5a5a5a5a5a5a5ull)?UINT32_MAX:wrapperID(raw));}}
+std::string registry(const SourceEventSchemaRegistryCandidate& schemas,const Registry& memberships){std::ostringstream out(std::ios::binary);writeSlots(out,memberships.listeners);emit(out,uint32_t(schemas.descriptors.size()));require(memberships.events.size()==schemas.descriptors.size(),"composed descriptor memberships");for(size_t i=0;i<schemas.descriptors.size();++i){const auto& d=schemas.descriptors[i];text(out,d.name);emit(out,uint32_t(d.local));emit(out,uint32_t(d.reliable));writeNode(out,d.fields);writeSlots(out,memberships.events[i]);}return out.str();}
+#endif
+#include "event_listener_native_inspection_fixture.h"
+void writeHistory(std::ostream& out){emit(out,uint32_t(history.size()));for(const auto& h:history){const bool alive=live(reinterpret_cast<void*>(h.pointer));if(alive){
+#ifndef _WIN64
+ require(block(reinterpret_cast<void*>(h.pointer)).size==8&&rd<uint32_t>(reinterpret_cast<void*>(h.pointer),0)==listenerPointer(h.listener)&&rd<uint32_t>(reinterpret_cast<void*>(h.pointer),4)==h.mode,"entire immutable8byte wrapper");
+#else
+ const auto& w=storage.wrapper(h.pointer);require(w.listener==listenerPointer(h.listener)&&w.mode==h.mode,"typed wrapper fields");
+#endif
+ }emit(out,h.listener);emit(out,h.mode);emit(out,uint32_t(alive));}}
+struct Operation {uint32_t kind,listener,server,nullName;std::string text;};
+int main(int argc,char** argv){try{require(argc==5,"engine/providers/input/output");SetErrorMode(SEM_FAILCRITICALERRORS|SEM_NOGPFAULTERRORBOX);std::ifstream in(argv[3],std::ios::binary);require(bool(in),"input");auto source=readText(in);auto count=read<uint32_t>(in);require(count&&count<4096,"operation count");std::vector<Operation> operations;for(unsigned i=0;i<count;++i){Operation op;op.kind=read<uint32_t>(in);op.listener=read<uint32_t>(in);op.server=read<uint32_t>(in);op.nullName=read<uint32_t>(in);op.text=readText(in);require(op.kind<=4&&op.server<=1&&op.nullName<=1&&op.listener<=24,"operation domain");operations.push_back(std::move(op));}require(in.peek()==std::char_traits<char>::eof(),"input tail");for(uint32_t i=1;i<=24;++i){auto l=std::make_unique<ListenerGuard>();l->before.fill(0xc1c2c3c4c5c6c7c8ull);l->after.fill(0xc1c2c3c4c5c6c7c8ull);l->value.id=i;std::array<uint8_t,sizeof(Listener)> bytes{};std::memcpy(bytes.data(),&l->value,sizeof(Listener));borrowedBytes.push_back(bytes);borrowed.push_back(std::move(l));}
+ std::ofstream out(argv[4],std::ios::binary);require(bool(out),"output");emit(out,count);
+#ifndef _WIN64
+ AddVectoredExceptionHandler(0,diagnostic);NativePrivateWorldImageFixture image(argv[1]);image.seal();Providers providers(argv[2]);kvTable.fill(uintptr_t(&unsupported));kvTable[1]=uintptr_t(&kvAllocate);kvTable[2]=uintptr_t(&kvFree);kvTable[3]=uintptr_t(&ciSymbol);kvTable[4]=uintptr_t(&csName);kvTable[9]=uintptr_t(&combinedSymbol);*reinterpret_cast<uint32_t*>(0x1031a6a0)=uint32_t(uintptr_t(&keyValuesSystem));*reinterpret_cast<uint32_t*>(0x1031a4c0)=uint32_t(uintptr_t(&forbiddenLock));*reinterpret_cast<uint32_t*>(0x1031a4d4)=uint32_t(uintptr_t(&missingMessage));*reinterpret_cast<uint32_t*>(0x1031a4e4)=uint32_t(uintptr_t(&forbiddenMessage));EngineCRTReferenceFixture runtime(image);{PrivateX86BoundaryObserverFixture observer{{0x102de494,0,0,0},managerRegistration};observer.configure(true);reinterpret_cast<void(__cdecl*)()>(0x1030d430)();observer.configure(false);}require(exits==1,"actual manager initialized");
+ wr<uint32_t>(emptyManager.data(),0,0x103555ac);wr<uint32_t>(emptyManager.data(),0x3c,0xffff);wr<uint32_t>(emptyManager.data(),0x40,UINT32_MAX);const auto sc=rd<uint32_t>(manager,0x44);require(sc&&!live(ptr(sc))&&block(ptr(sc)).size==192,"retired initial symbol cache");wr<uint32_t>(emptyManager.data(),0x44,sc);wr<uint32_t>(emptyManager.data(),0x58,8);wr<uint32_t>(emptyManager.data(),0x78,0x1000ce30);for(size_t at:{0x88u,0x90u,0x94u})wr<uint32_t>(emptyManager.data(),at,UINT32_MAX);emptyManager[0xa4]=1;checkManager(0);EngineEventDebugReferenceFixture debug(image,runtime);debug.construct(0);debug.construct(1);reinterpret_cast<void(__cdecl*)()>(0x10312cb0)();auto quote=expectedQuote();require(std::memcmp(reinterpret_cast<const void*>(0x106b82b0),quote.data(),quote.size())==0,"genuine quote converter");std::ofstream states(std::string(argv[4])+".states",std::ios::binary);require(bool(states),"parser state output");unsigned loadCount=0;
+ auto load=[&](const std::string& data){require(data.find(char(0))==std::string::npos,"source NUL");std::vector<uint8_t> bytes(data.size()+34,0xb6);std::memcpy(bytes.data()+16,data.data(),data.size());bytes[data.size()+16]=bytes[data.size()+17]=0;const auto original=bytes;alignas(16)std::array<uint8_t,80> buffer;buffer.fill(0xcd);std::memset(buffer.data()+16,0,48);const auto bguard=buffer;auto* rec=buffer.data()+16;reinterpret_cast<void*(__thiscall*)(void*,int,int,uint8_t)>(0x10257260)(rec,0,0,0);reinterpret_cast<void(__thiscall*)(void*,void*,int,int,uint8_t)>(0x10257370)(rec,bytes.data()+16,int(data.size()+2),int(data.size()),9);auto root=make("placeholder");require(reinterpret_cast<bool(__thiscall*)(void*,const char*,void*,void*,const char*,void*)>(0x10255be0)(root,"listener-schema",rec,nullptr,nullptr,nullptr),"actual schema parse");require(!peer(root),"one root");for(auto schema=child(root);schema;schema=peer(schema))require(reinterpret_cast<bool(__thiscall*)(void*,void*)>(0x10175180)(manager,schema),"actual schema registration");std::vector<const void*> all;extract(root,all);retainedCount=std::max(retainedCount,rd<uint32_t>(manager,0x10));retainedTree=rd<uint32_t>(manager,0x7c);auto before=registry(all);require(all.size()+3==liveCount(),"input/registry/CRT/debug exclusive ownership");dispose(root);all.clear();require(registry(all)==before&&all.size()+3==liveCount(),"schemas and memberships survive input retirement");require(bytes==original,"borrowed input bytes immutable");for(size_t k=0;k<16;++k)require(buffer[k]==bguard[k]&&buffer[64+k]==bguard[64+k],"buffer guards");require(rd<uint32_t>(image.base,0x6af7d8)==0&&rd<uint32_t>(image.base,0x6af7dc)==0&&rd<uint32_t>(image.base,0x412600)==0x1031c308&&rd<uint32_t>(image.base,0x412604)==0&&rd<uint32_t>(image.base,0x412608)==0,"parser state cleanup");emit(states,loadCount++);states.write(reinterpret_cast<const char*>(0x106a77c8),32768);emit(states,uint32_t(0));for(unsigned i=0;i<64;++i){auto id=rd<uint32_t>(image.base,0x412500+i*4);emit(states,uint32_t(id==UINT32_MAX?0:id==0?1:2));if(id!=UINT32_MAX&&id!=0)text(states,csName(&kvProxy,nullptr,id));}emit(states,uint32_t(*runtime.errorSlot()));};
+ load(source);PrivateX86BoundaryObserverFixture membershipObserver{{0x10174380,0x101743c5,0x10173ee0,0},membershipObservation};
+#else
+ auto guarded=std::make_unique<Guarded>();guarded->before.fill(0xf1e2d3c4b5a69788ull);guarded->after.fill(0xf1e2d3c4b5a69788ull);guarded->debug.construct(0);guarded->debug.construct(1);auto& schemas=guarded->schemas;Registry memberships(schemas,storage);auto load=[&](const std::string& data){auto parsed=sourceMaterialKeyValuesParseCandidate(data);require(parsed.roots.size()==1,"one owned schema root");for(auto& s:parsed.roots[0].children)require(sourceEventSchemaRegisterInt32Candidate(schemas,&s),"owned schema registration");memberships.sync();auto before=registry(schemas,memberships);parsed.roots.clear();parsed.roots.shrink_to_fit();require(before==registry(schemas,memberships),"owned persistent schemas");};load(source);ownGuards(*guarded);
+#endif
+ bool reset=false;
+ for(unsigned step=0;step<count;++step){const auto& op=operations[step];warnings.clear();int32_t result=0;const auto original=op.text;const auto beforeAllocations=blocks.size();
+#ifndef _WIN64
+  if(op.kind==1){require(!reset,"no post-reset dictionary reuse in this gate");auto* name=op.nullName?nullptr:op.text.c_str();auto address=rd<uint32_t>(reinterpret_cast<void*>(uintptr_t(rd<uint32_t>(manager,0))),12);require(address==0x10174ed0,"actual add vtable");membershipObserver.configure(true);result=reinterpret_cast<int32_t(__thiscall*)(void*,void*,const char*,bool)>(address)(manager,reinterpret_cast<void*>(listenerPointer(op.listener)),name,op.server!=0);membershipObserver.configure(false);}
+  else if(op.kind==2){auto address=rd<uint32_t>(reinterpret_cast<void*>(uintptr_t(rd<uint32_t>(manager,0))),20);require(address==0x10173ee0,"actual remove vtable");membershipObserver.configure(true);reinterpret_cast<void(__thiscall*)(void*,void*)>(address)(manager,reinterpret_cast<void*>(listenerPointer(op.listener)));membershipObserver.configure(false);}
+  else if(op.kind==3){require(!reset,"no reload after reset");load(op.text);}
+  else if(op.kind==4){require(!reset&&step+1==count,"single final reset");auto tc=capacity(retainedCount,2);std::vector<uint8_t> expectedTree(reinterpret_cast<const uint8_t*>(retainedTree),reinterpret_cast<const uint8_t*>(retainedTree)+size_t(tc)*24);for(uint32_t j=0;j<retainedCount;++j){wr<uint32_t>(expectedTree.data(),j*24,j);wr<uint32_t>(expectedTree.data(),j*24+4,j?j-1:UINT32_MAX);}reinterpret_cast<void(__thiscall*)(void*)>(0x10175030)(manager);checkManager(0);for(size_t at:{0x18u,0x1cu,0x24u,0x28u})require(rd<uint32_t>(manager,at)==0,"reset wrapper storage retired");require(std::memcmp(reinterpret_cast<const void*>(retainedTree),expectedTree.data(),expectedTree.size())==0&&liveCount()==4,"whole retained dictionary free list/only CRT/debug/dictionary live");reset=true;}
+  std::vector<const void*> all;std::string snapshot;if(!reset){snapshot=registry(all);require(all.size()+3==liveCount(),"exclusive live registry/wrapper ownership");}else{std::ostringstream s(std::ios::binary);emit(s,uint32_t(0));emit(s,uint32_t(0));emit(s,uint32_t(0));snapshot=s.str();}debug.check(0);debug.check(1);
+#else
+  if(op.kind==1){require(!reset,"no owned post-reset add");result=memberships.add(listenerPointer(op.listener),op.nullName?nullptr:op.text.c_str(),op.server!=0);warnings=std::move(memberships.missing);memberships.missing.clear();}
+  else if(op.kind==2)memberships.remove(listenerPointer(op.listener));else if(op.kind==3)load(op.text);else if(op.kind==4){require(!reset&&step+1==count,"one owned reset");memberships.reset();reset=true;}
+  auto snapshot=registry(schemas,memberships);ownGuards(*guarded);
+#endif
+  require(op.text==original,"operation source immutable");emit(out,step);emit(out,op.kind);emit(out,result);emit(out,op.kind==3?UINT32_MAX:uint32_t(blocks.size()-beforeAllocations));emit(out,uint32_t(warnings.size()));for(const auto& w:warnings)text(out,w);out.write(snapshot.data(),snapshot.size());writeHistory(out);listenerGuards();guards();}
+ require(reset,"final reset required");for(const auto& h:history)require(!live(reinterpret_cast<void*>(h.pointer)),"all wrappers retired before listener owners");
+#ifndef _WIN64
+ reinterpret_cast<void(__cdecl*)()>(0x10317540)();checkManager(0,true);require(liveCount()==3,"only debug strings/CRT after manager retirement");debug.retire(1);debug.retire(0);auto expected=runtime.stop();auto finalManager=emptyManager;wr<uint32_t>(finalManager.data(),0,0x1033e76c);wr<uint32_t>(finalManager.data(),0x98,uint32_t(retainedTree));require(std::memcmp(manager,finalManager.data(),finalManager.size())==0,"whole retired manager state");std::memcpy(expected.data()+0x6443c8,finalManager.data(),finalManager.size());for(size_t at=0x42c64c;at<=0x42c65c;at+=4){auto value=at<0x42c658?UINT32_MAX:1u;require(rd<uint32_t>(image.base,at)==value,"tree sentinel");wr<uint32_t>(expected.data(),at,value);}debug.applyFinal(expected);std::memcpy(expected.data()+0x6b82b0,quote.data(),quote.size());std::memcpy(expected.data()+0x6a77c8,image.base+0x6a77c8,32768);std::memcpy(expected.data()+0x412500,image.base+0x412500,256);wr<uint32_t>(expected.data(),0x412600,0x1031c308);require(std::memcmp(image.base,expected.data(),image.size)==0,"unrelated engine/CRT/parser/debug state changed");image.verify();providers.verify();states.close();require(bool(states),"states closed");std::ofstream observations(std::string(argv[4])+".observations",std::ios::binary);emit(observations,workerEntries);emit(observations,recursiveEntries);emit(observations,removeEntries);observations.close();require(bool(observations),"observations closed");
+#else
+ require(liveCount()==0,"all owned wrapper/vector allocations retired");guarded->debug.retire(1);guarded->debug.retire(0);guarded.reset();
+#endif
+ listenerGuards();borrowed.clear();guards();out.close();require(bool(out),"output closed");std::cout<<R"({"operations":)"<<count<<R"(,"wrappers":)"<<history.size()<<R"(,"passed":true})"<<std::endl;
+ }catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 1;}}

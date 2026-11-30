@@ -1,0 +1,44 @@
+"""Whole-image queue storage/splitting/growth evidence; execution remains unverified."""
+import hashlib,json,re,subprocess,sys,tempfile,shutil
+from pathlib import Path
+from audit_skill_config_command_pipeline import audit,GAME
+from verify_sliding_door_spawn import verify_installed_ranges
+ROOT=Path(__file__).resolve().parent.parent
+PRIOR=Path('D:/SFM64-development-tests/20261130-command-buffer-lifecycle-final/verify-h85v1fe1/results.json')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def main():
+ parent=Path(sys.argv[1]).resolve();assert parent.is_relative_to(Path('D:/SFM64-development-tests').resolve());parent.mkdir(parents=True,exist_ok=True)
+ run=Path(tempfile.mkdtemp(prefix='verify-',dir=parent));print(run,flush=True)
+ assert sha(PRIOR)=='127c45f88d3b05a8ce6f5bd14c9baee526521818244863f2b1642a6116914eb8'
+ prior=json.loads(PRIOR.read_text());guards=dict(prior['sources']);guards[str(PRIOR)]=sha(PRIOR)
+ deps=json.loads((ROOT/'publication/stage/docs/build-status.json').read_text())['editor_source_dependencies'];assert len(deps)==543
+ guards.update({str(ROOT/p):h for p,h in deps.items()})
+ for name in ('probe_empty_command_executor.cpp','build_empty_command_executor.cmd','verify_empty_command_executor.py'):guards[str(ROOT/'work'/name)]=sha(ROOT/'work'/name)
+ assert all(sha(p)==h for p,h in guards.items())
+ audit(run/'static')
+ engine,spans=verify_installed_ranges(GAME/'bin/engine.dll',run/'executor-services.local.txt',[
+ ('whole executor',0x10144d50,0x10144f36),('whole split getter',0x10083550,0x100835a7),('whole split setter',0x100835b0,0x10083663),('whole flag setter',0x10083670,0x100836dd),('whole TLS init',0x10307560,0x1030757e),('whole TLS cleanup',0x10314d90,0x10314d9b),('whole begin processing',0x1025ffe0,0x10260011),('whole dequeue',0x10260950,0x102609c1),('whole finish processing',0x102609d0,0x10260aae),('whole tokenizer reset',0x1024e630,0x1024e63b)])
+ assert engine.word(0x103ffa9c)==0x103ffaa0 and engine.word(0x103ffaa0)==0x1033389c
+ assert [engine.word(0x1033389c+o) for o in (0x14,0x18,0x3c)]==[0x10083550,0x100835b0,0x10083670]
+ p=subprocess.run(['cmd','/c',str(ROOT/'work/build_empty_command_executor.cmd'),str(run)],cwd=ROOT,capture_output=True,text=True,creationflags=subprocess.CREATE_NO_WINDOW)
+ assert p.returncode==0,(p.stdout,p.stderr)
+ log=(run/'build.log').read_text();assert not re.search(r'\b(?:warning|error) [A-Z]+\d+',log,re.I)
+ providers=run/'providers';providers.mkdir()
+ for name in ('tier0.dll','vstdlib.dll'):
+  source=GAME/'bin'/name;guards[str(source)]=sha(source);shutil.copy2(source,providers/name);guards[str(providers/name)]=sha(source)
+ exe=run/'empty_executor_x86.exe';runs=[]
+ for i in range(2):
+  p=subprocess.run([str(exe),str(GAME/'bin/engine.dll'),str(providers)],cwd=run,capture_output=True,text=True,timeout=30,creationflags=subprocess.CREATE_NO_WINDOW)
+  (run/f'run-{i}.stdout.txt').write_text(p.stdout);(run/f'run-{i}.stderr.txt').write_text(p.stderr)
+  assert p.returncode==0,(p.returncode,p.stdout,p.stderr)
+  result=json.loads(p.stdout);assert result==dict(passed=True,empty_executor_calls=1,commands_dispatched=0);runs.append(result)
+ assert all(sha(p)==h for p,h in guards.items())
+ result=dict(status='PARTIALLY_VERIFIED_COMMAND_PIPELINE',executable=str(exe),executable_sha256=sha(exe),warnings=0,runs=runs,
+  guarded_inputs=guards,spans=spans,
+  verified=['actual original executor on five empty buffers; real main thread/TLS/split setters and flags',
+ 'whole image predicted tick transitions for all five buffers; exact TLS restoration; seven live owners unchanged',
+ 'actual captured buffer/TLS cleanup, balanced allocator, code protections and guard/retired poison checks'],
+  unverified=['populated executor/registered command dispatch','config loading','native64 executor logic','full post-retirement image prediction','concurrency/alternate split state'],
+  boundary='atexit registration captured exactly as accepted lifecycle fixture; actual captured cleanup executes')
+ (run/'results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(receipt=str(run/'results.json'),sha256=sha(run/'results.json'),executable=str(exe),executable_sha256=sha(exe)),indent=2))
+if __name__=='__main__':main()
