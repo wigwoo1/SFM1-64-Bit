@@ -1002,3 +1002,34 @@ The complete editor and its 543 source dependencies are unchanged. The current
 published package is retained byte for byte; no editor rebuild or new runtime
 test was performed for this synchronization. Private reference binaries, inputs,
 disassembly and receipts remain excluded. Full SFM compatibility is incomplete.
+
+### Current bounded rules and cache research (2026-12-01)
+
+The November 30 note describing the inherited candidate as uncompiled is now
+superseded by verified isolated native x64 construction and retirement tests.
+The current bounded profile composes configuration, voice menus, round/final
+rules, four authored teams, five event subscriptions, a typed rules registry
+and a copied-data publication table. Native system membership references the
+actual owner roots and checks registration and retirement before service cleanup.
+
+Separate tests cover actual cache record/frame ownership and three-section
+dispatch. The latest full rules initializer comparison freshly built original
+x86 and independent native x64 test executables with zero warnings, repeated
+each twice, and matched seven independent state streams. Forced initialization
+drains pending listen/map configuration before a second skill configuration;
+command ordering, queue ticks, file reads, recording hooks, whole-owner state
+and cleanup are checked. The native test runs without original runtime inputs.
+
+These are controlled research profiles, not complete world startup or editor
+features. Native generic cache sections do not establish complete model-specific
+cache clients. Broader pre-entity/world composition, standard entity lifecycle,
+arbitrary scenes, failed/repeated initialization semantics, transactional failure
+cleanup and application workflow compatibility remain unverified. Native logical
+structures and observation formats are not the original C++ binary interface.
+
+All 543 editor dependencies remain unchanged. The previously published editor
+ZIP is retained byte for byte, with its previous 18 compiler warnings; this
+synchronization performs no editor rebuild or new runtime/rendering test.
+Original code arrays, provider binaries, assets, sessions, private receipts,
+disassembly and local logs remain excluded. Some public reference scripts require
+separately owned original installations and private historical evidence.

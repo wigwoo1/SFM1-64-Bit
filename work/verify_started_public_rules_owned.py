@@ -1,0 +1,73 @@
+"""Full independently owned native64 started-public final rules lifetime gate."""
+import hashlib,json,re,struct,subprocess,sys,tempfile
+from datetime import datetime,timezone
+from pathlib import Path
+from started_rules_owner_test_adaptation import candidate_source,fixture_source,probe_source,build_source
+from verify_public_rules_creation_owned import source_guards
+from verify_started_public_rules_reference import primary_oracle,started_oracle
+from verify_public_rules_creation_reference import publication_oracle
+from verify_unified_final_rules_reference import service_oracle,team_oracle,compare
+from verify_composed_base_voice import verify_pe
+from verify_sliding_door_spawn import verify_installed_ranges
+from audit_source_inline_numbering import DUMP
+ROOT=Path(__file__).resolve().parent.parent
+TEST=Path('D:/SFM64-development-tests')
+GAME=Path('F:/SteamLibrary/steamapps/common/SourceFilmmaker/game')
+PINNED=TEST/'20261201-native-borrowed-root-dispatch1/verify-hgspl9mv/results.json'
+PIN='c4d3f36d0f34cee47479a61fecb2ac3ea31ce6966f0901422680756da6d29df5'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+def main(directory):
+    directory=Path(directory).resolve();assert directory.is_relative_to(TEST.resolve());directory.mkdir(parents=True,exist_ok=True)
+    run=Path(tempfile.mkdtemp(prefix='verify-',dir=directory));print(run,flush=True);protected=source_guards()
+    assert sha(PINNED)==PIN;protected[str(PINNED)]=PIN;pinned=json.loads(PINNED.read_text());assert sha(pinned['native']['executable'])==pinned['native']['executable_sha256']
+    for path,wanted in pinned['guarded_inputs'].items():assert sha(path)==wanted,path;assert path not in protected or protected[path]==wanted,path;protected[path]=wanted
+    def visit(path):
+        path=Path(path).resolve();name=str(path)
+        if name in protected:return
+        protected[name]=sha(path)
+        if path.suffix in ('.h','.cpp'):
+            for inc in re.findall(r'^\s*#include\s*"([^"\r\n]+)"',path.read_text(),re.M):visit(path.parent/inc)
+        if path.suffix=='.py':
+            for module in re.findall(r'^from (\w+) import ',path.read_text(),re.M):
+                sibling=path.parent/(module+'.py')
+                if sibling.exists():visit(sibling)
+    for name in ('source_started_public_rules_owner_candidate.h','started_public_rules_owned_test_fixture.h','started_public_rules_owned_observation_fixture.h','started_rules_owner_test_adaptation.py','probe_started_public_rules_owned.cpp','build_started_public_rules_owned.cmd','verify_started_public_rules_owned.py'):visit(ROOT/'work'/name)
+    for name,body in [('source_started_public_rules_owner_candidate.h',candidate_source()),('started_public_rules_owned_test_fixture.h',fixture_source()),('probe_started_public_rules_owned.cpp',probe_source()),('build_started_public_rules_owned.cmd',build_source())]:assert (ROOT/'work'/name).read_text()==body,name
+    # Whole installed methods/actual final virtual slots, no generic-callback
+    # assumption and no original output promoted to expected native data.
+    image,spans=verify_installed_ranges(GAME/'tf/bin/server.dll',run/'final-system-callbacks.local.txt',[
+      ('whole final Init thunk',0x101505e0,0x101505f0),('whole known pre-entity/post-create RET',0x1002ac90,0x1002ac91)])
+    assert image.word(0x10506404+4)==0x101505e0 and image.word(0x10506404+0x10)==image.word(0x10506404+0x204)==0x1002ac90
+    reference=subprocess.run([sys.executable,str(ROOT/'work/verify_started_public_rules_reference.py'),str(run/'reference')],cwd=ROOT,capture_output=True,text=True,timeout=360)
+    (run/'reference-build-console.local.txt').write_text(reference.stdout+reference.stderr);assert reference.returncode==0,(reference.returncode,reference.stdout,reference.stderr)
+    match=re.search(r'\{\s*"receipt"\s*:',reference.stdout);assert match,reference.stdout;report=json.loads(reference.stdout[match.start():]);reference_receipt=Path(report['receipt']);ref=json.loads(reference_receipt.read_text())
+    assert sha(reference_receipt)==report['sha256'] and sha(ref['executable'])==ref['executable_sha256'] and ref['warnings']==0 and len(ref['runs'])==2
+    primary,labels=primary_oracle();publication,publication_labels=publication_oracle();service=service_oracle();started=started_oracle();whole,_=team_oracle();marker=lambda profile:struct.pack('<5I',0,0,profile,0,0xe102)
+    a=whole.find(marker(1));b=whole.find(marker(2));assert 0<a<b;teams=whole[a:b];streams={'primary':primary,'services':service,'teams':teams,'publication':publication,'started':started}
+    for name,value in streams.items():assert hashlib.sha256(value).hexdigest()==ref['expected'][name]['sha256'];(run/f'expected-{name}.bin').write_bytes(value)
+    owned=run/'owned';owned.mkdir();build=subprocess.run(['cmd','/c',str(ROOT/'work/build_started_public_rules_owned.cmd'),str(owned)],cwd=ROOT,capture_output=True,text=True,timeout=300)
+    (owned/'build-console.local.txt').write_text(build.stdout+build.stderr);log=(owned/'build.log').read_text() if (owned/'build.log').exists() else '';assert build.returncode==0,(build.returncode,log);assert not re.search(r'\b(?:warning|error)\b',log,re.I),log
+    exe=owned/'started_public_rules_owned_x64.exe';executable_digest=verify_pe(exe,0x8664,0x20b)
+    imports=subprocess.run([str(DUMP),'/nologo','/imports',str(exe)],capture_output=True,text=True,check=True,timeout=60).stdout;(owned/'imports.local.txt').write_text(imports)
+    dlls=[name.lower() for name in re.findall(r'^\s+([\w.-]+\.dll)\s*$',imports,re.M|re.I)];assert dlls==['kernel32.dll'],dlls
+    raw=exe.read_bytes().lower();assert all(name not in raw for name in (b'engine.dll',b'server.dll',b'tier0.dll',b'vstdlib.dll',b'datacache.dll',b'filesystem_stdio.dll'))
+    runs=[]
+    for repeat in range(2):
+        wire=owned/f'states-{repeat}.bin';p=subprocess.run([str(exe),'-','-',str(reference_receipt.parent/'files'),str(wire)],cwd=owned,capture_output=True,text=True,timeout=120,creationflags=0x08000000)
+        (owned/f'run-{repeat}.stdout.local.txt').write_text(p.stdout);(owned/f'run-{repeat}.stderr.local.txt').write_text(p.stderr);assert p.returncode==0,(p.returncode,p.stdout,p.stderr,str(run))
+        actual_report=json.loads(p.stdout);owner_size=actual_report.pop('native_owner_bytes');table_size=actual_report.pop('native_table_bytes');assert owner_size>0 and table_size>0
+        assert actual_report==dict(passed=True,reference_owner_wire_bytes=2316,teams=4,subscriptions=5,commands_dispatched=4,config_opens=3,recorder_calls=7,unsupported_rejections=10,public_rejections=16,table_rejections=13,factory_calls=1,post_create_calls=1),actual_report
+        compare(wire,primary,labels);compare(str(wire)+'.services.bin',service);compare(str(wire)+'.teams.bin',teams);compare(str(wire)+'.publication.bin',publication,publication_labels);compare(str(wire)+'.started.bin',started)
+        outputs={name:sha(wire if name=='primary' else str(wire)+'.'+name+'.bin') for name in streams};runs.append(dict(repeat=repeat,result=actual_report,native_owner_bytes=owner_size,native_table_bytes=table_size,outputs=outputs));print(f'PASS native actual started public rules repeat{repeat}:5independent streams,real borrowed registration/removal and balanced owners',flush=True)
+    for path,wanted in protected.items():assert sha(path)==wanted,path
+    for path,wanted in ref['guarded_inputs'].items():assert sha(path)==wanted,path
+    deps=json.loads((ROOT/'publication/stage/docs/build-status.json').read_text())['editor_source_dependencies'];assert len(deps)==543
+    for path,wanted in deps.items():assert sha(ROOT/path)==wanted,path
+    assert sha(exe)==executable_digest;protected.update(ref['guarded_inputs']);protected[str(reference_receipt)]=sha(reference_receipt)
+    result=dict(status='VERIFIED_BOUNDED_NATIVE64_STARTED_PUBLIC_FINAL_RULES_CONSTRUCTION_RETIREMENT',verified_utc=datetime.now(timezone.utc).isoformat(),native=dict(executable=str(exe),executable_sha256=executable_digest,warnings=0,direct_imports=dlls),reference=dict(receipt=str(reference_receipt),sha256=sha(reference_receipt),executable=ref['executable'],executable_sha256=ref['executable_sha256']),runs=runs,guarded_inputs=protected,static_spans=spans,streams={name:dict(bytes=len(value),sha256=hashlib.sha256(value).hexdigest()) for name,value in streams.items()},editor_dependencies_unchanged=543,editor_rebuilt=False,
+      verified=['fresh strict original x86 and independent native x64 builds;zero warnings,two complete runs each match5independently authored streams','one actual native membership policy borrows configRoot and final base.root;native services contain no shadow pre-start systems or root copies','actual native config constructor defers then actual startup holds3frames and initializes config;full public/factory construction later immediately registers actual per-frame final owner','public typed registry/table/factory/post-create and whole config/voice/team/event/queue/control lifetime behavior match original;13table+16public+10final refusals preserved','actual rules destructor unregisters before owner deletion;config remains until service retirement;both collections/cache owners retire after roots;all guarded voice/table/cache/section/frame/collection/team/event storage balances','same native width above4GiB for actual owners/root/context/function/table/listener bindings;PE32+/asInvoker/8MiB/directKERNEL32only;no original-runtime inputs/imports/DLL names','prior accepted candidates/probes/receipts remain unchanged,543editor dependencies intact'],
+      limitations=['full application/editor integration still pending;fresh controlled clock0/free-edict1/default controls/authored files/5schema domain,not arbitrary SFM behavior','late-added final root Init is NOT automatically invoked by construction;native explicit initializer refuses unverified final Init instead of generic success;separate reference must close true101505E0->virtualA8 skill/config effects','known preEntity/post-create are installed RET leaves;general callbacks,initialization retry/replacement/failure/concurrent mutation not verified','native3generic empty sections prove actual resource/frame forwarding,not original model-specific native clients/complete MDLCache;original uses3genuine empty model-owned sections','construction failure after side effects is not claimed transactional;partial team/entity ownership rollback and complete world/standard entities/derived Spawn remain unverified','native logical data/sizeof differ from original C++ABI;wire normalization is observation only,not object-layout equivalence;original declared raw team/engine record boundaries retained'])
+    receipt=run/'results.json';receipt.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(receipt=str(receipt),sha256=sha(receipt),native_executable=str(exe),native_sha256=sha(exe),protected=len(protected)),indent=2))
+
+if __name__=='__main__':main(sys.argv[1])

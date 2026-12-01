@@ -34,7 +34,7 @@
       "size": 4665
     },
     "docs/sync-status.json": {
-      "sha256": "c7d0c02013fd7549d7a966a72e76dad04803e4364f9c399e54ec985a3108bb54",
+      "sha256": "86b2512a3cdeba2523ccd6487351ec36ddedddcef74bcc5622e37f79ec947594",
       "size": 165
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
@@ -42,8 +42,8 @@
       "size": 1351033
     },
     "publication/README.md": {
-      "sha256": "07a7f902e225bcedc5f7676f459a61771edb7668de336cee1cf85776eceaf541",
-      "size": 106791
+      "sha256": "b1babb75bafcf70f1da4e80d99ee52d7ab7f3475981dba2abfa60cad135f4b2d",
+      "size": 108804
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -340,6 +340,10 @@
     "work/audit_film_shot_time_x64.cpp": {
       "sha256": "8a047a278a609e1786b0cb765a840382bc93c8c67bc6d969f5f50a52c02624c4",
       "size": 824
+    },
+    "work/audit_final_rules_composition.py": {
+      "sha256": "312981f26ffb2b58c2ca45cee7ed0e3613dd97d5bd0de84e443d54c27e8e5b77",
+      "size": 8024
     },
     "work/audit_flex_rule_operands.py": {
       "sha256": "3dcd4b787d459cf827872f3dbc7f51f36c3f2f8fb632b97bb66c53358859f408",
@@ -641,6 +645,10 @@
       "sha256": "c205e3ee7f209322c3b5a8d40ef739e121c12d435cd8fa2f79fc4d4921fab687",
       "size": 4477
     },
+    "work/audit_world_precache_dependencies.py": {
+      "sha256": "e9df6c6eeb95ec00714ffba26f730287a9dbf7a24c11efa91b11e274608d0dd4",
+      "size": 13014
+    },
     "work/avoid_scene_index_snapshot_copy.py": {
       "sha256": "c8d19687ee189dad00af494fb2a0ca1624e5a8a4e7dcec8c706ed554c6bbcdf3",
       "size": 998
@@ -704,6 +712,10 @@
     "work/bind_restore_registered_callbacks.py": {
       "sha256": "544c2137e3cd82581a2ff577486931a4e43cb7e4711b38764607b4685fbfbf1d",
       "size": 3993
+    },
+    "work/borrowed_root_dispatch_test_adaptation.py": {
+      "sha256": "e08fd17603500f9feaaec287d24ba21a251e771001e460eeac3c6dd8ecb7be95",
+      "size": 6386
     },
     "work/bounded_frame_writer_candidate.h": {
       "sha256": "5443e88baec84eee836a23fc710b53f20321dae6fb0211965ba3051a15635805",
@@ -929,6 +941,10 @@
       "sha256": "2193ab17045a75f05e9964c76325c166547275e7decf0e69301e8e35144a3d69",
       "size": 391
     },
+    "work/build_borrowed_root_game_system_dispatch_owned.cmd": {
+      "sha256": "acb5cb3f0690caa855aea3f662e6f494efc8df98252156a826b7d2b4835dec65",
+      "size": 610
+    },
     "work/build_bounds_plane_side.cmd": {
       "sha256": "5bfb94c32224672bd5b5c7cc8bc9207e55bafc5464e7aa296b8cd1b2aaa18d22",
       "size": 723
@@ -1024,6 +1040,14 @@
     "work/build_builtin_error_material_seed.cmd": {
       "sha256": "f81ce2a175db37c87803c87afbbcf9ed114233db74b3bbfd3bdbdb5f116da23a",
       "size": 1276
+    },
+    "work/build_cache_record_frame_reference.cmd": {
+      "sha256": "70000c8194b2c049477cca1796bfde53c1ae89f306c22af39e8d2db9c5921e25",
+      "size": 564
+    },
+    "work/build_cache_resource_section_owned.cmd": {
+      "sha256": "f47f616d53dd9598aa92761657ba1309656c06ada31986564e47d0fde466449d",
+      "size": 564
     },
     "work/build_cached_channel_copy_tests.cmd": {
       "sha256": "fa58737cb749d32c33cc853bd16ca511b501fc132dc9f2bbc7dc67e64cd14424",
@@ -2245,6 +2269,22 @@
       "sha256": "d3b62ea874e7cc83ffe6a1980a9029c742829ffe024fc11e7c0c17f98b7d7852",
       "size": 439
     },
+    "work/build_final_rules_controls_owned.cmd": {
+      "sha256": "925fa347cf7d05fbf8963f771f746cdbf8297e8ffaf8aaaaa32370d8c88d1441",
+      "size": 550
+    },
+    "work/build_final_rules_controls_reference.cmd": {
+      "sha256": "e7fef03d1f15c56ab623a60667685648dddf603ccf4443909b30edf6b062c025",
+      "size": 550
+    },
+    "work/build_final_rules_init_owned.cmd": {
+      "sha256": "1fc6f3ad4dea4e68aef338952d333c2dca06797daf3a3b06530b91fe31d5649b",
+      "size": 556
+    },
+    "work/build_final_rules_init_reference.cmd": {
+      "sha256": "6e96377a3de9125e05ec092c832b3c2542c046c14273c9b7e347ded5650cc3c9",
+      "size": 568
+    },
     "work/build_flex_buffer_reuse_profile.cmd": {
       "sha256": "3a91670685d035ecb57b71d647779b57519ef1dfd93e8fae1fa99879146c7f10",
       "size": 439
@@ -2356,6 +2396,10 @@
     "work/build_game_event_dispatch.cmd": {
       "sha256": "bd608be7a2808b4f575410d8a3a7ed3a7d106469fc7692afaca41f210550ee99",
       "size": 988
+    },
+    "work/build_game_system_cache_dispatch_reference.cmd": {
+      "sha256": "37791062066936ff8c333704b6eb442fb1e16308361c8698acf69f38ece50b57",
+      "size": 588
     },
     "work/build_game_system_growth.cmd": {
       "sha256": "ad38ac40bc25abf1c5e0ce27ae128808dd46afef9c96c73412d8c661310038d1",
@@ -2736,6 +2780,14 @@
     "work/build_inherited_rules_construction.cmd": {
       "sha256": "db88f262b17518e7eac3e1ab0ceb5c9803938d02dced2f2bb2067f97f456fbc0",
       "size": 574
+    },
+    "work/build_inherited_rules_owned.cmd": {
+      "sha256": "cfef5b5dfd04b2d94fc47593c0e841a334f5bd63c8342dbec989cb8511fd7e08",
+      "size": 553
+    },
+    "work/build_inherited_rules_reference.cmd": {
+      "sha256": "452090fdfb704e185eecc92f1b3ba88c02ee7c4ac7712fa9d1122d0065b50e6a",
+      "size": 565
     },
     "work/build_inline_map_cache_test.cmd": {
       "sha256": "42328174c5c280319428b7eca796d6774b03d2d928b8946afe94a314c48a23a7",
@@ -3489,9 +3541,21 @@
       "sha256": "7cadecaef66ba0fa45ebc47c5d063f6fe638f32d9bcb95c8a738e37097a02169",
       "size": 608
     },
+    "work/build_middle_rules_owned.cmd": {
+      "sha256": "091b96b2f57a472e346412e8b2953ea91aeec27c2fe0fdb9fec2a5a7c8be5902",
+      "size": 544
+    },
+    "work/build_middle_rules_reference.cmd": {
+      "sha256": "3842203227a85ab347cbf1afcf278f5453f3c02a7f9e6cd57d1ee005e31736d6",
+      "size": 556
+    },
     "work/build_minimal_x86_startup.cmd": {
       "sha256": "8d1da1b5b44580e4fdc774dede2de30852a33b96621a785c177222b643d243ea",
       "size": 401
+    },
+    "work/build_mixed_game_system_cache_owned.cmd": {
+      "sha256": "b40d4b0a04164933b04d5341ed03ea02da9c8f5f195b4c9b7353773ae46287d9",
+      "size": 567
     },
     "work/build_mixed_undo_capture.cmd": {
       "sha256": "5fd9e749260dc487d166cfe5ddd846d0d47605c94d06e54ddcefcb271a95fdb7",
@@ -3500,6 +3564,10 @@
     "work/build_model_alpha_test_inputs.cmd": {
       "sha256": "f861a477fdd16d7dd5f245e71c153b4213ffaf16b6ad748040d3acfb049c3467",
       "size": 372
+    },
+    "work/build_model_cache_empty_lifecycle_reference.cmd": {
+      "sha256": "90c7c6c0639bc324571acec627c44ffe8639fdc079d90c6409178cc58e4d8694",
+      "size": 591
     },
     "work/build_model_flex_deformation_test.cmd": {
       "sha256": "c3485f20a2e9b463f7f14931bcb78b590a98d99e3461a1b57572fd5c988873d5",
@@ -4845,6 +4913,14 @@
       "sha256": "6c377c1892558dd5ffad470f113e3e037178072557a356414ac4886aff9d2873",
       "size": 320
     },
+    "work/build_public_rules_creation_owned.cmd": {
+      "sha256": "a0108ffd269089ce8bcbf0f05863aa17d758b00f1fac2de56280a2da0ed5d386",
+      "size": 571
+    },
+    "work/build_public_rules_creation_reference.cmd": {
+      "sha256": "a0b442fd97e380caea1aca96c9d4fd4f7238c8207f444cb4d92392098e9e3da4",
+      "size": 583
+    },
     "work/build_quaternion_angles.cmd": {
       "sha256": "ea6356bfe35792ea8e263cfafd629ccb4f72e0a0966e7e8b69964d2733a195ab",
       "size": 659
@@ -4908,6 +4984,10 @@
     "work/build_rebased_server_services.cmd": {
       "sha256": "c1957e82cfcd53dedb206ed27925e2c564d0451109313fd56cce48ecfaef4412",
       "size": 1012
+    },
+    "work/build_rebased_team_manager_defaults.cmd": {
+      "sha256": "7ecd3c88e39ad42ffea04b7d9c97993c02d2144eae51c5deb30d8f6c9f9ea0b4",
+      "size": 577
     },
     "work/build_rebind_layer_owners.cmd": {
       "sha256": "b83bd0b4999e8f681b37bdd512d15e27928abe4e9fdc2199be52a9f4e1aea148",
@@ -5233,9 +5313,25 @@
       "sha256": "e93be0808f6abb563edc971a94b24cf2f77b3311e3b3227de3791658358a6e0f",
       "size": 458
     },
+    "work/build_round_rules_owned.cmd": {
+      "sha256": "b9c2601d84326005f898c3df288e8b2ac943a01b24e99e1decad8e5c405d9f46",
+      "size": 531
+    },
+    "work/build_round_rules_reference.cmd": {
+      "sha256": "346f490303ec1f99e2a74ff102746b0af650b97f03d65f891cecc4048f1b2d4a",
+      "size": 553
+    },
+    "work/build_round_state_table_reference.cmd": {
+      "sha256": "b6f07865587a7961e38adedf3fc7627b6ffa19f0021257ee7ac6206c424b2366",
+      "size": 561
+    },
     "work/build_rules_skill.cmd": {
       "sha256": "edab223d37ef8b11ab7a9f831f19a29b25f05adbbf89a97242f658d3b7476a29",
       "size": 940
+    },
+    "work/build_rules_string_table_reference.cmd": {
+      "sha256": "5e3f37b8f66479d5617b7561d149b71fe65d1b8d87c2867f30368ec587fe43da",
+      "size": 564
     },
     "work/build_runtime_channel_copy_tests.cmd": {
       "sha256": "231ef2d360b4fec05781c1d05b658bd01c8d56f781d0ff53b391f1e4921b97e1",
@@ -5972,6 +6068,14 @@
     "work/build_specialized_draw_factor64.cmd": {
       "sha256": "b9dd0237a9ceb410f63660800b04cd929b6c1ce3a5a3037b05fca3cc726d2f3d",
       "size": 378
+    },
+    "work/build_started_public_rules_owned.cmd": {
+      "sha256": "ea31fcaceb854debe85b318dd8da1f3071ea124743934b6d855d10afc8950487",
+      "size": 568
+    },
+    "work/build_started_public_rules_reference.cmd": {
+      "sha256": "450f6fb8075e608f4f01b39496bd095fc0ac7f9118d5d86d6fad290023b6d860",
+      "size": 580
     },
     "work/build_static_prop_binding.cmd": {
       "sha256": "d138d29d6240e8e031ffe06eb4fe59fd4081a1a30633ee54dd3cd0b428d91588",
@@ -7181,6 +7285,14 @@
       "sha256": "cdd4cf69ebc88d1e29cfbb8545ffdd69110e603a5c638d17c7eb601d2513a156",
       "size": 359
     },
+    "work/build_unified_final_rules_owned.cmd": {
+      "sha256": "38786b5c75dfe59a132430dd3747b4ff010394636350d27f0489143586e145fa",
+      "size": 565
+    },
+    "work/build_unified_final_rules_reference.cmd": {
+      "sha256": "c4e56b406095dc5c0bba6a6eafb91f622402a9335f852cdc078571054b32b999",
+      "size": 577
+    },
     "work/build_unlit_generic_concrete.cmd": {
       "sha256": "1029b35abaef36e4cd6405fb71558dacfba548c419f66e95f10aa8bc1877a4c0",
       "size": 1326
@@ -7488,6 +7600,10 @@
     "work/builtin_error_material_seed_candidate.h": {
       "sha256": "7739e3bc58f11cc2cac26e9b6c78068ec2743ef6d09e8e52d4ae5f8d507e4318",
       "size": 1101
+    },
+    "work/cache_resource_owned_test_fixture.h": {
+      "sha256": "6e939a1f6cb0d708bad453bbbb44596b9d30534da7c11104d438cec5f64d3417",
+      "size": 7977
     },
     "work/cached_key_search.h": {
       "sha256": "7bac27cbcf65d2f451acb3d0d420cf7b92e15ebefc218cc45206bf185f546648",
@@ -9973,6 +10089,38 @@
       "sha256": "9a141b23425cd99f9a095ad7e7d0b253d05d83c9fcd646310a5b370638aacea6",
       "size": 326
     },
+    "work/final_rules_init_owned_observation_fixture.h": {
+      "sha256": "23dd926ef250a99f16b80b5abae8b9236b35fcc6bc4fee03a88632db162ffbbd",
+      "size": 1306
+    },
+    "work/final_rules_init_owned_test_adaptation.py": {
+      "sha256": "e7544c3f32c426edb6537ffb9c4bb423fd4db716e30e499e8c12f8f3046c7b39",
+      "size": 9994
+    },
+    "work/final_rules_init_reference_observation_fixture.h": {
+      "sha256": "5d7fb22a39ceba6ef279268fd33e4659db46a69a00002258df3a9cd2d2f00839",
+      "size": 1725
+    },
+    "work/final_rules_init_test_adaptation.py": {
+      "sha256": "a7923e7da8500262e5e681e1331488fc2700b02e75ca1526702792ae30fc11fc",
+      "size": 12245
+    },
+    "work/final_rules_init_test_oracle.py": {
+      "sha256": "9fc8c234b2547813e64f0a03ee90e03a94b5d7cb4cdd5e8b34295a5461b550b9",
+      "size": 5742
+    },
+    "work/final_rules_observation_test_fixture.h": {
+      "sha256": "13347695422676e7d6a6dd52e95340c99541f52f0b65c9a571d00da8b9c510b7",
+      "size": 6102
+    },
+    "work/final_rules_reference_fixture.h": {
+      "sha256": "f053e3b8435ca1c7a2d76dedeaf9ae0f867c9a35984d937411c2bffc1afbf453",
+      "size": 7210
+    },
+    "work/final_rules_snapshot_test_fixture.h": {
+      "sha256": "e493a249150fe2e1a0b3c60907c5513859d5b0a12ce1cbe1b4007068ff6c94ea",
+      "size": 5901
+    },
     "work/find_alternate_loose_assets.py": {
       "sha256": "7f59d7c45c1814a9a9a695d88904b8a1c95ab0b0aa277bd9f7ff4d3cd2b80e56",
       "size": 1459
@@ -10752,6 +10900,10 @@
     "work/inherited_rules_reference_fixture.h": {
       "sha256": "18d6b44909b99c31c49ef67d36e15f41ffc7a00041c1c5d4cd5404d452052a1c",
       "size": 6318
+    },
+    "work/inherited_rules_snapshot_test_fixture.h": {
+      "sha256": "867efaa0da8871bca55c29a9bd3260e0ef3cbbcccf4c6a2aa26f90001a485331",
+      "size": 5183
     },
     "work/initialize_float_layer_keys.h": {
       "sha256": "f20c53e6dacd026208f0024f35aaa12eaced68434462e53c4cbd3e0e999a6b99",
@@ -11896,6 +12048,22 @@
     "work/mesh_primitive_count_native_bytes.h": {
       "sha256": "a456b12d615fb9e6ec8129d28a58b35eb5e74671060700bcf42b23023fa199a9",
       "size": 707
+    },
+    "work/middle_rules_crt_test_fixture.h": {
+      "sha256": "a71aa64cfc7128660ffad4edd5f44d40df71103bcbbefafc76fcc2bc557fc038",
+      "size": 5522
+    },
+    "work/middle_rules_reference_fixture.h": {
+      "sha256": "66080999c57a71a5a50fd087bb5ae4de44eebd3a39edfa2948e1403063ad2175",
+      "size": 6539
+    },
+    "work/middle_rules_snapshot_test_fixture.h": {
+      "sha256": "ca91745f9ad82b1d128059dd87646922b194dbe1b083ef1ad273a68b6d2235d3",
+      "size": 5464
+    },
+    "work/middle_rules_tokenizer_observation_test_fixture.h": {
+      "sha256": "18f596b2376f41eee8a58e9607ed938c5df5c74e88197669eb7901998583eb03",
+      "size": 2623
     },
     "work/model_body_selection_candidate.h": {
       "sha256": "07bc4bf809eee8303aad8c771fbeeac73fea10344497a627b1357c4d27f94200",
@@ -13469,6 +13637,10 @@
       "sha256": "ea22c811007eee2dfd5048ef6a17e0bbe18c751ac6f8f3791b460d481b56ef16",
       "size": 3855
     },
+    "work/probe_borrowed_root_game_system_dispatch_owned.cpp": {
+      "sha256": "3ad359cd1aaf20ade952210a3ef3d8e5296c131752bb672f332708cc3fb88862",
+      "size": 12391
+    },
     "work/probe_bounds_plane_side.cpp": {
       "sha256": "37d7a9a87e28761a6838656770b1a375d4187a6735d6080adc3c160fcfeabdbc",
       "size": 2283
@@ -13524,6 +13696,14 @@
     "work/probe_builtin_error_material_seed.cpp": {
       "sha256": "634748ba2668137cc734e1106f0ddcd6e7452d061d5b0b0665a94bffe058019e",
       "size": 11489
+    },
+    "work/probe_cache_record_frame_reference.cpp": {
+      "sha256": "4deac93b4efbd58ca2f29281a30e0fdeed75ce0cde1dfdc7ce64d26e01247703",
+      "size": 17071
+    },
+    "work/probe_cache_resource_section_owned.cpp": {
+      "sha256": "963823ca714abeea65cc712c54aa83801014039fe56aa72c203d030057f2a472",
+      "size": 10621
     },
     "work/probe_classname_index_creation.cpp": {
       "sha256": "0d037dea89e4c0db3d93a7284262278b4cb85e5ba7349fa3e4fdfbe3f4482437",
@@ -13973,9 +14153,25 @@
       "sha256": "c2ce1e23c93288bf2a43ba6baea80db19b989e83822e293cb18e24ce399c83b1",
       "size": 1439
     },
+    "work/probe_final_rules_controls.cpp": {
+      "sha256": "d66b1b6033d00aa04c041a9fd8a94a09818460b9330d195fd5859fee223981b7",
+      "size": 6802
+    },
+    "work/probe_final_rules_init_owned.cpp": {
+      "sha256": "8d21d3f26eec43d366be52dae9b2cc821602e8f01da9622f9b933e3fd9253265",
+      "size": 21946
+    },
+    "work/probe_final_rules_init_reference.cpp": {
+      "sha256": "fc094bab5bfca60724e7023edfd6dd4609f00c0eebe4a8fa5c82a7a070a721f3",
+      "size": 22780
+    },
     "work/probe_game_event_dispatch.cpp": {
       "sha256": "dd97d110ed1793cc7c5a21fc99c14dfe661dbd2f86fb822144febe6ccef98a4c",
       "size": 18064
+    },
+    "work/probe_game_system_cache_dispatch_reference.cpp": {
+      "sha256": "d7df949fd20e6c796855daaed8b25cd9e422c2219c68f234176d329a5ddd8bac",
+      "size": 11723
     },
     "work/probe_game_system_growth.cpp": {
       "sha256": "67c615375e986d6b7b682f14392b435a1ad140fea985f5bcd487bfd590611ee1",
@@ -14096,6 +14292,14 @@
     "work/probe_inherited_rules_construction.cpp": {
       "sha256": "d63dc709e8085547d7b137c0e1ceb655ac1025cca2e2550bfa376f08bab57a07",
       "size": 15880
+    },
+    "work/probe_inherited_rules_owned.cpp": {
+      "sha256": "92ccbb08fe1dc649f80205ce708e7e4b2dc4470fdbbeefa9176e288945b92867",
+      "size": 8922
+    },
+    "work/probe_inherited_rules_reference.cpp": {
+      "sha256": "8a4a2d68cfa117987b169ba1d9ebc85172a4cb252ea5b5ee11839019ea248f67",
+      "size": 16357
     },
     "work/probe_keyvalues_int32_string.cpp": {
       "sha256": "476613d6be43e02f4d145c14dda4d4244d77d3e33f2a306c45a984a84d94a9e3",
@@ -14608,6 +14812,22 @@
     "work/probe_metadata_queue.cpp": {
       "sha256": "2efb7391ae7dab7114e7fd87100b3d3c6cffff1845660b84bc5aaf746b194c03",
       "size": 6145
+    },
+    "work/probe_middle_rules_owned.cpp": {
+      "sha256": "199ec382fef3ce0895c287112566e6c8873be3052e8d9f29389cf1eb00f56eca",
+      "size": 10719
+    },
+    "work/probe_middle_rules_reference.cpp": {
+      "sha256": "a573ca47847a3995b88294e89907e4421f0a933155cd21ab8b5953bf570d8694",
+      "size": 16552
+    },
+    "work/probe_mixed_game_system_cache_owned.cpp": {
+      "sha256": "6def5f54f87fd18e0eb85b67a5ec3a162f3b0765f1d927688f2c6fe1bda6b206",
+      "size": 10830
+    },
+    "work/probe_model_cache_empty_lifecycle_reference.cpp": {
+      "sha256": "93a1ef28f9172a276cc7610d85a10df65dba13b58f26e6fd4177baa770fd6637",
+      "size": 15182
     },
     "work/probe_model_lighting_point.cpp": {
       "sha256": "009863436f710fd878b4f5b479df60c1d36c6e1c278c9a77dc7277f91bb2be94",
@@ -15513,6 +15733,14 @@
       "sha256": "e68a6d727f6b91d7f9918460340cfda226aeabbcc48c16d355f3d833bc5ad111",
       "size": 1385
     },
+    "work/probe_public_rules_creation_owned.cpp": {
+      "sha256": "4c678f86a5760408f6cd41a87703799c13e04aed9c84f7419c35ba2864da4f2b",
+      "size": 18219
+    },
+    "work/probe_public_rules_creation_reference.cpp": {
+      "sha256": "1b038a8546d7ad8a8a492793a39dd1e1b592295f6f7144b8d59926557d80dcd3",
+      "size": 20161
+    },
     "work/probe_quaternion_angles.cpp": {
       "sha256": "9afd6b03343d4c6b3c7decb43775830e51c98e492978049ef9279a6f66533d7a",
       "size": 4531
@@ -15541,6 +15769,10 @@
       "sha256": "61979b269b349a51ad5ae509842b040489d37b7a7e1e695ea0288a0c843a9191",
       "size": 18923
     },
+    "work/probe_rebased_team_manager_defaults.cpp": {
+      "sha256": "3ae91b9f910c6078050dcedf2c32f47b881218ff18e36bd459472b7f7b8ac5a0",
+      "size": 21921
+    },
     "work/probe_registered_command_dispatch.cpp": {
       "sha256": "b4458d100eb7f3a4a575ee470a2ade7695e35cc41601861bab80cce1c43157a2",
       "size": 7687
@@ -15561,9 +15793,25 @@
       "sha256": "73cdc7c095b199c02c7b4d91e90019c6e4e18560fce59b2619d0a5bcb78a683a",
       "size": 14332
     },
+    "work/probe_round_rules_owned.cpp": {
+      "sha256": "1f220266ab3b7d7c09dbfa29cc95ec1e90361d3e6691dc0634ae9b5608c05c55",
+      "size": 12276
+    },
+    "work/probe_round_rules_reference.cpp": {
+      "sha256": "699a67596ef2b081def8611612cec0ca84f80ab51633a40b263ae21d5d7a9500",
+      "size": 17840
+    },
+    "work/probe_round_state_table_reference.cpp": {
+      "sha256": "db67d3da8e1c1d743b7afec89668692e6b58c1c277a3cb8e3820f5d104f247ee",
+      "size": 2644
+    },
     "work/probe_rules_skill.cpp": {
       "sha256": "b125be3f030c4073394d079cc12b4885675685d49a47b79094f0d53abd32b092",
       "size": 14223
+    },
+    "work/probe_rules_string_table_reference.cpp": {
+      "sha256": "e9527624a1f775e28b7c265e80e8f1d6fb960f16803911b6234eff98f8ee86f7",
+      "size": 8903
     },
     "work/probe_scene_material_parameter_bridge.cpp": {
       "sha256": "6ef8fd69cd6cfd1a15bee58b95cb1c14349eeffd0a56abefc2737d27230f1c51",
@@ -15804,6 +16052,14 @@
     "work/probe_spawn_selection_composition.cpp": {
       "sha256": "c71df1c5bf983fe112977482c7fd535d015924f87dac6520ef54bb679d178fe1",
       "size": 6855
+    },
+    "work/probe_started_public_rules_owned.cpp": {
+      "sha256": "865cbb2300925ab44488c7d5c2ed27cc0e057886014dffe345e5ae63cb093832",
+      "size": 19734
+    },
+    "work/probe_started_public_rules_reference.cpp": {
+      "sha256": "66c18a92ac4cf22fbfb34186c26bbf473c929e3a9662cd1c58c1942fb57daa89",
+      "size": 20799
     },
     "work/probe_static_prop_binding.cpp": {
       "sha256": "e69866e2f3b78a9f9dfe726ce38ad6aade8370ce37b89b3356face5813eb0bdb",
@@ -16081,6 +16337,14 @@
       "sha256": "1cf53dcf18a8e49a643e7b78f7153cf68cf336dd87281a107883e3450f7ba3f6",
       "size": 16594
     },
+    "work/probe_unified_final_rules_owned.cpp": {
+      "sha256": "9ffa0ac8d1cfe177da2081211f6c624df47b85955c3ab146a9ce1f79ff912f5c",
+      "size": 17145
+    },
+    "work/probe_unified_final_rules_reference.cpp": {
+      "sha256": "ba99bec40f9d9883bcf070dce9d6eece8df3e7be394c9aa3010e8032edd2cd76",
+      "size": 19456
+    },
     "work/probe_unlit_generic_concrete.cpp": {
       "sha256": "949fa0de95692a1c64d4ab850d7ce2e4160e8d33d51c7fa9dcb116e8aca468aa",
       "size": 14149
@@ -16333,6 +16597,26 @@
       "sha256": "45412b0be6c7da2b79dbaf4d2d59e8ef6c7bb80e79fbb5eafb99356cec74d912",
       "size": 557
     },
+    "work/public_rules_creation_owned_test_adaptation.py": {
+      "sha256": "c054bffe04537913c5f2a0c849bd59fb232b0c1e2c09775c16e930381071e739",
+      "size": 3257
+    },
+    "work/public_rules_creation_owned_test_fixture.h": {
+      "sha256": "43298a4811d044cecca24a64239d9666827149733ac5a65b9c1871b07a1a0984",
+      "size": 13105
+    },
+    "work/public_rules_creation_reference_fixture.h": {
+      "sha256": "e27091f3868cec709cde732744beb6d86f6a996a8e81bef04d42ff4528e2210c",
+      "size": 7273
+    },
+    "work/public_rules_creation_test_adaptation.py": {
+      "sha256": "321443de2162a5e6a99d3ad96f6021a4b6fbf1a95b740208b28aa6fdcfd76df7",
+      "size": 3582
+    },
+    "work/public_rules_table_runtime_test_fixture.h": {
+      "sha256": "68d42d50ffb6f58c19eebad333feaa63865ce7ac3109e38cec936fa32d87451d",
+      "size": 8173
+    },
     "work/quaternion_angles_candidate.h": {
       "sha256": "ac56a72995b5e867b6da8b9cf69dd3b0451af115b4e11c4e2eda8af4af910ebb",
       "size": 1334
@@ -16421,6 +16705,10 @@
       "sha256": "5370e9d318e7f16b0100f94704dbf8f2a7386d3286a246bc74ebf13661f65f20",
       "size": 319
     },
+    "work/rebased_classname_index_inspection_test_fixture.h": {
+      "sha256": "2435adf83dd0b34dd99a2372188b37c129904c2ea31e2eb7696c10f07121c584",
+      "size": 6543
+    },
     "work/rebased_server_crt_test_fixture.h": {
       "sha256": "b2b06e88e08e92f79865f89d7e97b57f7c57333f11116dd1367248242555db00",
       "size": 5267
@@ -16428,6 +16716,10 @@
     "work/rebased_server_notification_test_fixture.h": {
       "sha256": "e707224446318f945f54a1933128ad9ce9e2238b40cc0f645e9aa7c10ad7bbfe",
       "size": 5597
+    },
+    "work/rebased_team_manager_defaults_test_fixture.h": {
+      "sha256": "bfedd9e9d6c76266fee1a69169500f0576cb36cf9f83d2da9e760dacf50680c1",
+      "size": 13630
     },
     "work/record_dmx_accessor_checks.py": {
       "sha256": "59c60b9f1db52cf750ee252a11265d09ed0fd655a6036d7155fd00c32dba4fd9",
@@ -19057,6 +19349,18 @@
       "sha256": "80ddc0c10735b83cac83514d1769f564a6aaed5f2418a2af460347e50bc93375",
       "size": 748
     },
+    "work/round_rules_reference_fixture.h": {
+      "sha256": "dff335c8dd1766d5757e53f397c9c917080e92cb961de4c04f3c23f5cca239c3",
+      "size": 7023
+    },
+    "work/round_rules_snapshot_test_fixture.h": {
+      "sha256": "a373abfa4d9529d99c0c75b7f5dbc394c0cba20bdb4a2eb866563b6cf74460d2",
+      "size": 5748
+    },
+    "work/round_rules_tokenizer_observation_test_fixture.h": {
+      "sha256": "260fa70825969733c12dd6b96b3dd53fba46b5a456c9f89b86d17295b6032d8d",
+      "size": 4486
+    },
     "work/route_model_through_scene_material_upload.py": {
       "sha256": "4e369fa0dff2edce8d2859e8cd2563576aa1df16a830f0ea19deaa92ed984b05",
       "size": 981
@@ -19945,6 +20249,10 @@
       "sha256": "d258dadb402e725c357283d10871caf0b35e8c9ab3f13b87bf7b8d1759b8778c",
       "size": 1939
     },
+    "work/source_borrowed_root_game_system_dispatch_candidate.h": {
+      "sha256": "1aea0734f561cc9b483da29dd251946ce865ec32ad457d1c950f4039bbe39d80",
+      "size": 7841
+    },
     "work/source_bounds_plane_side_candidate.h": {
       "sha256": "d5f58cf99aa287bf50a04aa979eb0604bb147cd0881ed615e833546451015b1c",
       "size": 1078
@@ -20068,6 +20376,10 @@
     "work/source_bsp_world_light_trace_candidate.h": {
       "sha256": "2384ccb1a6c1566942d30336bf8d1d7efd63dbe1d4c3ae12719b60b0cd042d9b",
       "size": 1617
+    },
+    "work/source_cache_resource_section_candidate.h": {
+      "sha256": "b350ac250abfcdf86224d2a76a612ad57cea06a5f27fe2ba82b31951d142ba3f",
+      "size": 13501
     },
     "work/source_camera_sample_candidate.h": {
       "sha256": "fb1e908c002898f9ea3d96d3b16e3039c806943132d866d8af09bda3af5a121e",
@@ -20301,6 +20613,10 @@
       "sha256": "354dee0d328a3a965881332243955fc5a27cdd49b4560d974f03629b54778c5b",
       "size": 3018
     },
+    "work/source_final_rules_candidate.h": {
+      "sha256": "f51fcce9ee88001a4b2b2c520fbe399ed3ae42a6f8212a25c4aefd5890576e55",
+      "size": 9441
+    },
     "work/source_game_event_dispatch_candidate.h": {
       "sha256": "b99cebca72ea58d4d900865e5a70f3cea80bbc90bcc3fca6e921ba55fed33f58",
       "size": 2859
@@ -20326,8 +20642,12 @@
       "size": 1602
     },
     "work/source_inherited_rules_candidate.h": {
-      "sha256": "6290355e0487cf265edbfdf3a674055b59f8b8e0be896226307ab9bdccdf8157",
-      "size": 4215
+      "sha256": "0f767eadf296ee0eaffddda116d24ae15f41e604ab8168adc8de583a638b4baf",
+      "size": 5036
+    },
+    "work/source_initialized_final_rules_candidate.h": {
+      "sha256": "f9a7a76e325081d2767b5b6b26fe84b7020ec6b5a5ae0c68a5d2bed5356b787f",
+      "size": 3616
     },
     "work/source_keyvalues_int32_string_candidate.h": {
       "sha256": "4fe743f1c6e64b9c0d9a49493ddac83446ec0f881fdeb6c194d7fcde1d2de0c8",
@@ -20500,6 +20820,14 @@
     "work/source_mdl_virtual_sequences_candidate.h": {
       "sha256": "b7474da0c4bf760892ecd31f0740ec5cab3e9eee275f74532ccec84980144136",
       "size": 5695
+    },
+    "work/source_middle_rules_candidate.h": {
+      "sha256": "aa75add936c7d4868dea8829f93694da301c50ceccadf09fbd49b2f61d6fc31d",
+      "size": 4709
+    },
+    "work/source_mixed_game_system_cache_dispatch_candidate.h": {
+      "sha256": "b77abd4e5a12f0008df1e6872e8e8cb12138f064d4f07e811f6fd815692f4f6c",
+      "size": 6997
     },
     "work/source_model_cache_query_candidate.h": {
       "sha256": "45385963aebe4b94515616bbe9c98311d81c8fc4f39451b45e40cdc0dc8e6cb4",
@@ -20721,6 +21049,10 @@
       "sha256": "48b1b3ea574605c93f55430e893feb1686d558b75f044742d4be9dc8ef788042",
       "size": 1609
     },
+    "work/source_public_rules_creation_candidate.h": {
+      "sha256": "8311a515841cfa94c040e70f7ad12d5968e2f1e234227c37855009add514463f",
+      "size": 3368
+    },
     "work/source_refinement_policy_candidate.h": {
       "sha256": "40a8348183a16ac618a0ddd293acb61bc8ea5134097d3ea7a8e425a8177e1098",
       "size": 2343
@@ -20744,6 +21076,14 @@
     "work/source_render_shutter_schedule_candidate.h": {
       "sha256": "c43453f689306821c171ec53e8861c0131b9bf48c992a1088c1d0886242ff1d0",
       "size": 3629
+    },
+    "work/source_round_rules_candidate.h": {
+      "sha256": "408b4fc4182334e81b8443fb0debe14ce063fffec6802fe60a56f705132b2007",
+      "size": 8549
+    },
+    "work/source_rules_creation_table_candidate.h": {
+      "sha256": "1f70e712fabaadd7ec2c05aeaa61e6b0b6c3278cf8c8a32e9cc814e3d6a40dc8",
+      "size": 6325
     },
     "work/source_rules_skill_candidate.h": {
       "sha256": "8dce942a4e4e2bf10fff2a92f228d2d0120ab7e226dadb1bbe579cc1af1e6f46",
@@ -20836,6 +21176,10 @@
     "work/source_spawn_occupancy_candidate.h": {
       "sha256": "efdce000995c252a2be76f941955cc48f8727123ca999c30118d1a557bd1cff3",
       "size": 883
+    },
+    "work/source_started_public_rules_owner_candidate.h": {
+      "sha256": "402add8e93898d59b0c2b30f1e1ac401c13807ce0355f2ac0bf314a07b50f2c9",
+      "size": 16246
     },
     "work/source_static_prop_hull_spatial_candidate.h": {
       "sha256": "10a2f70adf7b23b1a37948534269801f29b7ae9533a7206f3ac79d996444c7a2",
@@ -20965,6 +21309,10 @@
       "sha256": "b0eb6ec119b6f3183b38ae80d0b31bd87df0384409341a1ac08e5579de947529",
       "size": 943
     },
+    "work/source_three_cache_sections_candidate.h": {
+      "sha256": "77c79f480acfec6dc57574117e52895c5d88a1c37c935406aa438f9528a00593",
+      "size": 1678
+    },
     "work/source_translated_brush_box_trace_candidate.h": {
       "sha256": "0ecac28d3c9476e518f2e8f68553d66141c2e55a8db93c3279547815c4cb9cc7",
       "size": 6109
@@ -21044,6 +21392,34 @@
     "work/stable_graph_sampling_worker_pool.h": {
       "sha256": "5d978a0656f5bef4e0533b8648cbec13edae7177c8b5db15f005d57d6d4b59ec",
       "size": 2255
+    },
+    "work/started_public_rules_owned_observation_fixture.h": {
+      "sha256": "d7c0ec8359ab169b4cdd7d2ce90fb192ac4a9cc9492abe5ef96fb5a1a249850a",
+      "size": 3527
+    },
+    "work/started_public_rules_owned_test_fixture.h": {
+      "sha256": "570ec7c075406ffa0e40fa0918e108dd1e4cb2b00560ea23d9a4be6cdf95e433",
+      "size": 13206
+    },
+    "work/started_public_rules_reference_cache_fixture.h": {
+      "sha256": "68742ac8916e4ac1cdda63f6a24fa1ee438163c166a0b2ea4c1a63ed05dbe276",
+      "size": 9479
+    },
+    "work/started_public_rules_reference_fixture.h": {
+      "sha256": "38e0ebf297df959b1c57f8da0c809df0e50ca22cdf2a2894cdae9921c62f94eb",
+      "size": 7448
+    },
+    "work/started_public_rules_snapshot_test_fixture.h": {
+      "sha256": "4e0b52cbd021fc4a647c3d1ae60814ca27f07bcc0136972fac9da4b6d389df1e",
+      "size": 6020
+    },
+    "work/started_public_rules_test_adaptation.py": {
+      "sha256": "b8110447fa4f7d5d568d1309257914bd022b1e6fde136a24742c5011393da04a",
+      "size": 3776
+    },
+    "work/started_rules_owner_test_adaptation.py": {
+      "sha256": "7819f703163c4f57b89954c7e121eb02471a3d46a615f08b9c81a6524d3287ab",
+      "size": 13520
     },
     "work/static_prop_registry_test_fixture.h": {
       "sha256": "3935eef20f53e6cb5f5d14a55e3ccc2dcb12511c9bdfa29eca9c6a72b5d7c143",
@@ -26937,6 +27313,18 @@
       "sha256": "369fbc1e55e3a6bf1d8777ddeaaeb66fdb476024c170607ee3b25e7d18f6f828",
       "size": 305
     },
+    "work/unified_final_owned_team_test_fixture.h": {
+      "sha256": "36e989eac2d6b0f73dfe73cd02b538534a0c6835b970a2a4fdfcc81ee041b3a2",
+      "size": 8975
+    },
+    "work/unified_final_rules_test_oracle.py": {
+      "sha256": "8f1ed0c54c6ef791fc6540f16cb5528cdc51ecd7e42a9c2835d2d4a1ec76522e",
+      "size": 5491
+    },
+    "work/unified_final_team_services_test_fixture.h": {
+      "sha256": "906175d5c4b36084aa74b0e1c97482699c1102d00a8035ba3a93d86909e16f79",
+      "size": 18363
+    },
     "work/unlit_generic_init_candidate.h": {
       "sha256": "bd519f97a20f45fb80f4be4ca3ac11d56019162b5bbdb234ef00761b9ac62c44",
       "size": 3289
@@ -27177,6 +27565,10 @@
       "sha256": "904095a6653f85c8eb2eb2aef330b11dbe03a0e99d064c49c447dcf3b0dc8d75",
       "size": 920
     },
+    "work/verify_borrowed_root_game_system_dispatch_owned.py": {
+      "sha256": "13b9bfa6820b82069c7209e993209a8573b9458775825f7d3937497c581a2ccf",
+      "size": 8526
+    },
     "work/verify_bounds_plane_side.py": {
       "sha256": "68a7cb74d05ffbcaec90cee8fc413ee9daa95aa41bd28ab057b5e1b2fc4bb0cf",
       "size": 3239
@@ -27252,6 +27644,18 @@
     "work/verify_builtin_error_material_seed.py": {
       "sha256": "d9fbaf6599a9e0fc4d265a1f51985966c016cb4662641f09ebd9cda86efd7509",
       "size": 14304
+    },
+    "work/verify_cache_record_frame_artifacts.py": {
+      "sha256": "6055f7dfbaf349aa391434358f45b3e343a21a4eb2e51f19c7a660b73149527c",
+      "size": 4545
+    },
+    "work/verify_cache_record_frame_reference.py": {
+      "sha256": "3c4539acb251a9499d9c9514f32050886b93145c0281e8ba62292e5b3f8c88b9",
+      "size": 11915
+    },
+    "work/verify_cache_resource_section_owned.py": {
+      "sha256": "2287df46af94ad786b412b02f4e96230ba40cb7ebf36a9d572bf3d5bd863300f",
+      "size": 10022
     },
     "work/verify_catmull_coefficient.py": {
       "sha256": "7c111f39c95b84216b3ffcc196b0d54d58b248951155dce8b9a2fd771e3088dc",
@@ -27829,6 +28233,18 @@
       "sha256": "f3828c9fac955df556fc1fbb260d4c89fd82e504d0788cea6fb78ef813d9f384",
       "size": 1660
     },
+    "work/verify_final_rules_controls.py": {
+      "sha256": "7c6ed62f914cf1775cd77648b95d0dff18efa2b5efbd9ea552ee9d24ec04da3b",
+      "size": 6876
+    },
+    "work/verify_final_rules_init_owned.py": {
+      "sha256": "b29964cfeaf7bbfbcdf178db1ec7b0bde96f8a70b2bf9f5b581b9201863ad086",
+      "size": 12032
+    },
+    "work/verify_final_rules_init_reference.py": {
+      "sha256": "f64d983c959afdd2de91e50c1842edcddfdbd89637b85fa7ad7dd4a8e4a32fa0",
+      "size": 14094
+    },
     "work/verify_flex_half_decode.py": {
       "sha256": "d8d22c59943a798f1a48890260e9bd7ea6730287755e64faa7f79c919aabec38",
       "size": 856
@@ -27872,6 +28288,10 @@
     "work/verify_game_event_dispatch.py": {
       "sha256": "67b16752660e922c0cbc9a61b5310c4f5c986c67f859916c2182ae8070b778c6",
       "size": 17375
+    },
+    "work/verify_game_system_cache_dispatch_reference.py": {
+      "sha256": "34c43817029732fdb125e5c1887c508e313206acc29ebbe61d6f4b69fa92069a",
+      "size": 10264
     },
     "work/verify_game_system_growth.py": {
       "sha256": "e13e4c38cc8d5e460f80375c5002ca18d10702abc08661c05d193147b59da754",
@@ -28116,6 +28536,10 @@
     "work/verify_inherited_rules_construction.py": {
       "sha256": "43833af323461c5b383b88e098de10df97a78ee37a504da9d0775aebe45358b7",
       "size": 9714
+    },
+    "work/verify_inherited_rules_owned.py": {
+      "sha256": "fc1715504279690a7e32c9acb322f2120cf451225fe1cab07018cb607e104958",
+      "size": 11148
     },
     "work/verify_initial_timeline_blank_gpu.py": {
       "sha256": "06dc3bae0d48b8a133bf969c84f8980775d1b461da7ee8cc35170455c5adb38a",
@@ -28761,6 +29185,18 @@
       "sha256": "a08945e9ec5aed2f0128b68aab4baf18b12b68edf3b610de0f0bdce0aacf05fb",
       "size": 1294
     },
+    "work/verify_middle_rules_owned.py": {
+      "sha256": "e013bfbf970cb19be840f5b0b3221b8fb936f7c18fd611457f94d8bd876ebd7e",
+      "size": 9852
+    },
+    "work/verify_middle_rules_reference.py": {
+      "sha256": "d5592d77ccccef078325e5ad9c4e69e61a3b8766f6ae236557e93b2e3e71366d",
+      "size": 8424
+    },
+    "work/verify_mixed_game_system_cache_owned.py": {
+      "sha256": "9f5953b075a52142f2e94e79bade50d51cf8d3fe9dd71d3ff90506d1ca29f148",
+      "size": 8129
+    },
     "work/verify_mixed_material_color_gpu.py": {
       "sha256": "90fd34519321db368ba3ad4019ee0e1971bcac4a74de4ec673e2f1563ad0eb88",
       "size": 2585
@@ -28772,6 +29208,10 @@
     "work/verify_mode13_constant.py": {
       "sha256": "f03909edce243b1503a2052f8d88af92109618fbcfa1977f804e0118026f4798",
       "size": 211
+    },
+    "work/verify_model_cache_empty_lifecycle_reference.py": {
+      "sha256": "fcda6452a40fe12f6a4cd9c3171ce2bb3b9ceec2d39920bf9647cfb1cd18396e",
+      "size": 10812
     },
     "work/verify_model_lighting_point.py": {
       "sha256": "24d2b1a17a34514f5f7f9473b3eeff140543fe6ac7c93e89fd9342310ac7195a",
@@ -29225,6 +29665,14 @@
       "sha256": "fecd18e9ecefc9c4c5187d24c55d86213c61c632ff4cf3472dd81399e2de751c",
       "size": 5233
     },
+    "work/verify_public_rules_creation_owned.py": {
+      "sha256": "81c12cc41685144d8ff5a554db964cdc3ac4940f4ac1d0b2181737ea33032e5e",
+      "size": 11184
+    },
+    "work/verify_public_rules_creation_reference.py": {
+      "sha256": "66d3f608f6eb91ca0583e56939add371842fdc8afa3c5d3cbf289d5bade55505",
+      "size": 12810
+    },
     "work/verify_quaternion_angles.py": {
       "sha256": "b6055d8ccb18b8beca8056853b07d7a966184b5e3fc6af6949ed6b37840b575b",
       "size": 1256
@@ -29252,6 +29700,10 @@
     "work/verify_rebased_server_services.py": {
       "sha256": "492507bf0f18e0af2cea03c51ef8bdf4e757442a9b2b7828606cead9d4c38913",
       "size": 22548
+    },
+    "work/verify_rebased_team_manager_defaults.py": {
+      "sha256": "abb010fd1898758be11c7018c8d320eda2ba35e6f18ae188a8cdf6c3c183dc21",
+      "size": 7913
     },
     "work/verify_reference_lighting_policy.py": {
       "sha256": "9a90e8e04be1f34cf028f81aa1be828ed71c94ce0eeb82f443c913cf5dd0f8a8",
@@ -29305,9 +29757,25 @@
       "sha256": "fc86b56fc0174e1310c9302fd740e1d77931350ceb733392f4c88528abc1dbea",
       "size": 1154
     },
+    "work/verify_round_rules_owned.py": {
+      "sha256": "85993f4dfb110e5cc1a8dfd96a6a71d0b202544d805852db507863903ff3edc5",
+      "size": 10032
+    },
+    "work/verify_round_rules_reference.py": {
+      "sha256": "f2d8cd8793435d2ad31ef45ce119eef25403273b4ae255e3201630cc9fdde3a6",
+      "size": 9952
+    },
+    "work/verify_round_state_table_reference.py": {
+      "sha256": "0f4f5208c269d4bc7ab94cdb915f26af0f08047c5c93f00790849bf235f59335",
+      "size": 7463
+    },
     "work/verify_rules_skill.py": {
       "sha256": "dec382ebf5a53c8df06f4613235f8a052184b30b49ad8fcbcf033c25bf1824fa",
       "size": 10821
+    },
+    "work/verify_rules_string_table_reference.py": {
+      "sha256": "a4a59840db578c84223f2dfceb1721979f2fcab7315649e3e9da63ab46b00306",
+      "size": 12408
     },
     "work/verify_runtime_dependency_inventory.py": {
       "sha256": "ccd5472805faf5e71b6051ffd830e0cf6c63f5d627ea7cec91ca516314ebbc12",
@@ -29781,6 +30249,14 @@
       "sha256": "0648dcb30bfbb7c3424a923c13e524bf95d03f69f03fb9c3980bca1208d93731",
       "size": 7800
     },
+    "work/verify_started_public_rules_owned.py": {
+      "sha256": "7208bae9d3fffcd536497ced74d4df1d2d300dfbf3d236aeeeeed5cd1bda8938",
+      "size": 10927
+    },
+    "work/verify_started_public_rules_reference.py": {
+      "sha256": "002bd63aa3b11f422f62ab1cc67687a0f743c66d8d2e16991d7876533cfc7d2f",
+      "size": 11273
+    },
     "work/verify_static_flex_gpu.py": {
       "sha256": "75fd0dab4296083f0b0341799e65db313280e010258bfa5bd4baa3480523b167",
       "size": 3597
@@ -30152,6 +30628,14 @@
     "work/verify_two_texture_production_saved_reference.py": {
       "sha256": "5b4404f155e3d3599bc7717d7a6f9134b411931ba4973aa19423d04764bb3ada",
       "size": 3311
+    },
+    "work/verify_unified_final_rules_owned.py": {
+      "sha256": "a6c617b1ac7db68a48acb1a67a52dd48399a8f1b2671387f1859326747391cbf",
+      "size": 8157
+    },
+    "work/verify_unified_final_rules_reference.py": {
+      "sha256": "b7f8664decfdc3f10c74c0041bd0fe77792efec76742d34b4c37edc000604507",
+      "size": 9706
     },
     "work/verify_unlit_generic_concrete.py": {
       "sha256": "ae07b5188fa905373e58eaed51846bf1086ce917f03d6b6bcdadd2cabb71dee9",

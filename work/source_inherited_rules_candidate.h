@@ -8,6 +8,9 @@
 // authenticated pre-start branch using its typed root/context/leaf state.
 struct SourceInheritedRulesServicesCandidate {
  SourceBaseRulesContextCandidate base;SourceGameSystemMembershipCandidate systems;
+ // The processed-config table is an ordinary root system, distinct from the
+ // per-frame rules root. Both pre-start pending identities survive retirement.
+ SourceRootGameSystemCandidate configRoot;uintptr_t ordinaryDeferred=0;
  SourceSkillConfigExecutionCandidate skill;
  std::array<SourceSkillConfigExecutionCandidate::Setting,4> controls;
  std::array<uint8_t,16> buffer{};uint32_t serviceHeader=0;uint32_t module=0;
@@ -19,6 +22,8 @@ struct SourceInheritedRulesServicesCandidate {
   c.bounds[14]=0x7f7fffffu; // bounds17 is deliberately preserved.
  }
  SourceInheritedRulesServicesCandidate(){
+  static const char name[]="CGlobalState";
+  configRoot.identity=uintptr_t(&configRoot);configRoot.name=uintptr_t(name);configRoot.stage=1;ordinaryDeferred=configRoot.identity;
   base.service.header=uintptr_t(&serviceHeader);resetBounds(base);
   module=skill.execution.core.registry.allocateModule();
   const char* names[]={"skill","servercfgfile","lservercfgfile","nextlevel"};
@@ -26,15 +31,21 @@ struct SourceInheritedRulesServicesCandidate {
   for(unsigned i=0;i<4;++i){auto& v=controls[i];v.name=names[i];v.owner=module;v.flags=i==0?0x1000080u:i==3?0x104u:0u;v.control.construct(defaults[i]);skill.execution.core.registry.add(v);}
   skill.setting=&controls[0];
  }
+ SourceInheritedRulesServicesCandidate(const SourceInheritedRulesServicesCandidate&)=delete;
+ SourceInheritedRulesServicesCandidate& operator=(const SourceInheritedRulesServicesCandidate&)=delete;
  void retire(){
   if(retired||base.currentRules)throw std::runtime_error("rules must retire before services");
-  skill.execution.core.registry.unregisterModule(module);for(auto& v:controls)v.control.retire();skill.setting=nullptr;skill.entries.clear();retired=true;
+  skill.execution.core.registry.unregisterModule(module);
+  for(size_t i=controls.size();i>0;--i)controls[i-1].control.retire();
+  skill.setting=nullptr;skill.entries.clear();configRoot.stage=2;retired=true;
  }
 };
 template<class Memory>struct SourceInheritedRulesCandidate {
  SourceInheritedRulesServicesCandidate& services;SourceBaseGameRulesCandidate base;
  SourceVoiceCommandsCandidate<Memory> voices;bool live=false;
  explicit SourceInheritedRulesCandidate(SourceInheritedRulesServicesCandidate& s,Memory& memory):services(s),voices(memory){}
+ SourceInheritedRulesCandidate(const SourceInheritedRulesCandidate&)=delete;
+ SourceInheritedRulesCandidate& operator=(const SourceInheritedRulesCandidate&)=delete;
  template<class Files,class Diagnostic>static std::unique_ptr<SourceInheritedRulesCandidate> create(SourceInheritedRulesServicesCandidate& s,Memory& memory,Files& files,Diagnostic diagnostic){
   auto owner=std::make_unique<SourceInheritedRulesCandidate>(s,memory);owner->construct(files,diagnostic);return owner;
  }
