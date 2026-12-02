@@ -1074,3 +1074,26 @@ remain incomplete. Original binaries, instruction arrays, assets, private
 receipts and disassembly remain excluded. All 543 editor dependency hashes are
 unchanged; this publication retains the existing experimental editor ZIP and
 its 18 recorded compiler warnings without rebuilding or repeating runtime tests.
+
+
+### Map-memory and occupied-cache prerequisites (2026-12-02)
+
+New isolated tests execute the original global server constructor and registered
+cleanup, checking its owned buffer and confirming that this constructor alone
+does not allocate map entity records. A separate original x86/native x64
+comparison verifies real OS-backed map memory: reservation, commit growth,
+rewind, reset, recommit and release. Both fresh builds passed twice with zero
+warnings, with 16 independently checked states and full committed-byte checks.
+
+An original-only occupied-cache test verifies 14 states and three eviction
+callbacks, including held-record protection, generation invalidation before
+notification and immediate eviction on the last public unlock. Its fresh x86
+build passed twice with zero warnings. The corresponding native cache-budget
+policy is still pending; this does not establish complete native map startup.
+These are previous bounded test results, not tests rerun by publication.
+
+All 543 editor dependencies remain unchanged. The experimental editor package
+and its 18 previous compiler warnings are retained without a rebuild or new
+runtime tests. Full entity/world lifetimes and application compatibility remain
+incomplete. Original binaries, assets, instruction arrays, private fixtures,
+receipts and disassembly remain excluded from publication.
