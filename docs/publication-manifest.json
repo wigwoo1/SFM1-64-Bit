@@ -34,16 +34,16 @@
       "size": 4665
     },
     "docs/sync-status.json": {
-      "sha256": "bc7320a70932875d8c151e33dd7c33965d4fd4dfe0f08074c1e7877b457a906b",
-      "size": 492
+      "sha256": "fbc03474352a7b2218c8d0772a273e75eaae6d085e7315ab10b0a3d0225ad694",
+      "size": 493
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
       "sha256": "51806176eb3042cf1078bf10fdd66be14af3cee18c06d01030de966da4cacb40",
       "size": 1351033
     },
     "publication/README.md": {
-      "sha256": "769e7ff010ba1d53e0a105e0d66946006913610c4a338321a891e42bd7fd4e0c",
-      "size": 114131
+      "sha256": "1d137559a1b5d6e7b88e1d35a9571b0144330b7490df4c571d4316a69e025ad1",
+      "size": 115717
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -4969,6 +4969,18 @@
       "sha256": "a0b442fd97e380caea1aca96c9d4fd4f7238c8207f444cb4d92392098e9e3da4",
       "size": 583
     },
+    "work/build_pure_whitelist_crc.cmd": {
+      "sha256": "958603cde0db9982d3933fd2633ec920bd5132d082be4162f9e57c3d52fe7176",
+      "size": 968
+    },
+    "work/build_pure_whitelist_files.cmd": {
+      "sha256": "eb8f66eef7b5fa6d756af04aacbb3d5fbb47451f408bcf820e972eac7e6e9d6c",
+      "size": 980
+    },
+    "work/build_pure_whitelist_rules.cmd": {
+      "sha256": "94ed1de057c8cd6eb86e8ba22b7cbf7fe0f26da68fc64572fbb1c97924bc8715",
+      "size": 980
+    },
     "work/build_quaternion_angles.cmd": {
       "sha256": "ea6356bfe35792ea8e263cfafd629ccb4f72e0a0966e7e8b69964d2733a195ab",
       "size": 659
@@ -9076,6 +9088,10 @@
     "work/derive_outer_spawn_live_fixtures.py": {
       "sha256": "e93466149b499a7c40c09d12f9dc5d0b60af4535e23b6f42deed191df30db5cd",
       "size": 1719
+    },
+    "work/derive_pure_whitelist_files_fixture.py": {
+      "sha256": "e1beb3b6e6f8b88e99327e019e6bfb7a7a69d0c633bad903a8095d4495cb8586",
+      "size": 907
     },
     "work/derive_real_material_spawn_placement.py": {
       "sha256": "023a4e02004e4fbb5fd8fcaff44103cddaaec2ae02a60ac486ec683b38672f52",
@@ -15889,6 +15905,18 @@
       "sha256": "1b038a8546d7ad8a8a492793a39dd1e1b592295f6f7144b8d59926557d80dcd3",
       "size": 20161
     },
+    "work/probe_pure_whitelist_crc.cpp": {
+      "sha256": "29ff9404fea1c83ac8b518ccd2e3d286b1688bdcbd873edcbee3b505f773beb7",
+      "size": 11526
+    },
+    "work/probe_pure_whitelist_files.cpp": {
+      "sha256": "6eecc38ad0ffe8ce9b9b6a6c4e2293acf5aaf2bdcd38f7cb933e7264d427257f",
+      "size": 12566
+    },
+    "work/probe_pure_whitelist_rules.cpp": {
+      "sha256": "6e13297de7ac2c4f4e5f4e692df5e04290cc712c7b4e8ce4d6a61a25b358e727",
+      "size": 14920
+    },
     "work/probe_quaternion_angles.cpp": {
       "sha256": "9afd6b03343d4c6b3c7decb43775830e51c98e492978049ef9279a6f66533d7a",
       "size": 4531
@@ -16764,6 +16792,10 @@
     "work/public_rules_table_runtime_test_fixture.h": {
       "sha256": "68d42d50ffb6f58c19eebad333feaa63865ce7ac3109e38cec936fa32d87451d",
       "size": 8173
+    },
+    "work/pure_whitelist_files_test_fixture.h": {
+      "sha256": "8b08cee8042cb6284a42fe7b53245f50e9c3f3dea7660e201d627518a258e76e",
+      "size": 9830
     },
     "work/quaternion_angles_candidate.h": {
       "sha256": "ac56a72995b5e867b6da8b9cf69dd3b0451af115b4e11c4e2eda8af4af910ebb",
@@ -21224,6 +21256,18 @@
     "work/source_public_rules_creation_candidate.h": {
       "sha256": "8311a515841cfa94c040e70f7ad12d5968e2f1e234227c37855009add514463f",
       "size": 3368
+    },
+    "work/source_pure_whitelist_crc_candidate.h": {
+      "sha256": "8c34ea4917f7f01a1891009c63358d2669344cef3b3192e6e629388c1160a759",
+      "size": 4287
+    },
+    "work/source_pure_whitelist_files_candidate.h": {
+      "sha256": "7554680a7f3340e1f80aaf10cb1cc6e30dfed3b9cef457f824ae067d9d2739b5",
+      "size": 1452
+    },
+    "work/source_pure_whitelist_rules_candidate.h": {
+      "sha256": "d7637741c07e08c596fd8edda3b884e3f6998af6d4e88d73036d8d9cc52ab408",
+      "size": 4807
     },
     "work/source_refinement_policy_candidate.h": {
       "sha256": "40a8348183a16ac618a0ddd293acb61bc8ea5134097d3ea7a8e425a8177e1098",
@@ -29888,6 +29932,18 @@
     "work/verify_public_rules_creation_reference.py": {
       "sha256": "66d3f608f6eb91ca0583e56939add371842fdc8afa3c5d3cbf289d5bade55505",
       "size": 12810
+    },
+    "work/verify_pure_whitelist_crc.py": {
+      "sha256": "8dd31b83061cbbb0ec94189bde1668bd9945cdc9755fe9273fca51c82f778c13",
+      "size": 16874
+    },
+    "work/verify_pure_whitelist_files.py": {
+      "sha256": "9ae002d9379b7e60c48cabc15fd2d2071add491e39d8fc2c22de9216479b0382",
+      "size": 17119
+    },
+    "work/verify_pure_whitelist_rules.py": {
+      "sha256": "311d29cee9c3ae0242d9ee6b8a63b9b7b994b0f8d437969a11d2fa72b18469af",
+      "size": 17124
     },
     "work/verify_quaternion_angles.py": {
       "sha256": "b6055d8ccb18b8beca8056853b07d7a966184b5e3fc6af6949ed6b37840b575b",

@@ -1122,3 +1122,27 @@ All 543 editor dependencies remain unchanged; the retained experimental editor
 ZIP and its 18 previous compiler warnings are unchanged. No editor rebuild or
 new runtime/rendering test was performed. Private original code, fixtures,
 assets, sessions, disassembly and local evidence remain excluded.
+
+### Whitelist rules, real file parsing and checksum ownership (2026-12-02)
+
+Three additional isolated comparisons cover populated whitelist rule ownership
+and relative lookup, actual file parsing composed with rules, and real disk
+enumeration/read/checksum caching. Each recorded gate freshly compiled strict
+x86 reference and independent native x64 tests, with zero warnings and two runs
+of each target. The checksum gate checks 22 states, 21 actual checksums, 93 policy
+considerations and 3,624 cache queries per run against independent expectations.
+Native code owns its rule and cache storage and runs without original runtime
+inputs. Publication checked these existing receipts and executable identities;
+it did not rerun those compatibility tests.
+
+The checksum comparison explicitly configures file tracking once through the
+real filesystem API. Its initially unconfigured state produces no cached
+checksums. This does not establish the original application's default tracking
+configuration. The admitted profile uses one directory search root and ordinary
+ASCII paths; broader disk-allow and absolute-path policy, retained callback
+services, complete map/server/world startup and editor integration remain
+unverified. All 543 editor dependency hashes are unchanged, so the experimental
+editor ZIP is retained byte for byte with its 18 previously recorded compiler
+warnings. No editor rebuild or new runtime/rendering test was performed.
+Original binaries, assets, sessions, instruction arrays, disassembly, private
+fixtures and local receipts remain excluded from publication.
