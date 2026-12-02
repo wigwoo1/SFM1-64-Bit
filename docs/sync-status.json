@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-02T08:34:59.990267+00:00",
-  "repository": "wigwoo1/SFM1-64-Bit",
-  "status": "CHECKED: bounded whitelist effective-policy, console-control and borrowed interface-binding research published; whole engine Connect probe remains unverified; complete native map/server/world lifetimes remain pending; all 543 editor dependencies unchanged; retained experimental x64 package byte-identical; no editor rebuild or new runtime tests; previous 18 compiler warnings retained; full world/editor compatibility incomplete"
+  "checked_utc": "2026-12-02T14:33:47.835631+00:00",
+  "status": "PUBLICATION PREPARED; inspect commit for remote result",
+  "repository": "wigwoo1/SFM1-64-Bit"
 }

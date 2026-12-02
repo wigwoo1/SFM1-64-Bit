@@ -1174,3 +1174,33 @@ experimental x64 ZIP and its 18 previous compiler warnings are unchanged. No
 editor rebuild or new runtime/rendering test was performed. Original binaries,
 assets, sessions, instruction arrays, disassembly, private inputs and receipts
 remain excluded.
+
+
+### Filesystem startup and reporting-owner research (2026-12-02)
+
+Recorded isolated comparisons now cover actual CRT-backed document reads,
+filesystem section selection, startup path policies, inline VPK v1 archive
+lookup, addon-list maintenance, and process environment/symbol-path ownership.
+The whole search-setup reference also has a passing bounded receipt using real
+private providers. These remain research components, not a complete native
+filesystem or an editor improvement.
+
+A fresh x86 reference/native x64 reporting-ledger comparison passed four runs
+with 15 independently predicted states each and zero compiler warnings. The
+original reference registers six genuine Steam callbacks and removes them before
+unloading. Its Steam-unavailable profile is observed, not replaced with fake
+success. The native ledger owns reporting labels and full-width record pointers;
+it does not implement Steam integration or native whole-engine startup.
+
+The newer complete public/outer startup reference probe is work in progress: its
+controller has not yet produced an accepted final receipt. Its presence here does
+not establish completion, even where individual child runs pass. Language
+rewriting, ordinary complete bootstrap, native service composition, and full
+map/server/world/editor compatibility remain unverified. Historical research
+tests require private local reference inputs that are deliberately not published.
+
+All 543 editor dependency hashes remain unchanged. The retained experimental
+x64 package and its 18 previously recorded compiler warnings are unchanged; no
+editor rebuild or new rendering/runtime test was performed by publication.
+Original binaries, machine-code arrays, assets, sessions, dumps, private fixtures,
+local evidence and handoff metadata remain excluded.
