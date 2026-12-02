@@ -2,6 +2,7 @@
 // TEST ONLY complete startup producer/outer composition,not native runtime code.
 #include "whole_search_startup_reference_fixture.h"
 #include "startup_owner_parts_reference_fixture.h"
+#include "outer_startup_registry_reference_fixture.h"
 
 struct StartupOwnersReferenceFixture {
  NativePrivateWorldImageFixture& image;HMODULE unit=nullptr;std::vector<std::pair<const uint8_t*,std::vector<uint8_t>>> code;

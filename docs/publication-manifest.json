@@ -34,7 +34,7 @@
       "size": 4665
     },
     "docs/sync-status.json": {
-      "sha256": "0afb64d8da905d748619dd57f8d678dee03a2d98f77e888fe0eb8baec2113dc4",
+      "sha256": "30c91e82c7c6057cbd75e843479a978cc081d162396cefccee95f481f17f44f0",
       "size": 165
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
@@ -42,8 +42,8 @@
       "size": 1351033
     },
     "publication/README.md": {
-      "sha256": "0135ad1e6b8cd4e7f80c1a5e1ca2ac1af68d2f8965a748a260f9d77f7055b266",
-      "size": 119228
+      "sha256": "e10589af92c9e17e964f3182efcc9d229c795ca18eed2c86431f8c03ecbe23a5",
+      "size": 120799
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -7673,6 +7673,10 @@
       "sha256": "9fcc8c6050fb5f5b5be03624607951a742f9c75881ba37638983b7594de47daf",
       "size": 789
     },
+    "work/build_whitelist_elapsed.cmd": {
+      "sha256": "fa26a8b80d05c446de4ce89ba4d5037d28b6a12e11191e4140b24e4b4b05b525",
+      "size": 984
+    },
     "work/build_whitelist_trace_control.cmd": {
       "sha256": "4129cd670c6f9235b53f66df9bb1f10a7a46a67b0d13a5f7680433a40610f374",
       "size": 998
@@ -12953,6 +12957,10 @@
       "sha256": "8b8a1fa49a992467ea11edd139787f5a6552f8e2db2547daf54a30fb7b008a78",
       "size": 5715
     },
+    "work/outer_startup_registry_reference_fixture.h": {
+      "sha256": "0947d723ca279499d691b73d1dd0aa85e7aedb33c6ee763cf5f0d9c988fc2afc",
+      "size": 3258
+    },
     "work/overlay_duration_division_candidate.h": {
       "sha256": "e4a2898c633f392c767fee9671020c55d31310cc5e3b3a7468a123e271ba2782",
       "size": 1047
@@ -16825,6 +16833,10 @@
       "sha256": "98b99e894e304c1e5d4b547ed7c9fbc439a9c32bec883d7aba8be85d2f47fde9",
       "size": 8854
     },
+    "work/probe_whitelist_elapsed.cpp": {
+      "sha256": "272cf3a7f802118a5527f8aeede5b110877ac67e40f5c81601b2f89097880a81",
+      "size": 2324
+    },
     "work/probe_whitelist_trace_control.cpp": {
       "sha256": "d0ebb256ed5527bf6bf74633c0a51bc236d1d322d8594c17007f15b8c3da53a9",
       "size": 9791
@@ -16834,8 +16846,8 @@
       "size": 16417
     },
     "work/probe_whole_outer_startup_reference.cpp": {
-      "sha256": "6b1517b604e11ad2080beee4d5683187c891f8847e11a02db4622e1903ce4df7",
-      "size": 14401
+      "sha256": "0c7280671cc919922889c1e746f64bb6e9d0e983b0c797ff8ea3aa66b46502f8",
+      "size": 15769
     },
     "work/probe_whole_search_startup_reference.cpp": {
       "sha256": "e2879551417d22ea551c8d831eb520f7a976aef995a9efc3b669ca32ef25b0ce",
@@ -21804,6 +21816,10 @@
     "work/source_vpk_v1_archive_candidate.h": {
       "sha256": "faaef80f5910aaaa15dc42cbec63b5c85ecb8b81caaced1ae3f954d9ba3cb51d",
       "size": 6446
+    },
+    "work/source_whitelist_elapsed_candidate.h": {
+      "sha256": "b671425ebab13368d84fb3d942b2aa54f46fd6122856fb8edb8d2863c9bf58fd",
+      "size": 796
     },
     "work/source_whitelist_trace_control_candidate.h": {
       "sha256": "f4a586acb191bfa16e341f69b3094673302989a0bf921565d9f17a6d2d6b56c7",
@@ -31393,6 +31409,10 @@
       "sha256": "55cc62f908fba534e8a75ad44a90d487429c3cf7b9ec15c5b05edb139c4d673b",
       "size": 1598
     },
+    "work/verify_whitelist_elapsed.py": {
+      "sha256": "c054a691cfbfb66f6ec0b8d0274f4a909933d91a3a674a999e6d6dc72c31bdd0",
+      "size": 6138
+    },
     "work/verify_whitelist_trace_control.py": {
       "sha256": "360f59a548f83f5355a3c5f5c47f53033cf6659cca6c09579ae99a30c4903900",
       "size": 9691
@@ -31402,8 +31422,8 @@
       "size": 15003
     },
     "work/verify_whole_outer_startup_reference.py": {
-      "sha256": "2cbc86f8329b669d4da8a8270d2835245207a5d1e25f6cbc7af2793bd442fa2c",
-      "size": 16608
+      "sha256": "6a5fb5204656360f39046fae5683dd7e74b4d945b442d96727432916ccfed713",
+      "size": 16947
     },
     "work/verify_whole_search_startup_reference.py": {
       "sha256": "8d55ead251b0d047da2d0dfde072deed1abf29de04e047704c949f6aa428e00b",
@@ -31710,8 +31730,8 @@
       "size": 18191
     },
     "work/whole_outer_startup_reference_fixture.h": {
-      "sha256": "28b7fb2907f69ec4f558b0b4608596bad904e4aebe7d555d22101e51a5f6615d",
-      "size": 32727
+      "sha256": "b6cea82b8e7788916d8c9e942b07527d06d133dd792575197db33a490079dd60",
+      "size": 32782
     },
     "work/whole_search_startup_reference_fixture.h": {
       "sha256": "d875061b99e78425033dd01fc155b0d0e58c5ab44b81c00721cc011448cf8f29",

@@ -17,7 +17,7 @@ from audit_source_inline_numbering import DUMP
 
 ROOT=Path(__file__).resolve().parent.parent;TEST=Path('D:/SFM64-development-tests');BIN=Path('F:/SteamLibrary/steamapps/common/SourceFilmmaker/game/bin')
 PRIOR=TEST/'20261202-startup-owner-preflight2/verify-m7x0qy2t/results.json';PIN='95d9b1d335dffd4bf595937fd47c943e3ddf2f8c649159b29cbb51813f335b57'
-FILES=('startup_owner_parts_reference_fixture.h','whole_outer_startup_reference_fixture.h','probe_whole_outer_startup_reference.cpp','build_whole_outer_startup_reference.cmd','verify_whole_outer_startup_reference.py')
+FILES=('startup_owner_parts_reference_fixture.h','outer_startup_registry_reference_fixture.h','whole_outer_startup_reference_fixture.h','probe_whole_outer_startup_reference.cpp','build_whole_outer_startup_reference.cmd','verify_whole_outer_startup_reference.py')
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def fixtures(root,profile):
     initial,expected,_=seed_fixtures(root,0);mod=root/'game/mod';base=root/'game/base';kind='multiplayer_only' if profile==1 else 'singleplayer_only'
@@ -55,7 +55,7 @@ def check_wire(path,root,profile,current,source,game):
     for index in range(2):
         success=r.u();physical=r.text();body=r.text();reads=r.u();closes=r.u();allocations=r.u();frees=r.u();capacity=r.u();attempts=[(canon(r.text()),r.u()) for _ in range(r.u())];tree=read_tree(r)
         assert success==int(profile!=3) and closes==allocations==frees==success;assert (len(source)+2<=capacity<4096) if success else capacity==0
-        assert canon(physical)==(canon(str(root/'game/mod/gameinfo.txt')) if success else ''),(physical,profile)
+        assert (canon(physical) if physical else '')==(canon(str(root/'game/mod/gameinfo.txt')) if success else ''),(physical,profile)
         wanted_attempts=([(canon(str(root/'exec/gameinfo.txt')),0)] if profile>=2 else [])+([(canon(str(root/'game/mod/gameinfo.txt')),1)] if profile!=3 else []);assert attempts==wanted_attempts,(profile,index,attempts,wanted_attempts)
         assert body==(source.decode('ascii') if success else '') and reads==success,(profile,index,reads,body)
         assert tree==(normalized_tree(game) if success else dict(key='ModInfo',kind=0,value=None,children=[])),tree
@@ -74,10 +74,13 @@ def check_wire(path,root,profile,current,source,game):
     for key in ids:
         assert r.text()==key;got=[canon(p) for p in r.text().split(';') if p];want=[canon(p) for p in paths[key]];assert got==want,(profile,key,got,want)
     for index,value in enumerate(('mod\n','base\n','alpha\n','keep\n')):
-        success=r.u();want=profile<2 or index==3 or (profile==2 and index==0);assert success==want,(profile,index,success)
+        success=r.u();want=profile<2 or (profile==2 and index in (0,3));assert success==want,(profile,index,success)
         if success:assert r.text()==value
     symbol=r.text();_,_,symbol_wanted=search_oracle(root,0);assert symbol==(symbol_wanted if profile<2 else '')
     counts=[r.u() for _ in range(9)];assert counts==([1]*6+[2,2,1] if profile<2 else [1,0,0,0,0,0,0,0,0]),counts
+    assert r.u()==int(profile==2),('preexisting GAME archive lookup profile',profile)
+    archive_names=[canon(r.text()) for _ in range(r.u())];assert archive_names==[canon(str(root/'common/keep.vpk'))],archive_names
+    assert r.text()==('owned-skin' if profile==1 else '')
     assert r.at==len(r.b),(r.at,len(r.b))
 def main(directory):
     directory=Path(directory).resolve();assert directory.is_relative_to(TEST.resolve());directory.mkdir(parents=True,exist_ok=True);run=Path(tempfile.mkdtemp(prefix='verify-',dir=directory));print(run,flush=True)
@@ -138,7 +141,7 @@ def main(directory):
             assert json.loads(p.stdout)==dict(passed=True,public_calls=1)
             data=json.loads(report.read_text());assert data==dict(passed=True,public_calls=1,outer_calls=1,profile=profile,nested_status=int(profile>=2),post_load_calls=2,failed_post_load_roots_retained=int(profile==3),full_private_image_predicted=True,private_image_unmapped=True,registry_retired=True,normal_original_environment_shutdown_verified=False),data
             wire=Path(str(report)+'.wire.bin');check_wire(wire,root,profile,current,source,game);assert file_tree(root)==expected
-            name=Path(str(report)+'.registry-name.local.txt').read_text();assert re.fullmatch(r'Software\\SFM64DisposableAddon_\d+_\d+',name)
+            name=Path(str(report)+'.registry-name.local.txt').read_text();assert re.fullmatch(r'Software\\SFM64DisposableOuter_\d+_\d+',name)
             try:
                 with winreg.OpenKey(winreg.HKEY_CURRENT_USER,name,0,winreg.KEY_READ|winreg.KEY_WOW64_32KEY):raise AssertionError('owned registry still present')
             except FileNotFoundError:pass

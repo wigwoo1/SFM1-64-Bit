@@ -1192,15 +1192,39 @@ unloading. Its Steam-unavailable profile is observed, not replaced with fake
 success. The native ledger owns reporting labels and full-width record pointers;
 it does not implement Steam integration or native whole-engine startup.
 
-The newer complete public/outer startup reference probe is work in progress: its
-controller has not yet produced an accepted final receipt. Its presence here does
-not establish completion, even where individual child runs pass. Language
-rewriting, ordinary complete bootstrap, native service composition, and full
-map/server/world/editor compatibility remain unverified. Historical research
-tests require private local reference inputs that are deliberately not published.
+The complete public/outer startup reference now has an accepted bounded receipt:
+eight fresh x86 processes cover four declared profiles with zero build warnings.
+It executes the original public startup and complete outer routine using private
+providers, real file reads, filesystem tracking and an isolated disposable
+registry branch. This supersedes the earlier work-in-progress status. It does
+not establish native full startup, ordinary complete bootstrap, successful Steam
+or language-rewriting routes, or full map/server/world/editor compatibility.
+Original environment destruction and some failed-load cleanup remain unverified;
+explicit test-host disposal must not be described as original application cleanup.
+Historical research tests require private inputs deliberately not published.
 
 All 543 editor dependency hashes remain unchanged. The retained experimental
 x64 package and its 18 previously recorded compiler warnings are unchanged; no
 editor rebuild or new rendering/runtime test was performed by publication.
 Original binaries, machine-code arrays, assets, sessions, dumps, private fixtures,
 local evidence and handoff metadata remain excluded.
+
+
+### Whitelist elapsed-reporting arithmetic checked (2026-12-02)
+
+A recorded isolated comparison freshly compiled x86 reference and independent
+native x64 tests, with zero warnings and two repeats per architecture. Each
+comparison checks 1,097 timestamp pairs, including 16 genuine private-provider
+clock pairs per reference run, against an independent arithmetic prediction.
+The native helper preserves the original first-sample float32 rounding before
+subtracting and truncating signed elapsed seconds. It consumes supplied clock
+samples; it is not a native clock backend or a complete caching implementation.
+Only finite nonnegative monotonic samples within the declared signed result
+range are covered. The whole map-name whitelist routine remains unexecuted.
+
+Publication checked the existing receipts and executable identities; these tests
+were not rerun during publication. All 543 editor dependency hashes are unchanged.
+The experimental x64 ZIP and its 18 previous compiler warnings are retained; no
+editor rebuild or new runtime/rendering test was performed. Original binaries,
+instruction arrays, game assets, sessions, disassembly, private fixtures and local
+evidence remain excluded. Full application compatibility remains incomplete.
