@@ -1033,3 +1033,19 @@ synchronization performs no editor rebuild or new runtime/rendering test.
 Original code arrays, provider binaries, assets, sessions, private receipts,
 disassembly and local logs remain excluded. Some public reference scripts require
 separately owned original installations and private historical evidence.
+
+
+### Combined pre-entity callback composition (2026-12-01)
+
+An isolated compatibility test now runs the configuration and final-rules
+pre-entity callbacks together through their actual system dispatcher and three
+cache scopes. Fresh strict original x86 and independent x64 builds each passed
+twice with zero warnings. Eight independent output streams match, including
+14 callback/cache observations, while earlier initialization, ownership and
+cleanup checks remain passing.
+
+This tests a controlled callback composition, not complete level loading. The
+higher-level map-name allocation wrapper, world creation, model loading and
+editor integration remain unverified by this gate. All 543 editor dependencies
+are unchanged; the existing editor package and its 18 build warnings are retained.
+Original binaries, private reference inputs and test records remain excluded.

@@ -34,16 +34,16 @@
       "size": 4665
     },
     "docs/sync-status.json": {
-      "sha256": "86b2512a3cdeba2523ccd6487351ec36ddedddcef74bcc5622e37f79ec947594",
-      "size": 165
+      "sha256": "40421029296940325521923444ebca3f15f7a7bca96152e5fda348663adc9b37",
+      "size": 340
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
       "sha256": "51806176eb3042cf1078bf10fdd66be14af3cee18c06d01030de966da4cacb40",
       "size": 1351033
     },
     "publication/README.md": {
-      "sha256": "b1babb75bafcf70f1da4e80d99ee52d7ab7f3475981dba2abfa60cad135f4b2d",
-      "size": 108804
+      "sha256": "59f95269324555afa3ce8e129665c1bef903dc50865f535b44297d6575f45619",
+      "size": 109675
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -1188,6 +1188,14 @@
     "work/build_color_write_transition_owner.cmd": {
       "sha256": "380a2d671dbf8be27c5d97bbc708a22e1e60189dd222c2e3afca110708948973",
       "size": 381
+    },
+    "work/build_combined_preentity_owned.cmd": {
+      "sha256": "ba94084f25798a14c7097145ad37eb361ead3fb90a96a97ec98005767d484b69",
+      "size": 562
+    },
+    "work/build_combined_preentity_reference.cmd": {
+      "sha256": "3d3726ccc858e3be0a1b54d4f7acc8de55712e8dbbc8edc33813837fed01df91",
+      "size": 574
     },
     "work/build_command_execution_owned.cmd": {
       "sha256": "a89dc2ded99ce1e6ea75a6c65ad9278a725340070b5fbe6f4139e8d7d01e20fa",
@@ -7769,6 +7777,18 @@
       "sha256": "cff77220a853bb91101a3415b582811a3f126930d71ec05c430c53c2c229e39d",
       "size": 404
     },
+    "work/combined_preentity_owned_observation_fixture.h": {
+      "sha256": "ae608516f5e427d828fe471da13543e7759e268aa9b292507d1a4e8761f9d45e",
+      "size": 4063
+    },
+    "work/combined_preentity_reference_observation_fixture.h": {
+      "sha256": "0fcbd699674762bf82191c4e37341a6000d4d5c50972a9501858be090c68ce6a",
+      "size": 1239
+    },
+    "work/combined_preentity_test_adaptation.py": {
+      "sha256": "f37a8170a1cc7a09f334cb7cdb558c99f3e2b4bdb3ce70cbf4ecf0b4b9a6179f",
+      "size": 10491
+    },
     "work/comic_settings_type_validation_candidate.h": {
       "sha256": "a267f5aaf066f171575d7bac5d13bd1e762f90222a169a855974b8445398e117",
       "size": 361
@@ -13716,6 +13736,14 @@
     "work/probe_client_collision_partition.cpp": {
       "sha256": "0ed10447fe5520f5f25a46ebfada61f383cea3322b9c0b85bb57a6e45244cd65",
       "size": 11059
+    },
+    "work/probe_combined_preentity_owned.cpp": {
+      "sha256": "0b28fca963f87f4e2f8b4a7457c13e7db56e0be357dbebe5d433371ccf8adc6e",
+      "size": 22408
+    },
+    "work/probe_combined_preentity_reference.cpp": {
+      "sha256": "faddbfb8aa757f7bbe4b51ea400e9557421b80d2b2efd93f7a8447737b853d1a",
+      "size": 24295
     },
     "work/probe_command_execution_owned.cpp": {
       "sha256": "197d6e520715e5204d27541eae29628f361d48bb6305c3e069d738e75c1009db",
@@ -27676,6 +27704,14 @@
     "work/verify_client_exp_normal.py": {
       "sha256": "e88feb301123a15a4432e09964f44e496b287ad56adce7b69ac02060a22babdc",
       "size": 1498
+    },
+    "work/verify_combined_preentity_owned.py": {
+      "sha256": "1080a768562016cc1d0204b0886eef05350fa3a629fa238925f5e8340b05f554",
+      "size": 12821
+    },
+    "work/verify_combined_preentity_reference.py": {
+      "sha256": "bb0fa9771cbb5819412f116bee8cf80af949cb134e2c552236759a0255afc1e3",
+      "size": 14851
     },
     "work/verify_command_execution_owned.py": {
       "sha256": "35b86a009459e58fe7914cbd99f75033c1e1be37866eeaae7cbcb3fa857859a8",
