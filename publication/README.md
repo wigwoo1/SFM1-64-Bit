@@ -1049,3 +1049,28 @@ higher-level map-name allocation wrapper, world creation, model loading and
 editor integration remain unverified by this gate. All 543 editor dependencies
 are unchanged; the existing editor package and its 18 build warnings are retained.
 Original binaries, private reference inputs and test records remain excluded.
+
+### Map-name lifetime and auxiliary storage research (2026-12-02)
+
+New isolated map-lifecycle comparisons cover copying two map names, releasing
+the previous allocation, caller-buffer independence and reverse shutdown
+callbacks through the actual registered roots and cache scopes. Fresh original
+x86 and independent native x64 builds each passed twice with zero warnings,
+matching nine independently checked state streams.
+
+A separate auxiliary-storage comparison exercises 8,194 allocations across two
+aligned slabs, free-list reuse, six dynamically allocated caller lists, retained
+payload bytes and complete selected-storage cleanup. Fresh strict x86 and x64
+builds each passed twice with zero warnings; the composed map/rules regression
+was also freshly rebuilt and repeated. The native test uses full-width owned
+pointers and no original runtime inputs. These are successful bounded profiles,
+not general allocator failure, concurrency or binary-interface compatibility.
+
+A static dependency audit identifies remaining standard-entity construction,
+Spawn and retirement services. It executes no original modules and does not
+establish working entity or world lifetimes. Actual engine entity-record
+allocation, complete entity destruction, world startup and editor integration
+remain incomplete. Original binaries, instruction arrays, assets, private
+receipts and disassembly remain excluded. All 543 editor dependency hashes are
+unchanged; this publication retains the existing experimental editor ZIP and
+its 18 recorded compiler warnings without rebuilding or repeating runtime tests.
