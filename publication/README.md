@@ -1146,3 +1146,31 @@ editor ZIP is retained byte for byte with its 18 previously recorded compiler
 warnings. No editor rebuild or new runtime/rendering test was performed.
 Original binaries, assets, sessions, instruction arrays, disassembly, private
 fixtures and local receipts remain excluded from publication.
+
+
+### Effective whitelist policy and interface binding research (2026-12-02)
+
+Recorded isolated comparisons now cover effective disk/checksum policy and
+absolute-to-relative conversion within a declared single-directory ASCII path
+profile. A separate console-control comparison verifies genuine registration,
+string/numeric state and cleanup; positive signed integer values enable trace
+output. Fresh strict reference x86 and independent native x64 builds in those
+recorded gates passed repeated runs with zero warnings.
+
+The generic interface acquisition/history comparison uses two genuine copied
+filesystem providers in private reference processes. Eight recorded runs cover
+two profiles in both architectures, checking all 56 catalog cells and persistent
+connection records, with zero build warnings. Native code owns full-width binding
+records but borrows stable provider cells. Test-only native facet identities do
+not implement the original asynchronous or queued filesystem APIs. An added
+static startup audit does not execute the original application. The whole-engine
+Connect reference probe is work in progress and has no accepted passing receipt;
+its presence in the snapshot does not establish native engine startup.
+
+These are previously recorded bounded component tests, not tests rerun during
+publication. Complete native map/server/world startup and editor integration
+remain incomplete. All 543 editor dependencies remain unchanged; the retained
+experimental x64 ZIP and its 18 previous compiler warnings are unchanged. No
+editor rebuild or new runtime/rendering test was performed. Original binaries,
+assets, sessions, instruction arrays, disassembly, private inputs and receipts
+remain excluded.

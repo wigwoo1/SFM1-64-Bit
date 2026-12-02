@@ -34,16 +34,16 @@
       "size": 4665
     },
     "docs/sync-status.json": {
-      "sha256": "fbc03474352a7b2218c8d0772a273e75eaae6d085e7315ab10b0a3d0225ad694",
-      "size": 493
+      "sha256": "1bc9c91733c81ae61e741a0288195d456116c09a40091eb744dd09bce6da5508",
+      "size": 545
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
       "sha256": "51806176eb3042cf1078bf10fdd66be14af3cee18c06d01030de966da4cacb40",
       "size": 1351033
     },
     "publication/README.md": {
-      "sha256": "1d137559a1b5d6e7b88e1d35a9571b0144330b7490df4c571d4316a69e025ad1",
-      "size": 115717
+      "sha256": "06a29c8ae4d502352788353848c14b7d0388aff33a5655daa826c3c677691ed1",
+      "size": 117433
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -500,6 +500,10 @@
     "work/audit_prototype_material_gaps.py": {
       "sha256": "5b855871cfbb1fd2635f90ddd7d0697a885cfd4f164c08a31df43450c7090f09",
       "size": 2852
+    },
+    "work/audit_pure_whitelist_startup_dependencies.py": {
+      "sha256": "ee38c8c76e71b0b6aecafe555ebd2e6a96691f72b8ae4afb8769756ce1eaab1d",
+      "size": 4582
     },
     "work/audit_queue_pool_references.py": {
       "sha256": "435945f9a412877d3f0bbc4ae34ddc356b09409ec8286bbf30470d7a995dd6ef",
@@ -1933,6 +1937,10 @@
       "sha256": "32a120f98bbe0fc1c5e382ed099ead81657059eb50f5e033b816315aef8d153c",
       "size": 559
     },
+    "work/build_engine_connect_reference.cmd": {
+      "sha256": "102edfef076249abd3556b67e46783de83ad8814543a68a43041b3dbe0fa4c41",
+      "size": 552
+    },
     "work/build_engine_console_event_services.cmd": {
       "sha256": "b9838f11ce5288a175285c41e5016c05e5541e1f95d1ea2d18bba80fd7705dbf",
       "size": 1048
@@ -2892,6 +2900,10 @@
     "work/build_integer_undo_journal.cmd": {
       "sha256": "2ead7d60ccfd03a0a0d466d829e3fd89cb7c9234990cc70f57cf06856f058ac9",
       "size": 377
+    },
+    "work/build_interface_bindings.cmd": {
+      "sha256": "fbeda2eb775c0f46ed92b21a1d66737d03d80cbdf986fc3c3f6ab3e7c8823abe",
+      "size": 968
     },
     "work/build_interface_disconnect_compare.cmd": {
       "sha256": "c2b7e017e10b27b1ba8524c66a48ab73d68c0206410003cb8ba7e058ebb4fea9",
@@ -4976,6 +4988,10 @@
     "work/build_pure_whitelist_files.cmd": {
       "sha256": "eb8f66eef7b5fa6d756af04aacbb3d5fbb47451f408bcf820e972eac7e6e9d6c",
       "size": 980
+    },
+    "work/build_pure_whitelist_policy.cmd": {
+      "sha256": "03e6742948a3e01f085dd0d0c7ad15bf3962e963ad579bdfaaef07632614f9c0",
+      "size": 986
     },
     "work/build_pure_whitelist_rules.cmd": {
       "sha256": "94ed1de057c8cd6eb86e8ba22b7cbf7fe0f26da68fc64572fbb1c97924bc8715",
@@ -7592,6 +7608,10 @@
     "work/build_vulkan_surface_probe.cmd": {
       "sha256": "9fcc8c6050fb5f5b5be03624607951a742f9c75881ba37638983b7594de47daf",
       "size": 789
+    },
+    "work/build_whitelist_trace_control.cmd": {
+      "sha256": "4129cd670c6f9235b53f66df9bb1f10a7a46a67b0d13a5f7680433a40610f374",
+      "size": 998
     },
     "work/build_world_displacement_surface_identity.cmd": {
       "sha256": "f901f2ec0d635354e6874c0d0865e72ccd6f6a5fb35e6b5661d6b21832bab94d",
@@ -14109,6 +14129,10 @@
       "sha256": "c1593a65ba0ac1bc30faccc3b156abbbbe219945a26231977d088ce97972e08d",
       "size": 6447
     },
+    "work/probe_engine_connect_reference.cpp": {
+      "sha256": "0319f96ff77d243b23f07c28aefc08f78d47bb3f48331a8e32dc32a47071f0be",
+      "size": 12265
+    },
     "work/probe_engine_console_event_services.cpp": {
       "sha256": "c4e96f36d213e3508c698c75d7b026e79dcd405f511aac3d5394af7fd1cc7f84",
       "size": 17140
@@ -14444,6 +14468,10 @@
     "work/probe_inherited_rules_reference.cpp": {
       "sha256": "8a4a2d68cfa117987b169ba1d9ebc85172a4cb252ea5b5ee11839019ea248f67",
       "size": 16357
+    },
+    "work/probe_interface_bindings.cpp": {
+      "sha256": "5ff73d1673b68ab88a48fa9cb215c8b61658215ebcd6e50a28f9504905b30944",
+      "size": 10632
     },
     "work/probe_keyvalues_int32_string.cpp": {
       "sha256": "476613d6be43e02f4d145c14dda4d4244d77d3e33f2a306c45a984a84d94a9e3",
@@ -15913,6 +15941,10 @@
       "sha256": "6eecc38ad0ffe8ce9b9b6a6c4e2293acf5aaf2bdcd38f7cb933e7264d427257f",
       "size": 12566
     },
+    "work/probe_pure_whitelist_policy.cpp": {
+      "sha256": "a072f02c93135cbda09c5fb4b9e395eb106d0d65d71fbc12a484d34f92edeeb0",
+      "size": 9677
+    },
     "work/probe_pure_whitelist_rules.cpp": {
       "sha256": "6e13297de7ac2c4f4e5f4e692df5e04290cc712c7b4e8ce4d6a61a25b358e727",
       "size": 14920
@@ -16648,6 +16680,10 @@
     "work/probe_vulkan_win32_surface_x64.cpp": {
       "sha256": "98b99e894e304c1e5d4b547ed7c9fbc439a9c32bec883d7aba8be85d2f47fde9",
       "size": 8854
+    },
+    "work/probe_whitelist_trace_control.cpp": {
+      "sha256": "d0ebb256ed5527bf6bf74633c0a51bc236d1d322d8594c17007f15b8c3da53a9",
+      "size": 9791
     },
     "work/probe_world_engine_mixed_hull.cpp": {
       "sha256": "3a0175f27ab569966a213e8f3dacf139b4bb6396d7d73e66fe373807197c1204",
@@ -20837,6 +20873,10 @@
       "sha256": "f9a7a76e325081d2767b5b6b26fe84b7020ec6b5a5ae0c68a5d2bed5356b787f",
       "size": 3616
     },
+    "work/source_interface_bindings_candidate.h": {
+      "sha256": "f25c4bbc92b14166466b9793570125b6b6f04e5c8f9e9a880da9df636ef4585a",
+      "size": 2146
+    },
     "work/source_keyvalues_int32_string_candidate.h": {
       "sha256": "4fe743f1c6e64b9c0d9a49493ddac83446ec0f881fdeb6c194d7fcde1d2de0c8",
       "size": 1039
@@ -21265,6 +21305,10 @@
       "sha256": "7554680a7f3340e1f80aaf10cb1cc6e30dfed3b9cef457f824ae067d9d2739b5",
       "size": 1452
     },
+    "work/source_pure_whitelist_policy_candidate.h": {
+      "sha256": "4e9405a63e850989140e824546b1548cc7a7cca50c25b25024fc92be76ef5002",
+      "size": 3985
+    },
     "work/source_pure_whitelist_rules_candidate.h": {
       "sha256": "d7637741c07e08c596fd8edda3b884e3f6998af6d4e88d73036d8d9cc52ab408",
       "size": 4807
@@ -21560,6 +21604,10 @@
     "work/source_voice_keyvalues_file_candidate.h": {
       "sha256": "fed958e874b43e08f121229f9422533086213eb802e5213855c7c09dee1be82c",
       "size": 845
+    },
+    "work/source_whitelist_trace_control_candidate.h": {
+      "sha256": "f4a586acb191bfa16e341f69b3094673302989a0bf921565d9f17a6d2d6b56c7",
+      "size": 2225
     },
     "work/source_world_collision_material_parameters_candidate.h": {
       "sha256": "7a95ad89e1150f80f0db04f0c8bf6120e0c1cd203f40e761cc6ca6fadf095a36",
@@ -28249,6 +28297,10 @@
       "sha256": "8645d0f8de74c774a3e856a4a30592a5ec51531ddac57fd337634193ff513beb",
       "size": 5450
     },
+    "work/verify_engine_connect_reference.py": {
+      "sha256": "585c93e8c260c2ccb110020eb00a84c473b750f6f0c7daca82c35bf44d54fea4",
+      "size": 8550
+    },
     "work/verify_engine_console_event_services.py": {
       "sha256": "4a2dc4a0d67e7b98296343e65fb4be55e1e533f2b5a57d60d7f95ea980a2a547",
       "size": 17573
@@ -28796,6 +28848,10 @@
     "work/verify_installed_vcs6_shaders.py": {
       "sha256": "a299430505ad80ac7f868e90dcd53c6c55e9dd44b9937db789fc86d7248806e5",
       "size": 3968
+    },
+    "work/verify_interface_bindings.py": {
+      "sha256": "bde51992520fb0f3dad7b9d5823a9391b7993963e4f7af12d4054409340304ef",
+      "size": 10906
     },
     "work/verify_iris_texture_pixels.py": {
       "sha256": "f5a0aee9eb6babf17b7838b7292885ac7d81e302280fc8e44663fe26725f13ef",
@@ -29941,6 +29997,10 @@
       "sha256": "9ae002d9379b7e60c48cabc15fd2d2071add491e39d8fc2c22de9216479b0382",
       "size": 17119
     },
+    "work/verify_pure_whitelist_policy.py": {
+      "sha256": "b3f6d9c381157f012985798b084779aea2d1842b6df695bcd348af09c8f596a5",
+      "size": 12869
+    },
     "work/verify_pure_whitelist_rules.py": {
       "sha256": "311d29cee9c3ae0242d9ee6b8a63b9b7b994b0f8d437969a11d2fa72b18469af",
       "size": 17124
@@ -31072,6 +31132,10 @@
     "work/verify_vulkan_sequence_rejection.py": {
       "sha256": "55cc62f908fba534e8a75ad44a90d487429c3cf7b9ec15c5b05edb139c4d673b",
       "size": 1598
+    },
+    "work/verify_whitelist_trace_control.py": {
+      "sha256": "360f59a548f83f5355a3c5f5c47f53033cf6659cca6c09579ae99a30c4903900",
+      "size": 9691
     },
     "work/verify_world_displacement_surface_identity.py": {
       "sha256": "ab25ac2a3678ff5104b64d667672e03f55c4eb3a7b4072ca49a713a9c97e79e2",
