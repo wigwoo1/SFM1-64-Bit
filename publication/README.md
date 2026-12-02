@@ -1097,3 +1097,28 @@ and its 18 previous compiler warnings are retained without a rebuild or new
 runtime tests. Full entity/world lifetimes and application compatibility remain
 incomplete. Original binaries, assets, instruction arrays, private fixtures,
 receipts and disassembly remain excluded from publication.
+
+
+### Native cache-budget, memory composition and server storage (2026-12-02)
+
+The native occupied-cache budget policy now passes a bounded comparison with
+the original reference: 14 states and three eviction callbacks, including
+held-record protection and last-unlock eviction. Fresh strict native builds
+and the retained ownership/frame regression passed with zero warnings.
+
+A separate original x86/native x64 comparison composes actual OS-backed map
+memory setup/reset with occupied cache management across five heap profiles.
+Both fresh builds passed repeated runs with zero warnings. Another isolated
+comparison verifies the server storage member, its shared allocation, four
+precache entry groups, borrowed payload use counts and cleanup in seven states.
+Both fresh builds passed twice with zero warnings. Native ownership uses
+full-width pointers without original runtime inputs. These are previously
+recorded bounded tests, not tests rerun during this publication.
+
+This does not establish a complete native server, map-name whitelist loading,
+entity/world lifetimes or editor integration. Original layouts and addresses
+in reference probes are research observations, not a native binary interface.
+All 543 editor dependencies remain unchanged; the retained experimental editor
+ZIP and its 18 previous compiler warnings are unchanged. No editor rebuild or
+new runtime/rendering test was performed. Private original code, fixtures,
+assets, sessions, disassembly and local evidence remain excluded.

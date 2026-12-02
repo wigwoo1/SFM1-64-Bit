@@ -34,16 +34,16 @@
       "size": 4665
     },
     "docs/sync-status.json": {
-      "sha256": "c48117291662bf264c4c8dd38f10f18f8e3199b9d3412f11ed4ec2accef699ec",
-      "size": 490
+      "sha256": "bc7320a70932875d8c151e33dd7c33965d4fd4dfe0f08074c1e7877b457a906b",
+      "size": 492
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
       "sha256": "51806176eb3042cf1078bf10fdd66be14af3cee18c06d01030de966da4cacb40",
       "size": 1351033
     },
     "publication/README.md": {
-      "sha256": "7a34ef3f80215bd20141bc533cb907a900b7f9b375a6356f8788bfe758795d85",
-      "size": 112625
+      "sha256": "769e7ff010ba1d53e0a105e0d66946006913610c4a338321a891e42bd7fd4e0c",
+      "size": 114131
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -1044,6 +1044,10 @@
     "work/build_builtin_error_material_seed.cmd": {
       "sha256": "f81ce2a175db37c87803c87afbbcf9ed114233db74b3bbfd3bdbdb5f116da23a",
       "size": 1276
+    },
+    "work/build_cache_budget_owned.cmd": {
+      "sha256": "c6ea841ab15e8a131e4caf738eb5c57bdd3b633b8374c87d17de38a045ad219d",
+      "size": 872
     },
     "work/build_cache_budget_reference.cmd": {
       "sha256": "cdff99c5fe48e39c8fc9858bf081e430de0bc5c3680b2c9064db2de9f5a3de5d",
@@ -2417,6 +2421,10 @@
       "sha256": "10e7cc40cf173ee3b78168616a29b39f36a96320d09eef32150cf935a4a2cb4f",
       "size": 564
     },
+    "work/build_game_server_storage.cmd": {
+      "sha256": "36c866e6b113a61e113072d5def235c652da2e0fd7066cef7a10585a179b5328",
+      "size": 974
+    },
     "work/build_game_system_cache_dispatch_reference.cmd": {
       "sha256": "37791062066936ff8c333704b6eb442fb1e16308361c8698acf69f38ece50b57",
       "size": 588
@@ -3000,6 +3008,10 @@
     "work/build_manager_remove.cmd": {
       "sha256": "c85a7a1e5e81ff67dc51c96b2367856c55b57ba251fec3502ef97b892a4ae35b",
       "size": 752
+    },
+    "work/build_map_cache_setup.cmd": {
+      "sha256": "35c9d7b312a4614778765770d048733451d5baf4eb8270661e822c47b4c3844f",
+      "size": 950
     },
     "work/build_map_client_activation.cmd": {
       "sha256": "714bc8079bd4ed02004a3dcec04e10e5686096d407100d597ed1bf08c6dfd3af",
@@ -7637,6 +7649,10 @@
       "sha256": "7739e3bc58f11cc2cac26e9b6c78068ec2743ef6d09e8e52d4ae5f8d507e4318",
       "size": 1101
     },
+    "work/cache_budget_owned_test_fixture.h": {
+      "sha256": "5f8a31530a40ca319adba25c57ab7136deb231ca582a64e8b14880f1685c0df8",
+      "size": 7983
+    },
     "work/cache_resource_owned_test_fixture.h": {
       "sha256": "6e939a1f6cb0d708bad453bbbb44596b9d30534da7c11104d438cec5f64d3417",
       "size": 7977
@@ -9033,9 +9049,21 @@
       "sha256": "188233d112d812cca1777cfa6c1585073f1f2b033fa08b2f11c8d0757fcc232e",
       "size": 1504
     },
+    "work/derive_cache_budget_policy.py": {
+      "sha256": "983e1aa795270dcbed778ad673aff9011df878b123db793fe024369db2f1a150",
+      "size": 8233
+    },
+    "work/derive_game_server_storage_fixture.py": {
+      "sha256": "a48e42e2248c1d60dcee9a5064c10afe9973f93d0e0709e2ac987ca79e4f1403",
+      "size": 558
+    },
     "work/derive_live_spawn_placement_composition.py": {
       "sha256": "5aad8532e2968da04bd8c165f32727301335efd419b0d3712c21daee6550fd92",
       "size": 10815
+    },
+    "work/derive_map_memory_setup_fixture.py": {
+      "sha256": "b662f6df39e0051443b2579b91baedf32d209d7b34587408257aae9aca3078f1",
+      "size": 551
     },
     "work/derive_measured_spawn_hull_contacts.py": {
       "sha256": "cccbd1d9677d674d1d294839806623e567050769f5a9d629c536bcdca05bd39d",
@@ -10449,6 +10477,10 @@
       "sha256": "a5740e9a40ba503f4ef8ca94d8b7458611e33745e67c6cdf282e39ee4c6cfe1d",
       "size": 7721
     },
+    "work/game_server_storage_reference_fixture.h": {
+      "sha256": "718f56bc5f13f23a4a87e9aa19478289e2769c64887e14a1354d19da37c0544a",
+      "size": 3393
+    },
     "work/gameinfo_mounts_candidate.h": {
       "sha256": "91712c0b869e7c5fb5533a688c8de1ad74ee5be0fd8ee180a1664d21b5ba84d3",
       "size": 3740
@@ -11624,6 +11656,10 @@
     "work/map_curve_interpolation.py": {
       "sha256": "f8ba6f574e0ea96d9640d0f2b83a3e8250abfc1d306ade31a2253c886dc53377",
       "size": 430
+    },
+    "work/map_memory_setup_test_fixture.h": {
+      "sha256": "99b85b108de26e9bf5679e531dfabcfeea361be34cc425292506370f08767318",
+      "size": 8493
     },
     "work/map_model_geometry.py": {
       "sha256": "e9b49ef093bfaf2b566aa5da92afe4871f07fa2f529d458d995112de582a39bb",
@@ -13761,9 +13797,17 @@
       "sha256": "634748ba2668137cc734e1106f0ddcd6e7452d061d5b0b0665a94bffe058019e",
       "size": 11489
     },
+    "work/probe_cache_budget_owned.cpp": {
+      "sha256": "e529cdf51bdbf9714bd7a05048beed97ca1567f26ff4cc876cd2d4a914427442",
+      "size": 10063
+    },
     "work/probe_cache_budget_reference.cpp": {
       "sha256": "e80d6f2899fb5cb339d30a6d23e98b27458db5b56a5b75f22ea79f10670efaab",
       "size": 14624
+    },
+    "work/probe_cache_budget_unlimited_regression.cpp": {
+      "sha256": "36c4fe31a813d813ab9672cd4286ca61c267136179a4a9a166d3a393b680c261",
+      "size": 10619
     },
     "work/probe_cache_record_frame_reference.cpp": {
       "sha256": "4deac93b4efbd58ca2f29281a30e0fdeed75ce0cde1dfdc7ce64d26e01247703",
@@ -14249,6 +14293,10 @@
       "sha256": "d7be770721d3f6cabc8d2b8f8a11ff17338d9bfd6b6dcafd8501f03f0011a3d5",
       "size": 7174
     },
+    "work/probe_game_server_storage.cpp": {
+      "sha256": "987def6ad5904eca6fc2efd79d3086ef7f441aa2d9bf4fd44ac78688f5431c59",
+      "size": 9693
+    },
     "work/probe_game_system_cache_dispatch_reference.cpp": {
       "sha256": "d7df949fd20e6c796855daaed8b25cd9e422c2219c68f234176d329a5ddd8bac",
       "size": 11723
@@ -14428,6 +14476,10 @@
     "work/probe_loose_collision_scene.cpp": {
       "sha256": "31952305d1323a398c1bd7df31ec4f4cbcb91e7dc2edf8eeb9727d98b7a89f95",
       "size": 2614
+    },
+    "work/probe_map_cache_setup.cpp": {
+      "sha256": "83f04078a24087fadffd073b401443e3b773753da434d0e682f270bdbaf30c64",
+      "size": 23838
     },
     "work/probe_map_client_activation.cpp": {
       "sha256": "3c6c0a7e7a85759aff1784772d73de55c85803c891b09438b5967b37e72c025b",
@@ -20473,6 +20525,10 @@
       "sha256": "2384ccb1a6c1566942d30336bf8d1d7efd63dbe1d4c3ae12719b60b0cd042d9b",
       "size": 1617
     },
+    "work/source_cache_budget_resources_candidate.h": {
+      "sha256": "b5326cade34b6a8597ef3fc51a4bd5099cadc76311af6efa2b53df672c35090e",
+      "size": 16274
+    },
     "work/source_cache_resource_section_candidate.h": {
       "sha256": "b350ac250abfcdf86224d2a76a612ad57cea06a5f27fe2ba82b31951d142ba3f",
       "size": 13501
@@ -20717,6 +20773,10 @@
       "sha256": "b99cebca72ea58d4d900865e5a70f3cea80bbc90bcc3fca6e921ba55fed33f58",
       "size": 2859
     },
+    "work/source_game_server_storage_candidate.h": {
+      "sha256": "e0e6de1ecaad9a0ffde17bc1ed4e5cfe0f2c3c9a6e1369a05d82d3a264b590cb",
+      "size": 3062
+    },
     "work/source_game_system_growth_candidate.h": {
       "sha256": "908295f6be0129ddf2439949cf2107096a462f9b1482ab669e5866fc0dbc262d",
       "size": 2465
@@ -20804,6 +20864,10 @@
     "work/source_loose_collision_scene_assets_candidate.h": {
       "sha256": "2b2bfd3309653fa344411fbcb3341c958860496f87979f0f2fe1c9e37b3e55d6",
       "size": 6667
+    },
+    "work/source_map_cache_setup_candidate.h": {
+      "sha256": "af1e1f615d01a2bdb899887422d3f4a9aa5444d54bc14e56e4f59624b644fba1",
+      "size": 1764
     },
     "work/source_map_client_activation_candidate.h": {
       "sha256": "a23d0ddc5699edb87bc7edbcd3d369a7471d14f90a34940f504f8a8c0f1f3f88",
@@ -27753,6 +27817,10 @@
       "sha256": "d9fbaf6599a9e0fc4d265a1f51985966c016cb4662641f09ebd9cda86efd7509",
       "size": 14304
     },
+    "work/verify_cache_budget_owned.py": {
+      "sha256": "393164ae0dbd07783f63b64215824be0b5f0b5034861b92614a1a6acdb2bdcba",
+      "size": 11028
+    },
     "work/verify_cache_budget_reference.py": {
       "sha256": "e0911ae762501da8d480725628b7987bf3b1628eb7f755feaa4128cf43f96cf2",
       "size": 12036
@@ -28413,6 +28481,10 @@
       "sha256": "1d7bf04d5d19f7c0818c79f1549cf44c40d883bcefb1698b2b25bbbfc1375d60",
       "size": 11799
     },
+    "work/verify_game_server_storage.py": {
+      "sha256": "35b87950a22f71c225221fda9ece352ab5096d73bd16e891a35bf7eac47809cc",
+      "size": 16073
+    },
     "work/verify_game_system_cache_dispatch_reference.py": {
       "sha256": "34c43817029732fdb125e5c1887c508e313206acc29ebbe61d6f4b69fa92069a",
       "size": 10264
@@ -28832,6 +28904,10 @@
     "work/verify_lotion_eye_draws.py": {
       "sha256": "697332d75bf9f7e4ac7f401349511aa5827ffeaa67bd5f6449514cb7912590fb",
       "size": 1884
+    },
+    "work/verify_map_cache_setup.py": {
+      "sha256": "c837fccd78b2ffe84ecb0e0e26c2a2d5c9ff94b6267001e3f055fd2d2e1798f0",
+      "size": 15608
     },
     "work/verify_map_client_activation.py": {
       "sha256": "317a94256c10e27d2d4a56a800450d5dc3687e200587e478c2cd1ff1c1f551e0",

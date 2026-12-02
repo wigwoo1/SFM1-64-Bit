@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-02T05:34:55.229300+00:00",
+  "checked_utc": "2026-12-02T06:24:18.086597+00:00",
   "repository": "wigwoo1/SFM1-64-Bit",
-  "status": "CHECKED: bounded original server lifetime, native map-memory and original-only occupied-cache prerequisite research published; native cache-budget policy pending; all 543 editor dependencies unchanged; retained experimental x64 package byte-identical; no editor rebuild or new runtime tests; previous 18 compiler warnings retained; full world/editor compatibility incomplete"
+  "status": "CHECKED: bounded native cache-budget, map-memory/cache composition and server-storage research published; complete native map/server/world lifetimes remain pending; all 543 editor dependencies unchanged; retained experimental x64 package byte-identical; no editor rebuild or new runtime tests; previous 18 compiler warnings retained; full world/editor compatibility incomplete"
 }
