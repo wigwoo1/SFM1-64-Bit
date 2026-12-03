@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-03T17:48:56.290211+00:00",
-  "status": "PUBLICATION PREPARED; inspect commit for remote result",
-  "repository": "wigwoo1/SFM1-64-Bit"
+  "checked_utc": "2026-12-03T18:02:39.000Z",
+  "repository": "wigwoo1/SFM1-64-Bit",
+  "status": "VERIFIED: allowlisted snapshot published by expected-head fast-forward. The recursive remote Git tree and all staged Git blob hashes match; the experimental AMD64 editor package is available. Full editor build completed with 18 compiler warnings and 0 errors. Interactive runtime testing was not performed; SFM compatibility remains incomplete."
 }
