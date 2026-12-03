@@ -16,7 +16,7 @@ public:
     }
 
     bool evaluate(MaterialProxyEvaluationCandidate& frame) override {
-        return frame.verifiedPuppetWithoutGameEntity() && frame.setFloat(result, 0);
+        return frame.verifiedModelSourceWithoutGameEntity() && frame.setFloat(result, 0);
     }
 };
 

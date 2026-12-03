@@ -14,11 +14,11 @@ inline SessionModelProxyContextCandidate readSessionModelProxyContextCandidate(c
     }
     if(!name||name->type!=5||name->values.size()!=1)return out;
     const auto&asset=name->values.front().text;
-    // Original CMovieDoc::CreatePuppets102ABCC0: the ordinary model branch
-    // admits nonempty modelName other than "?", with '*' names sent through
-    // an additional model-index service. Missing/exception paths may use
-    // effects. Those services are not inferred from the session string.
+    // Original CMovieDoc::CreatePuppets102ABCC0: this is the ordinary
+    // DmeGameModel modelName source branch, not proof of a constructed puppet,
+    // renderable, or runtime game-entity state. '*' and exceptional names use
+    // additional services and remain outside this source identity.
     if(asset.empty()||asset=="?"||asset.front()=='*'||asset.find('\0')!=std::string::npos)return out;
-    out.model_=model;out.guid_=e.id;out.asset_=asset;out.ordinaryPuppet_=true;
+    out.model_=model;out.guid_=e.id;out.asset_=asset;out.ordinaryModelSource_=true;
     return out;
 }

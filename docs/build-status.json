@@ -1,8 +1,8 @@
 {
   "target": "AMD64 PE32+",
   "source": "work/probe_vulkan_win32_surface_x64.cpp",
-  "compiled_utc": "2026-11-27T07:35:30.476391+00:00",
-  "executable_sha256": "bc2cf7ae950adbc0862f5a38e42edd0cf6f330d8309e637d934bb1f4a724e80b",
+  "compiled_utc": "2026-12-03T17:47:44.724558+00:00",
+  "executable_sha256": "6979a12d62c8d6078ebde60f71f52661a7f66587ef5db71b8313fed6feddd24e",
   "editor_source_dependencies": {
     "work/ambient_occlusion_view_candidate.h": "203729920a2c6ae63a6015e2dcfb831beb2505b196a31093205ff5168c724288",
     "work/anchored_document_time_candidate.h": "99901432559e13fb998aab75224d98138745925a4ea99bf0e73555cb4e32aad4",
@@ -155,7 +155,7 @@
     "work/model_flex_deformation_candidate.h": "3840d812821be8b6438a9c319739637fed7bd6e4c66d300ad58b691c2b471b0c",
     "work/model_material_metadata.h": "72f1f3bfcb807279532835a45eb0f6841b2838478fbd9c588db7b3ca6151cc9b",
     "work/model_prepared_texture_candidate.h": "7946e4b81c7e38bdeefa6b15e7e6dd73981301d099bb727ceaf2f1d33862484a",
-    "work/model_proxy_context_value_candidate.h": "719fffd903750278ae1162c1bdb3d1b4e96245f2554079094c5a1ead544574ed",
+    "work/model_proxy_context_value_candidate.h": "686c0000469a3f575cfed757165f6c2a90d17cfbfcf7c058b17972aa3e39c8c6",
     "work/model_render_inputs_candidate.h": "48c86c952fc4a4635d21fd3408167b28bdf50ed1f771b5536ac63d965a6f1401",
     "work/model_skinning_geometry.h": "66dd8eb3544cb502a0b077585e51f938c90a71400d691c080da931633b4407e2",
     "work/model_warp_draw_inputs_candidate.h": "44665ec940313b72d30979b04550f6a75e819b42b311622fdb6f1e7a1e48863e",
@@ -278,7 +278,7 @@
     "work/session_model_illumination_dag_candidate.h": "5e595239ca0f3adb6fe0e6a09d3efc18196c338414262cb41342f681ec6e053e",
     "work/session_model_placement_candidate.h": "2cc880adcfc8def290e52552e0e994783c7915bfb71c9f6688acfb28cc1f1359",
     "work/session_model_procedural_candidate.h": "aece5ae839b620cc0e9e194f62c6fa1f59329ffd872be83700d2f0a97433369b",
-    "work/session_model_proxy_context_candidate.h": "70099118080af60dfd2eff30b02ffe6c62d7e2ffd95d75fb4246684027f65065",
+    "work/session_model_proxy_context_candidate.h": "b8f6cb317691ccaa3184a883b08908858e07ede3fcee6770abd2d56360339bee",
     "work/session_model_skin_candidate.h": "a1c77e4c506989b018b524184383a8016473a1336dfcc722add3984dc59d27ca",
     "work/session_model_visibility_candidate.h": "fce290bd9374afd54e2a91e46d662a3e6da8a29047c1a43092c44ae6a67b1697",
     "work/session_movie_dimensions_candidate.h": "6cf704a90b64e2ebc8185c46effa061e4c686e989db88ded780b4e7b2cafeb2b",

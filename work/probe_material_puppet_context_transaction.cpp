@@ -13,7 +13,9 @@ static Graph puppetGraph(){
  for(unsigned i=0;i<2;++i){Element e{};e.type=0;e.name=1;e.id[0]=char(i+1);Value v;v.text="models/"+std::string(128,'a')+".mdl";e.attributes.push_back({2,5,{v}});g.elements.push_back(std::move(e));}return g;
 }
 static MaterialModelProxyBindContextCandidate checkedContext(const Graph&g,uint32_t model){
- auto source=readSessionModelProxyContextCandidate(g,model);auto c=MaterialModelProxyBindContextCandidate::checked(source,model,g.elements.at(model).id,source.asset());gate(c.has_value(),"Checked test context");return *c;
+ // Controlled fixture observation: this test explicitly supplies the null
+ // game-entity condition; the DMX graph itself never supplies that fact.
+ auto source=readSessionModelProxyContextCandidate(g,model);auto c=MaterialModelProxyBindContextCandidate::checked(source,model,g.elements.at(model).id,source.asset(),false);gate(c.has_value(),"Checked controlled test context");return *c;
 }
 static SourceMaterialPatchNodeCandidate puppetRoot(uint32_t kind=0,uint32_t bits=0x3e800000,bool mixed=false,bool observe=false){
  SourceMaterialPatchNodeCandidate root;root.key="UnlitTwoTexture";root.children={{"$cloakpassenabled",2,"",0},{"$before",3,"",0x3e800000},{"$drive",3,"",0x3f000000}};
@@ -40,13 +42,15 @@ struct PuppetObserverFactory:MaterialPuppetFunctionProxyFactoryCandidate {
 };
 static int safety(){
  static_assert(sizeof(void*)==8,"Owned material transaction x64");unsigned n=0;auto check=[&](bool b){if(!b)throw std::runtime_error("Puppet safety assertion="+std::to_string(n));++n;};
- auto graph=puppetGraph();auto known=checkedContext(graph,0),other=checkedContext(graph,1);SessionModelProxyContextCandidate unknown;
+ auto graph=puppetGraph();auto sourceOnly=readSessionModelProxyContextCandidate(graph,0);auto sourceContext=MaterialModelProxyBindContextCandidate::checked(sourceOnly,0,graph.elements[0].id,sourceOnly.asset());auto entityPresent=MaterialModelProxyBindContextCandidate::checked(sourceOnly,0,graph.elements[0].id,sourceOnly.asset(),true);auto known=checkedContext(graph,0),other=checkedContext(graph,1);SessionModelProxyContextCandidate unknown;
+ check(sourceContext&&!sourceContext->hasRuntimeEntityObservation()&&!sourceContext->verifiedModelSourceWithoutGameEntity());
+ check(entityPresent&&entityPresent->gameEntityPresent()==std::optional<bool>(true)&&!entityPresent->verifiedModelSourceWithoutGameEntity());
  check(!MaterialModelProxyBindContextCandidate::checked(unknown,0,graph.elements[0].id,known.source().asset()));
  check(!MaterialModelProxyBindContextCandidate::checked(known.source(),1,graph.elements[0].id,known.source().asset()));
  auto wrongGuid=graph.elements[0].id;wrongGuid[3]=7;check(!MaterialModelProxyBindContextCandidate::checked(known.source(),0,wrongGuid,known.source().asset()));check(!MaterialModelProxyBindContextCandidate::checked(known.source(),0,graph.elements[0].id,"models/wrong.mdl"));
  auto factory=std::make_shared<PuppetObserverFactory>();PuppetStore store;auto id=createPuppetMaterial(store,puppetRoot(7,0,true,true),factory);auto*root=store.get(id)->source.get();auto savedRoot=*root;const auto before=storeSnapshot(store,id);auto*state=store.get(id)->parameterState.get();MaterialProxyEvaluationAttemptCandidate attempt;MaterialProxyEvaluationInputsCandidate inputs;
  auto unchanged=[&](){return storeSnapshot(store,id)==before&&store.get(id)->parameterState.get()==state&&attempt.writes.empty()&&!attempt.evaluated&&!store.get(id)->evaluationPending&&materialObjectParameterTreeEqualCandidate(*root,savedRoot);};
- check(!store.evaluateProxies(id,{},&attempt,inputs)&&unchanged());inputs.modelContext=MaterialModelProxyBindContextCandidate{};check(!store.evaluateProxies(id,{},&attempt,inputs)&&unchanged());inputs.modelContext=known;
+ check(!store.evaluateProxies(id,{},&attempt,inputs)&&unchanged());inputs.modelContext=MaterialModelProxyBindContextCandidate{};check(!store.evaluateProxies(id,{},&attempt,inputs)&&unchanged());inputs.modelContext=entityPresent;check(!store.evaluateProxies(id,{},&attempt,inputs)&&unchanged());inputs.modelContext=known;
  check(!store.evaluateProxies(id,[](auto phase,size_t){return phase!=PuppetStore::Allocation::evaluation;},&attempt,inputs)&&unchanged());
  check(!store.evaluateProxies(id,[](auto phase,size_t){return phase!=PuppetStore::Allocation::evaluationCommit;},&attempt,inputs)&&unchanged());
  factory->hook=[](auto&)->bool{throw std::runtime_error("Service failure");};check(!store.evaluateProxies(id,{},&attempt,inputs)&&unchanged());factory->hook={};
@@ -58,7 +62,7 @@ static int safety(){
  // bindings still see the previous value. The entire frame owns its context.
  check(store.uncacheParameters(id)&&!factory->cloak.valid());MaterialObjectParameterOptionsCandidate options;options.proxyFactory=factory;check(store.initializeParameters(id,options));
  auto stale=factory->cloak;bool observed=false;inputs.modelContext=known;
- factory->hook=[&](auto&frame){observed=true;check(frame.modelContextModel()==std::optional<uint32_t>(0)&&frame.verifiedPuppetWithoutGameEntity());check(frame.read(factory->before)->value.numeric.vector[0]==0x3f000000&&factory->before.read()->value.numeric.vector[0]==0x3e800000);inputs.modelContext=other;check(frame.modelContextModel()==std::optional<uint32_t>(0));check(!store.removeAndDelete(id)&&!store.uncacheParameters(id)&&!store.evaluateProxies(id));return true;};
+ factory->hook=[&](auto&frame){observed=true;check(frame.modelContextModel()==std::optional<uint32_t>(0)&&frame.verifiedModelSourceWithoutGameEntity());check(frame.read(factory->before)->value.numeric.vector[0]==0x3f000000&&factory->before.read()->value.numeric.vector[0]==0x3e800000);inputs.modelContext=other;check(frame.modelContextModel()==std::optional<uint32_t>(0));check(!store.removeAndDelete(id)&&!store.uncacheParameters(id)&&!store.evaluateProxies(id));return true;};
  check(store.evaluateProxies(id,{},&attempt,inputs)&&observed&&attempt.writes.size()==1);factory->hook={};
  // Policy callbacks happen before proxy callbacks; they cannot replace the
  // snapshot of the draw that entered this evaluation call.
@@ -106,11 +110,11 @@ static int benchmark(const char*path){
   auto scene=evaluateLiveSessionSceneCandidate(timeline,tick,512,512).scene;
   for(const auto&model:scene.models){PuppetStore store;auto id=createPuppetMaterial(store,puppetRoot(model.id%2?1:7,0,true),factory);const auto before=storeSnapshot(store,id);MaterialProxyEvaluationInputsCandidate inputs;inputs.modelContext=sessionModelMaterialProxyContextCandidate(timeline.graph(),model);MaterialProxyEvaluationAttemptCandidate attempt;
    const bool evaluated=store.evaluateProxies(id,{},&attempt,inputs);
-   if(inputs.modelContext){gate(evaluated&&attempt.evaluated&&attempt.writes.size()==1&&attempt.writes[0].arguments[0]==0x3f000000,"Bound benchmark mixed frame");++accepted;}
-   else{gate(!evaluated&&!attempt.evaluated&&attempt.writes.empty()&&storeSnapshot(store,id)==before,"Unknown benchmark context rollback");++unknown;}
+   if(inputs.modelContext&&inputs.modelContext->hasRuntimeEntityObservation()){gate(evaluated&&attempt.evaluated&&attempt.writes.size()==1&&attempt.writes[0].arguments[0]==0x3f000000,"Explicit runtime entity observation drives controlled frame");++accepted;}
+   else{gate(!evaluated&&!attempt.evaluated&&attempt.writes.empty()&&storeSnapshot(store,id)==before,"Session-only benchmark context remains unknown and rolls back");++unknown;}
    gate(store.removeAndDelete(id),"Benchmark material cleanup");
   }
  }
- std::cout<<"PASS benchmark_puppet_transaction_frames=3 accepted="<<accepted<<" unknown_refused="<<unknown<<" shader_fixture=controlled actual_asset_materials=NOT_TESTED\n";return 0;
+ std::cout<<"PASS benchmark_puppet_transaction_frames=3 explicit_context_accepted="<<accepted<<" session_context_unknown_refused="<<unknown<<" shader_fixture=controlled actual_asset_materials=NOT_TESTED\n";return 0;
 }
 int main(int argc,char**argv){try{static_assert(sizeof(void*)==8,"Owned independent material-context transactions");if(argc==2&&std::string(argv[1])=="--safety")return safety();if(argc==3&&std::string(argv[1])=="--benchmark")return benchmark(argv[2]);return corpus(argc,argv);}catch(const std::exception&e){failAfter=-1;std::cerr<<e.what()<<'\n';return 1;}}

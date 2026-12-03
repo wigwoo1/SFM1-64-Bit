@@ -26,12 +26,12 @@ static Graph modelGraph(const std::string&name){
 }
 static void safety(){
  unsigned n=0;auto check=[&](bool b){need(b,"Model-context safety");++n;};
- SessionModelProxyContextCandidate unknown;check(!unknown.knownOrdinaryIfmPuppet()&&!unknown.gameEntityPresent().has_value());
- auto g=modelGraph("models/a.mdl");auto c=readSessionModelProxyContextCandidate(g,0);check(c.knownOrdinaryIfmPuppet()&&c.gameEntityPresent()==std::optional<bool>(false)&&c.matches(0,g.elements[0].id,"models/a.mdl"));
+ SessionModelProxyContextCandidate unknown;check(!unknown.knownOrdinaryModelSource()&&!unknown.gameEntityPresent().has_value());
+ auto g=modelGraph("models/a.mdl");auto c=readSessionModelProxyContextCandidate(g,0);check(c.knownOrdinaryModelSource()&&!c.gameEntityPresent().has_value()&&c.matches(0,g.elements[0].id,"models/a.mdl"));
  auto copied=c;std::vector<SessionModelProxyContextCandidate>moved;moved.push_back(std::move(copied));for(int i=0;i<100;++i)moved.emplace_back();check(moved.front().matches(0,g.elements[0].id,"models/a.mdl"));
- auto guid=g.elements[0].id;g.elements[0].attributes[0].values[0].text="models/b.mdl";g.elements[0].id[0]=7;check(!c.matches(0,g.elements[0].id,"models/b.mdl")&&c.matches(0,guid,"models/a.mdl"));g=Graph{};check(c.asset()=="models/a.mdl"&&c.gameEntityPresent()==std::optional<bool>(false));
- auto invalid=[&](Graph v){return !readSessionModelProxyContextCandidate(v,0).gameEntityPresent().has_value();};
- auto fresh=modelGraph("models/a.mdl");check(!readSessionModelProxyContextCandidate(fresh,UINT32_MAX).knownOrdinaryIfmPuppet());
+ auto guid=g.elements[0].id;g.elements[0].attributes[0].values[0].text="models/b.mdl";g.elements[0].id[0]=7;check(!c.matches(0,g.elements[0].id,"models/b.mdl")&&c.matches(0,guid,"models/a.mdl"));g=Graph{};check(c.asset()=="models/a.mdl"&&!c.gameEntityPresent().has_value());
+ auto invalid=[&](Graph v){return !readSessionModelProxyContextCandidate(v,0).knownOrdinaryModelSource();};
+ auto fresh=modelGraph("models/a.mdl");check(!readSessionModelProxyContextCandidate(fresh,UINT32_MAX).knownOrdinaryModelSource());
  for(const std::string name:{std::string(),std::string("?"),std::string("*1"),std::string("*bad"),std::string("a\0b",3)})check(invalid(modelGraph(name)));
  for(unsigned i=0;i<8;++i){auto bad=fresh;switch(i){case 0:bad.elements[0].type=3;break;case 1:bad.elements[0].type=99;break;case 2:bad.elements[0].attributes.clear();break;case 3:bad.elements[0].attributes.push_back(bad.elements[0].attributes[0]);break;case 4:bad.elements[0].attributes[0].type=3;break;case 5:bad.elements[0].attributes[0].values.clear();break;case 6:bad.elements[0].attributes[0].values.push_back(bad.elements[0].attributes[0].values[0]);break;case 7:bad.elements[0].attributes[0].name=99;break;}check(invalid(std::move(bad)));}
  fresh.elements.push_back(fresh.elements[0]);fresh.elements[1].id[1]=1;auto other=readSessionModelProxyContextCandidate(fresh,1);check(!other.matches(0,fresh.elements[0].id,"models/a.mdl")&&other.matches(1,fresh.elements[1].id,"models/a.mdl"));
@@ -43,9 +43,9 @@ static void benchmark(const char*path){
   // The real benchmark includes inline brush instances. Their additional
   // engine lookup is outside the established ordinary-model provenance.
   if(m.placement.asset.front()=='*'||m.placement.asset=="?"){
-   need(!m.proxyContext.knownOrdinaryIfmPuppet()&&!m.proxyContext.gameEntityPresent().has_value(),"Exceptional benchmark source remains unknown");++unknown;
+   need(!m.proxyContext.knownOrdinaryModelSource()&&!m.proxyContext.gameEntityPresent().has_value(),"Exceptional benchmark source remains unknown");++unknown;
    if(frames==0)std::cout<<"unknown_context_model="<<m.id<<" asset="<<m.placement.asset<<'\n';
-  }else need(m.proxyContext.matches(m.id,timeline.graph().elements.at(m.id).id,m.placement.asset)&&m.proxyContext.gameEntityPresent()==std::optional<bool>(false),"Benchmark per-instance source binding");++total;
+  }else need(m.proxyContext.matches(m.id,timeline.graph().elements.at(m.id).id,m.placement.asset)&&!m.proxyContext.gameEntityPresent().has_value(),"Benchmark per-instance source identity without runtime entity claim");++total;
  }++frames;}
  std::cout<<"PASS benchmark_context_frames="<<frames<<" model_snapshots="<<total<<" unknown_snapshots="<<unknown<<" material_evaluation=NOT_RUN visual_parity=UNVERIFIED\n";
 }
@@ -75,9 +75,9 @@ int main(int argc,char**argv){try{
   reinterpret_cast<SetSymbol>(methods[5])(descriptor,i+17);need(word(0x10eb52d4)==i+17,"Original name-associated type-symbol target");
   admitted=!name.empty()&&reinterpret_cast<Compare>(0x10975120)(name.c_str(),"?")!=0&&name[0]!='*';image.verify();
 #else
-  auto g=modelGraph(name);auto c=readSessionModelProxyContextCandidate(g,0);admitted=c.knownOrdinaryIfmPuppet();need(!admitted||c.matches(0,g.elements[0].id,name),"Owned model identity");
+  auto g=modelGraph(name);auto c=readSessionModelProxyContextCandidate(g,0);admitted=c.knownOrdinaryModelSource();need(!admitted||c.matches(0,g.elements[0].id,name),"Owned model identity");
 #endif
-  put(output,i);put(output,admitted);put(output,admitted?1:0);put(output,admitted?0:UINT32_MAX);known+=admitted;
+  put(output,i);put(output,admitted);put(output,0);put(output,UINT32_MAX);known+=admitted;
  }
  need(input.peek()==std::char_traits<char>::eof(),"Query tail");output.flush();need(bool(output),"Output complete");
 #ifdef SFM64_NATIVE_MODEL_CONTEXT

@@ -12,7 +12,7 @@ public:
     bool evaluate(MaterialProxyEvaluationCandidate&frame)override{
         // Confirm the binding belongs to this frame, including reinitialization
         // lifetime. This path intentionally makes no setter or journal entry.
-        return frame.read(result).has_value()&&frame.verifiedPuppetWithoutGameEntity();
+        return frame.read(result).has_value()&&frame.verifiedModelSourceWithoutGameEntity();
     }
 };
 // Separate explicit opt-in. The existing general factory and renderer admission

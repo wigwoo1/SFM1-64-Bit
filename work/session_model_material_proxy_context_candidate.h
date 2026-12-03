@@ -8,6 +8,9 @@ inline std::optional<MaterialModelProxyBindContextCandidate>sessionModelMaterial
     if(model.id>=graph.elements.size())return {};
     const auto&guid=graph.elements[model.id].id;
     const auto current=readSessionModelProxyContextCandidate(graph,model.id);
-    if(!current.matches(model.id,guid,model.placement.asset))return {};
+    if(!current.matches(model.id,guid,model.placement.asset)||
+       !model.proxyContext.matches(model.id,guid,model.placement.asset))return {};
+    // The session model carries source identity only. Runtime entity state
+    // remains unknown unless a draw producer supplies it separately.
     return MaterialModelProxyBindContextCandidate::checked(model.proxyContext,model.id,guid,model.placement.asset);
 }

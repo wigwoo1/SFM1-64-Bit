@@ -25,8 +25,9 @@ struct MaterialProxyEvaluationInputsCandidate {
     // Cached GetVec component count from the SAME shared-variable snapshot.
     // Required only for component-suffixed missing FloatInput bindings.
     std::optional<uint32_t>sharedMissingVariableComponentCount;
-    // Explicit per-draw, identity-checked source. Absence/default is unknown.
-    // No Graph/parser dependency or original renderable pointer crosses here.
+    // Explicit per-draw, identity-checked model source plus optional runtime
+    // entity observation. A session graph alone leaves entity state unknown;
+    // no Graph/parser dependency or original renderable pointer crosses here.
     std::optional<MaterialModelProxyBindContextCandidate>modelContext;
     // Sampled with currentTimeBits for this bind. An absent duration is unknown.
     std::optional<uint32_t>frameDurationBits;
@@ -56,9 +57,9 @@ public:
     std::optional<uint32_t>frameDuration()const noexcept{return inputs.frameDurationBits;}
     std::optional<std::array<uint32_t,4>>sharedMissingVariableCache()const noexcept{return inputs.sharedMissingVariableCacheBits;}
     std::optional<uint32_t>sharedMissingVariableCount()const noexcept{return inputs.sharedMissingVariableComponentCount;}
-    bool verifiedPuppetWithoutGameEntity()const noexcept{return inputs.modelContext&&inputs.modelContext->verifiedPuppetWithoutEntity();}
+    bool verifiedModelSourceWithoutGameEntity()const noexcept{return inputs.modelContext&&inputs.modelContext->verifiedModelSourceWithoutGameEntity();}
     std::optional<uint32_t>modelContextModel()const noexcept{
-        if(!verifiedPuppetWithoutGameEntity())return {};return inputs.modelContext->source().model();
+        if(!verifiedModelSourceWithoutGameEntity())return {};return inputs.modelContext->source().model();
     }
     MaterialProxyEvaluationCandidate(const MaterialProxyEvaluationCandidate&)=delete;
     MaterialProxyEvaluationCandidate&operator=(const MaterialProxyEvaluationCandidate&)=delete;

@@ -43,10 +43,11 @@ inline bool withModelMaterialPrebindDrawCandidate(MaterialObjectStoreCandidate&s
  try{
   if(!observer)return false;const auto instance=model;const auto asset=assetKey;const auto use=observer;const auto textureLookup=textures;
   if(asset!=instance.placement.asset||instance.skin>INT32_MAX||instance.body>INT32_MAX)return false;
-  auto context=sessionModelMaterialProxyContextCandidate(graph,instance);if(!context||!context->verifiedPuppetWithoutEntity())return false;
+  auto context=sessionModelMaterialProxyContextCandidate(graph,instance);if(!context||!context->source().knownOrdinaryModelSource())return false;
   auto validModel=[&](){auto current=sessionModelMaterialProxyContextCandidate(graph,instance);return current&&current->source().matches(instance.id,context->source().guid(),asset)&&sessionModelSkinCandidate(graph,instance.id)==instance.skin&&sessionModelBodyCandidate(graph,instance.id)==instance.body;};
   if(!validModel())return false;
-  if(inputs.modelContext&&!inputs.modelContext->source().matches(instance.id,context->source().guid(),asset))return false;
+  auto bindContext=*context;
+  if(inputs.modelContext){if(!inputs.modelContext->source().matches(instance.id,context->source().guid(),asset))return false;bindContext=*inputs.modelContext;}
   if(geometry.materials.names.size()>32768||bindings.size()!=geometry.materials.names.size()||geometry.bodyModelCounts.size()!=geometry.bodyBases.size()||geometry.bodyModelCounts.size()>4096)return false;
   StudioProxyPrebindInputCandidate input;input.textureCount=uint32_t(geometry.materials.names.size());input.drawSkin=int32_t(instance.skin);input.body=int32_t(instance.body);input.lod=0;
   for(const auto&family:geometry.materials.skins){std::vector<int16_t>row;row.reserve(family.size());for(auto index:family){if(index>INT16_MAX)return false;row.push_back(int16_t(index));}input.skinFamilies.push_back(std::move(row));}
@@ -59,7 +60,7 @@ inline bool withModelMaterialPrebindDrawCandidate(MaterialObjectStoreCandidate&s
   size_t meshes=0;for(const auto&mesh:geometry.meshes){if(mesh.body>=input.bodies.size()||mesh.model>=input.bodies[mesh.body].models.size()||mesh.mesh>=(1u<<20)||mesh.material<0||++meshes>(1u<<20))return false;auto&refs=input.bodies[mesh.body].models[mesh.model].meshSkinReferences;if(refs.size()<=mesh.mesh)refs.resize(size_t(mesh.mesh)+1,-1);if(refs[mesh.mesh]!=-1)return false;refs[mesh.mesh]=mesh.material;}
   for(const auto&body:input.bodies)for(const auto&part:body.models)for(auto reference:part.meshSkinReferences)if(reference<0)return false;
   StudioProxyPrebindPlanCandidate selection;if(!studioProxyPrebindSelectionCandidate(input,selection))return false;
-  std::vector<MaterialObjectStoreCandidate::SessionDrawStep>steps;steps.reserve(selection.visits.size());auto frameInputs=inputs;frameInputs.modelContext=context;
+  std::vector<MaterialObjectStoreCandidate::SessionDrawStep>steps;steps.reserve(selection.visits.size());auto frameInputs=inputs;frameInputs.modelContext=bindContext;
   // A no-proxy material still needs a value snapshot and pending-scope guard.
   // Its empty list executes no proxy, so this is not an invented native OnBind.
   for(const auto&visit:selection.visits)steps.push_back({visit.material,frameInputs});
