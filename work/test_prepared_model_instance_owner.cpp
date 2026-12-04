@@ -1,0 +1,17 @@
+#define DMX_GRAPH_NO_MAIN
+#include "dmx_graph.cpp"
+#include "retained_session_scene_candidate.h"
+#include "gameinfo_mounts_candidate.h"
+#include "session_render_root_candidate.h"
+#include <iostream>
+static void need(bool b,const char*m){if(!b)throw std::runtime_error(m);}
+int main(int argc,char**argv){try{
+ static_assert(sizeof(void*)==8,"x64");need(argc==3,"usage: test SESSION GAMEINFO (read-only)");auto graph=loadGraph(argv[1]);auto root=sessionRenderRootCandidate(graph);auto bytes=readBinaryAssetCandidate(argv[2]);auto content=std::filesystem::path(argv[2]).parent_path();auto mounts=gameinfoMountsCandidate(std::string(bytes.begin(),bytes.end()),content,content.parent_path());
+ std::vector<std::shared_ptr<const PreparedSessionModelInstanceCandidate>>retained;size_t count=0;
+ {RetainedSessionSceneCandidate owner(graph,root,mounts,1,true,true);auto first=owner.sample(50000,64,64);auto repeat=owner.sample(50000,64,64);validatePreparedSessionModelInstancesCandidate(first);count=first.modelInstances.size();need(count>1,"multi-instance benchmark coverage");need(first.modelInstances.size()==first.modelSourceSnapshots.size(),"all source models owned");
+ for(size_t n=0;n<count;++n){auto&model=first.modelInstances[n];need(model->sample()==first.preparationIdentity&&model->source().materialInputGroup==n&&!model->gameEntityPresent().has_value(),"sample/group and unknown entity");need(model->sample()!=repeat.modelInstances[n]->sample(),"repeat sample cannot reuse prior model instance");}
+ need(first.upload.indices==repeat.upload.indices&&first.materialAlpha==repeat.materialAlpha&&first.camera.rows==repeat.camera.rows&&first.upload.vertices.size()==repeat.upload.vertices.size(),"render addressing unchanged");for(size_t n=0;n<first.upload.vertices.size();++n)need(!std::memcmp(&first.upload.vertices[n],&repeat.upload.vertices[n],sizeof(SceneGpuVertexCandidate)),"repeat vertices unchanged");
+ auto corrupt=first;corrupt.modelInstances[0]=repeat.modelInstances[0];bool rejected=false;try{validatePreparedSessionModelInstancesCandidate(corrupt);}catch(const std::runtime_error&){rejected=true;}need(rejected,"cross-sample instance rejected");corrupt=first;corrupt.modelSourceSnapshots[0].asset="wrong";rejected=false;try{validatePreparedSessionModelInstancesCandidate(corrupt);}catch(const std::runtime_error&){rejected=true;}need(rejected,"mutated source rejected");corrupt=first;corrupt.modelSourceSnapshots[0].materialInputGroup=SIZE_MAX;rejected=false;try{validatePreparedSessionModelInstancesCandidate(corrupt);}catch(const std::runtime_error&){rejected=true;}need(rejected,"wrong group rejected");
+ retained=first.modelInstances;owner.replaceSession(graph,root);need(!owner.ownsPreparationIdentity(retained[0]->sample()),"old instance rejected by new generation");auto next=owner.sample(50000,64,64);need(owner.ownsPreparationIdentity(next.modelInstances[0]->sample()),"replacement produces new current model instances");}
+ for(auto&model:retained)need(model&&model->sample()&&!model->source().asset.empty()&&!model->gameEntityPresent().has_value(),"owned model metadata survives retained scene destruction");std::cout<<"PASS model_instances="<<count<<" per_sample_ownership=1 cross_sample_rejected=1 source_group_mutation_rejected=1 replacement_generation=1 survives_owner_destruction=1 repeat_geometry_exact=1 entity_observation=UNKNOWN pixel_parity=UNVERIFIED\n";return 0;
+ }catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

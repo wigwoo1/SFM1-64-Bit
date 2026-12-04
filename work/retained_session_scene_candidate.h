@@ -41,6 +41,10 @@ struct RetainedShutterScheduleCandidate {
 };
 class RetainedSessionSceneCandidate {
  RetainedShotTimelineCandidate timeline_;
+ std::shared_ptr<const ScenePreparationGenerationCandidate> generation_{new ScenePreparationGenerationCandidate};
+ std::shared_ptr<const ScenePreparationSampleCandidate> sampleIdentity(int32_t output,int32_t sample)const{
+  return std::shared_ptr<const ScenePreparationSampleCandidate>(new ScenePreparationSampleCandidate(generation_,output,sample));
+ }
  std::vector<std::filesystem::path>mounts_;
  std::unique_ptr<const SourceParticleCatalogCandidate> particleCatalog_;
  std::optional<SourceParticleRandomTableCandidate> particleRandomTable_;
@@ -310,12 +314,14 @@ public:
  // Caller must finish any outstanding sample before replacing the session.
  void replaceSession(Graph graph,uint32_t root){
   static_assert(std::is_nothrow_move_assignable<RetainedShotTimelineCandidate>::value,"timeline commit must not throw");
-  RetainedShotTimelineCandidate next(std::move(graph),root);timeline_=std::move(next);
+  auto generation=std::shared_ptr<const ScenePreparationGenerationCandidate>(new ScenePreparationGenerationCandidate);
+  RetainedShotTimelineCandidate next(std::move(graph),root);timeline_=std::move(next);generation_.swap(generation);
   particleKeys_.clear();
   particleEmissionKeys_.clear();
   particlePointBindings_.reset();
   particleKeysShot_=UINT32_MAX;
  }
+ bool ownsPreparationIdentity(const std::shared_ptr<const ScenePreparationSampleCandidate>&sample)const noexcept{return sample&&sample->generation()==generation_;}
  RetainedShutterScheduleCandidate shutterSchedule(int32_t outputTick,uint32_t explicitCount,
      const std::vector<SessionCameraSamplePointsCandidate>& suppliedPoints){
   if(timeline_.classifyFrame(outputTick).state!=FilmTimelineStateCandidate::SceneClip)return {};
@@ -491,6 +497,10 @@ private:
    result.hdr2=SceneHdr2PreparedFrameCandidate::prepare(result,hdr2Profile_);
    if(result.sessionExposure){const auto& exposure=*result.sessionExposure;std::cout<<"session_camera_exposure=1 tick="<<tick<<" camera="<<exposure.camera<<" session_scale="<<exposure.sessionScale<<" camera_scale="<<exposure.cameraScale<<" product="<<exposure.product<<" scope=admitted_lightmaps_and_model_lightwarp\n";}
   }
+  result.preparationIdentity=sampleIdentity(outputTick,tick);
+  result.modelInstances.reserve(result.modelSourceSnapshots.size());
+  for(const auto&source:result.modelSourceSnapshots)result.modelInstances.push_back(std::shared_ptr<const PreparedSessionModelInstanceCandidate>(new PreparedSessionModelInstanceCandidate(result.preparationIdentity,source)));
+  validatePreparedSessionModelInstancesCandidate(result);
   return result;}
 public:
  size_t assetCount()const{return assets_.size();}size_t materialCount()const{return materials_.size();}size_t materialHits()const{return materials_.hits();}
@@ -499,7 +509,7 @@ public:
  PreparedSessionSceneCandidate sampleTimeline(int32_t tick,uint32_t width,uint32_t height,FilmTimelineStateCandidate&state){
   if(!width||!height)throw std::runtime_error("timeline dimensions must be positive");auto selection=timeline_.classifyFrame(tick);state=selection.state;
   if(state==FilmTimelineStateCandidate::SceneClip)return samplePlayback(tick,width,height);
-  PreparedSessionSceneCandidate blank{};blank.outputWidth=width;blank.outputHeight=height;blank.packedFrameRate=sessionFrameRateCandidate(timeline_.savedGraph(),timeline_.renderRoot(),false);if(hdr2Profile_)blank.hdr2=SceneHdr2PreparedFrameCandidate::prepare(blank,hdr2Profile_);return blank;
+  PreparedSessionSceneCandidate blank{};blank.outputWidth=width;blank.outputHeight=height;blank.packedFrameRate=sessionFrameRateCandidate(timeline_.savedGraph(),timeline_.renderRoot(),false);if(hdr2Profile_)blank.hdr2=SceneHdr2PreparedFrameCandidate::prepare(blank,hdr2Profile_);blank.preparationIdentity=sampleIdentity(tick,tick);return blank;
  }
  PreparedSessionSceneCandidate sampleMovie(int32_t tick){auto dimensions=sessionMovieDimensionsCandidate(timeline_.savedGraph(),timeline_.renderRoot());return samplePlayback(tick,dimensions.width,dimensions.height);}
  PreparedSessionSceneCandidate sampleTimelineOutput(int32_t tick,uint32_t width,uint32_t height,bool movie=false){if(movie){auto dimensions=sessionMovieDimensionsCandidate(timeline_.savedGraph(),timeline_.renderRoot());width=dimensions.width;height=dimensions.height;}FilmTimelineStateCandidate state;auto result=sampleTimeline(tick,width,height,state);std::cout<<"timeline_frame_state="<<int(state)<<" tick="<<tick<<" native_blank_policy=unverified\n";return result;}

@@ -1228,3 +1228,28 @@ The experimental x64 ZIP and its 18 previous compiler warnings are retained; no
 editor rebuild or new runtime/rendering test was performed. Original binaries,
 instruction arrays, game assets, sessions, disassembly, private fixtures and local
 evidence remain excluded. Full application compatibility remains incomplete.
+
+### Retained model/material ownership and GPU retirement (2026-12-04)
+
+Prepared scenes now carry explicit session-generation and sample identities and
+owned model provenance. The renderer validates those associations. GPU material
+retirement waits for completed submissions and releases dependent descriptors
+before images. Recorded focused CPU failure tests and real-device triangle
+readbacks exercise these boundaries; they do not establish full editor rendering
+parity or total GPU memory behavior. Vulkan validation layers were unavailable
+in the recorded triangle test.
+
+Separate owned material/model capture candidates retain ordered proxy results,
+typed texture references and model/sample ownership after callback/store lifetime.
+Their recorded tests include allocation-failure rollback and cross-sample/generation
+rejection. Material definitions and selection geometry in the composed test are
+authored fixtures, not evaluated benchmark materials. These CPU packets are not
+yet converted into editor shader inputs. Runtime entity presence remains unknown;
+injected entity observations are refused. Complete native SFM compatibility is
+still incomplete.
+
+Publication freshly rebuilt the complete AMD64 PE32+ editor using the existing
+build script: 18 compiler warnings, zero errors. Its owned shader package was
+validated; interactive startup, rendering and original SFM pixel comparisons were
+not rerun in this publication. Original binaries/assets/sessions, native instruction
+arrays, private receipts and local metadata remain excluded.

@@ -34,6 +34,7 @@ struct Image {
 };
 
 class CopyFixture {
+    friend struct RetirementDrawFixtureCandidate;
     HMODULE library_ = nullptr;
     VkInstance instance_ = VK_NULL_HANDLE;
     VkDebugUtilsMessengerEXT messenger_ = VK_NULL_HANDLE;

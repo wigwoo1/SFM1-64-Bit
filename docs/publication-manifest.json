@@ -26,24 +26,24 @@
       "size": 508
     },
     "docs/build-status.json": {
-      "sha256": "0096b59db442a1359e05002284a8eef9796474155e78262f6fe3927799329105",
-      "size": 68446
+      "sha256": "20710723f955f5e60307b57abf65570b367b681464056a8e44e84bc2927cc236",
+      "size": 68811
     },
     "docs/publication-policy.json": {
       "sha256": "594b2398e95486e2c4db597cd7b9f2838a893c3c1e53aae7991c58ee1ba9862f",
       "size": 4665
     },
     "docs/sync-status.json": {
-      "sha256": "576a0a9f5719c268848bb328f386c17e2e03860691c7b70554d4002c7446e768",
-      "size": 451
+      "sha256": "12df49d232f3a3488132e06ed053fe9989a1de2ff75b610b183edebec9b1fce2",
+      "size": 165
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
-      "sha256": "03cf2b332fa76921443cd6675f24721f2affae4547e7a1c7ff1c90543accbfad",
-      "size": 1351029
+      "sha256": "6030e1d02fc18da45f85209bc8b297dd29d972b6e066dc0b66276b8fe4295c78",
+      "size": 1356977
     },
     "publication/README.md": {
-      "sha256": "e10589af92c9e17e964f3182efcc9d229c795ca18eed2c86431f8c03ecbe23a5",
-      "size": 120799
+      "sha256": "19acb9ad0d07bf5435b7fbb7cb5919afaf7a289f3d93ff684d94ee426f40e7db",
+      "size": 122349
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -12129,6 +12129,10 @@
       "sha256": "e73b985a8cfa929649e3429ef7432159390663a7fe967d5ccfb1316c29335d20",
       "size": 34482
     },
+    "work/material_owned_session_draw_candidate.h": {
+      "sha256": "ed3edc0b8a7f252850be95b71a400468f04193eda612000be508c6fb507ccf91",
+      "size": 2332
+    },
     "work/material_parameter_backup_candidate.h": {
       "sha256": "2c638c6ed018db329428b7c7dff0999ebe740356a63249b18ec6c55531acb474",
       "size": 5909
@@ -13149,6 +13153,10 @@
       "sha256": "13ef5ecd244761ab18c105b250a0a8fcd8aaaddd27788ce9627bc02526423adf",
       "size": 2646
     },
+    "work/owned_model_material_prebind_candidate.h": {
+      "sha256": "fb4194dc181429122db6e818af27df4e3c7dea125f1fe3ddb11e367f66dc809b",
+      "size": 2863
+    },
     "work/owned_scalar_float_undo_journal.h": {
       "sha256": "f8050e898a3e38c47fb4e6d7ac2e2313bc181ee9e2348c57b6561801b2fe0e12",
       "size": 1658
@@ -13969,9 +13977,13 @@
       "sha256": "24f6ea9501db1603457563a9cba11f7127222ffec292876130cdde177d3837d2",
       "size": 18673
     },
+    "work/prepared_session_model_instance_candidate.h": {
+      "sha256": "60397bd47f60649486b0d041f6e5c10b468dae86e0141b65be7f26e65c2ec006",
+      "size": 898
+    },
     "work/prepared_session_scene_candidate.h": {
-      "sha256": "f02f42b77b09c1608d9ddc3c5c5b621c15c9808c5d19b73b57aa55d9b63c6be2",
-      "size": 6192
+      "sha256": "2819509ef9f84cb59238a2ef9df586a09bc394b436e059d51b999d682d3bb880",
+      "size": 8279
     },
     "work/preserve_flex_scan_reference.py": {
       "sha256": "1eeffd5f7a7a91cc23f6f68c863a9fe41282864b924238f042b87f91272505d4",
@@ -14712,6 +14724,14 @@
     "work/probe_generic_shader_initializers.cpp": {
       "sha256": "30350c7800829a5d78b76f5c82b138c9ac91037959518664bda8bd829cbcc0a1",
       "size": 5765
+    },
+    "work/probe_gpu_material_retirement_device.cpp": {
+      "sha256": "b519d70574f01c0c51625153d11d1add5578f07a63ae9a1f57ea539cd4dbb8cd",
+      "size": 5466
+    },
+    "work/probe_gpu_material_retirement_draw.cpp": {
+      "sha256": "2c086ca1b9e7c72dc28c265fdecda0d2810e96f704ec39ff7fb6df85c27578ee",
+      "size": 5724
     },
     "work/probe_ifm_animated_bounds.cpp": {
       "sha256": "b451217d66912e50cf1a515404e756b95a2661be2cc5b98035ffd4dca3019aa6",
@@ -16986,8 +17006,8 @@
       "size": 10074
     },
     "work/probe_viewport_copy_vulkan_x64.cpp": {
-      "sha256": "07c084be653a478d51f99c7b966cfe5cad262f3787570c5d22fe104dc38d7a95",
-      "size": 34098
+      "sha256": "e820dafe1021151935869cccd5e7bd3f5cb57dbc248014fefcd15f7052d9b38a",
+      "size": 34148
     },
     "work/probe_viewport_output_blending_x64.cpp": {
       "sha256": "b800710d58e84ebba89acfbc8c0ec6ceb0e7fb7a3eadbf14196011e38b65264d",
@@ -19950,12 +19970,12 @@
       "size": 1571
     },
     "work/retained_scene_material_gpu_cache_candidate.h": {
-      "sha256": "5f91ffab099e4d2c7516bd12fece1071fa2790bb23963c9f0d129086a5a63296",
-      "size": 3065
+      "sha256": "8d68b18541c801229d2b1849dc3d7f6aca2d33d9602effc70f72e8ea37f18416",
+      "size": 4114
     },
     "work/retained_session_scene_candidate.h": {
-      "sha256": "137646b15e4f21fb68823843bec45d21614285026e7dc06fb301decb1c6448ea",
-      "size": 35158
+      "sha256": "8c559b218455cd8aab6033f91e6fcf982c9cdf505672b44963fe7e3873f8ee06",
+      "size": 36300
     },
     "work/retained_shader_constants_candidate.h": {
       "sha256": "70e1899f36e039715b62e09133a5f65b665e62f898e4460c050968c5f8663912",
@@ -20237,6 +20257,10 @@
       "sha256": "b409e5d3a16360d8b78efdd02a546d6f3b25123040a20ca6b0e24407dec0b7cd",
       "size": 3380
     },
+    "work/scene_preparation_identity_candidate.h": {
+      "sha256": "152d36f9d908dff47190cd4fdd2f1d1f06d7296128b95820a0e019dcac45d960",
+      "size": 903
+    },
     "work/scene_projected_light_inputs_candidate.h": {
       "sha256": "db10274779955b2023f4ef58e05c5793f818b7ce15219e2eee2c3435f993db31",
       "size": 2946
@@ -20468,6 +20492,10 @@
     "work/session_model_skin_candidate.h": {
       "sha256": "a1c77e4c506989b018b524184383a8016473a1336dfcc722add3984dc59d27ca",
       "size": 485
+    },
+    "work/session_model_source_snapshot_candidate.h": {
+      "sha256": "b1f75df528445cd163b43d3888c871283cca11221da6cac4e9f5f1f689ce39be",
+      "size": 2561
     },
     "work/session_model_visibility_candidate.h": {
       "sha256": "fce290bd9374afd54e2a91e46d662a3e6da8a29047c1a43092c44ae6a67b1697",
@@ -24469,6 +24497,10 @@
       "sha256": "8a339eb9ba3d00034cb0af9cfaff862572979c4efe640d243c1198dea206c8dc",
       "size": 4163
     },
+    "work/test_gpu_material_retirement.cpp": {
+      "sha256": "47ffbe61a013002cd3c899df10050aa451246e7334613e4ad7565123843dfb44",
+      "size": 2477
+    },
     "work/test_graph_attribute_access.cpp": {
       "sha256": "d30ba52ae44e66d9b38a7d099eb5ed49a285106d276d3e16bc7d364ba6a926ca",
       "size": 1532
@@ -24900,6 +24932,10 @@
     "work/test_material_missing_root_fallback.cpp": {
       "sha256": "06cae5aae30ab37ce3d58bede7bab30aea54972de758770a8c5ca87c1a35d2f9",
       "size": 3265
+    },
+    "work/test_material_owned_session_draw.cpp": {
+      "sha256": "241d36783072dcb2b9bd607ff0691f8d3eda996acfe17017717e3dd826da8806",
+      "size": 8072
     },
     "work/test_material_parameter_backup.cpp": {
       "sha256": "a10080dfec2fc59b1bccac9a3dbae309297e466c6d45e6e659a87df3231c495b",
@@ -25921,6 +25957,10 @@
       "sha256": "0f537ab73662f1feb5649a28ad82ea3ca9e89767660e4ba579144fc189747ab7",
       "size": 2678
     },
+    "work/test_owned_model_material_prebind.cpp": {
+      "sha256": "4ea72937389aa8bcd527a21a7c98aa965597b5f1251e95d50cadc53111511b53",
+      "size": 6711
+    },
     "work/test_owned_quaternion_undo_x64.cpp": {
       "sha256": "f23bbd10211fa1f09cf2f676ab57f63da3c5e2f8568027a74cc88690f35cf7d1",
       "size": 2032
@@ -26185,9 +26225,17 @@
       "sha256": "19d3344f8c3cad5c323d3c0863306a570c68bc68e74890803e544fa6775af7c7",
       "size": 1876
     },
+    "work/test_preparation_identity_allocation.cpp": {
+      "sha256": "73fa51837f5f3e05f7fb10e61a1e409cf8b705a8941e5a567ac4b43981c51b16",
+      "size": 3390
+    },
     "work/test_prepared_binding_revision_x64.cpp": {
       "sha256": "d0d3828b1066b04ce6f95176f97395f50e41a8f78e81851c76587df948394b03",
       "size": 3849
+    },
+    "work/test_prepared_model_instance_owner.cpp": {
+      "sha256": "6f1396b1bfed74c839458bb113e31a1c2d08922d38a96a182cb76d0f9430ae6d",
+      "size": 3468
     },
     "work/test_prepared_timeline_flex_x64.cpp": {
       "sha256": "db01a8717f2822074c3920640d4ce8a72059e08f30b2eb77863be7f83a9c71d6",
@@ -26645,6 +26693,10 @@
       "sha256": "be95f7882c578b803db21bcd4dda6fa141cc4f586113fb2d63e6866d234ae2d7",
       "size": 8297
     },
+    "work/test_retained_preparation_identity.cpp": {
+      "sha256": "be7d10c8252104bd1e0bda2a0b1b3f993ce35b0d7f6ad898ca37de963d6488b2",
+      "size": 4605
+    },
     "work/test_retained_preparation_worker.cpp": {
       "sha256": "8d8a1470106b642791c2f5a22b98ab09c4fcd61052dd7d108ebf7a6d803cacdc",
       "size": 1668
@@ -26876,6 +26928,10 @@
     "work/test_session_material_overrides.cpp": {
       "sha256": "d49033f52ee31c208edbe84c08e85bb4632a49ce57eca96b12dc599add352ee2",
       "size": 5494
+    },
+    "work/test_session_model_source_snapshots.cpp": {
+      "sha256": "8162f17b0287fc7d4337023b1c6967e9a5afc4bd20b1e4c15a4c4b6a155973c9",
+      "size": 13498
     },
     "work/test_session_movie_dimensions.cpp": {
       "sha256": "034388890d6736c63eda1a1eb6ac6cac3f515fac5d67b6d148e6ad722f2f1b82",
@@ -32006,8 +32062,8 @@
       "size": 20235
     },
     "work/vulkan_model_draw_candidate.h": {
-      "sha256": "3ee36314a7ed949c3f9b4bfa5c9c0f63cd14a08ff073b5720a151e54821b7128",
-      "size": 147479
+      "sha256": "8a375685aa22ee82253b47bd994c189b89b6cf3cfa6ac0c1df32b0b1bb289450",
+      "size": 148131
     },
     "work/vulkan_model_swapchain_probe_candidate.h": {
       "sha256": "32e38492b5df57f245dba3da1158cf5c3e644b3317becd85346157229fc7bd1e",
