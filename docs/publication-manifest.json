@@ -34,7 +34,7 @@
       "size": 4665
     },
     "docs/sync-status.json": {
-      "sha256": "12df49d232f3a3488132e06ed053fe9989a1de2ff75b610b183edebec9b1fce2",
+      "sha256": "3012432984618fdc8ceaa7a3a29ab7edb404514f0f1413389ffe9f3e04d82719",
       "size": 165
     },
     "downloads/sfm64-experimental-windows-x64.zip": {
@@ -42,8 +42,8 @@
       "size": 1356977
     },
     "publication/README.md": {
-      "sha256": "19acb9ad0d07bf5435b7fbb7cb5919afaf7a289f3d93ff684d94ee426f40e7db",
-      "size": 122349
+      "sha256": "3569b1f035291e50e11de95b3c972e73cb2798735e8f8dc189008664b9fc6312",
+      "size": 123754
     },
     "publication/editor_runtime_package.py": {
       "sha256": "52fe1d89907b56d93e0d3626aee9d404c14d837b208f08638a0ccb49870809b8",
@@ -12477,6 +12477,10 @@
       "sha256": "74fcf876ece4f84d28e73c5d57202554818386de2242c46015433629505d1eae",
       "size": 7467
     },
+    "work/model_material_mesh_visits_candidate.h": {
+      "sha256": "5025561ab317c817546f5d73cc7210dc4c81146d38aa4a9da110641c506bcd63",
+      "size": 3241
+    },
     "work/model_material_metadata.h": {
       "sha256": "72f1f3bfcb807279532835a45eb0f6841b2838478fbd9c588db7b3ca6151cc9b",
       "size": 2462
@@ -13154,8 +13158,12 @@
       "size": 2646
     },
     "work/owned_model_material_prebind_candidate.h": {
-      "sha256": "fb4194dc181429122db6e818af27df4e3c7dea125f1fe3ddb11e367f66dc809b",
-      "size": 2863
+      "sha256": "8a320cd0979ef51c3bf450d916db99648e1d8da8169c6b1be81f21ea4e44ac94",
+      "size": 3107
+    },
+    "work/owned_model_material_render_inputs_candidate.h": {
+      "sha256": "d685a3a9ea37eeeb12ae88d21ff5c8e42f3901248bc20fbdff2588c008c59d8f",
+      "size": 6671
     },
     "work/owned_scalar_float_undo_journal.h": {
       "sha256": "f8050e898a3e38c47fb4e6d7ac2e2313bc181ee9e2348c57b6561801b2fe0e12",
@@ -16048,6 +16056,10 @@
     "work/probe_owned_hull_asset_bounds.cpp": {
       "sha256": "a8efd79f394e531f26f99973774b3f3a56e3e709fb2575033a4bf2eedd437aca",
       "size": 4088
+    },
+    "work/probe_owned_model_material_render_gpu.cpp": {
+      "sha256": "41f5041d4b34b882de267872fd9eaf6b30f3d9d1a7112c1e8820141b16757eaf",
+      "size": 8084
     },
     "work/probe_owned_phy_compact_geometry.cpp": {
       "sha256": "2a29f0ee70baf78ba4cf4d369aeb0bce53f278892157cfba06474d483611d893",
@@ -25960,6 +25972,10 @@
     "work/test_owned_model_material_prebind.cpp": {
       "sha256": "4ea72937389aa8bcd527a21a7c98aa965597b5f1251e95d50cadc53111511b53",
       "size": 6711
+    },
+    "work/test_owned_model_material_render_inputs.cpp": {
+      "sha256": "9d27717a79aaee49713d20fb057f3cdfe153e19e8285ff7d3b7c646f653b3382",
+      "size": 8844
     },
     "work/test_owned_quaternion_undo_x64.cpp": {
       "sha256": "f23bbd10211fa1f09cf2f676ab57f63da3c5e2f8568027a74cc88690f35cf7d1",

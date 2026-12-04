@@ -1253,3 +1253,25 @@ build script: 18 compiler warnings, zero errors. Its owned shader package was
 validated; interactive startup, rendering and original SFM pixel comparisons were
 not rerun in this publication. Original binaries/assets/sessions, native instruction
 arrays, private receipts and local metadata remain excluded.
+
+### Evaluated material conversion work in progress (2026-12-04)
+
+New separate candidates capture decoded mesh-to-visit associations and convert a
+restricted white-modulation UnlitGeneric packet into owned renderer inputs.
+Different texture-index visits retain separate output material slots even when
+resource names alias. Alpha, affine UV matrices and explicit texture frames are
+projected; unsupported fields and shader routes refuse conversion. These sources
+are experimental and are not enabled in the editor.
+
+Verification of the current revision is unfinished. Local CPU and capture-regression
+executables were compiled, but their updated runtime checks have not been accepted.
+The new composed GPU probe failed compilation with missing graph-helper declarations
+(for example namedAttribute and hierarchySingleReference); there is no successful
+GPU executable/readback for this candidate. PASS strings in test source describe
+intended assertions, not completed verification. Feature work remains paused.
+
+All editor source dependencies still match the previously published build.
+The experimental editor ZIP is retained byte for byte; no complete-editor rebuild
+or runtime test was required or performed for this source-only publication.
+Its previously recorded 18 compiler warnings remain. Original assets, sessions,
+binaries, instruction arrays, private logs and local metadata remain excluded.

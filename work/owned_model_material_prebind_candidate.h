@@ -2,9 +2,11 @@
 #include "model_material_prebind_draw_candidate.h"
 #include "material_owned_session_draw_candidate.h"
 #include "retained_session_scene_candidate.h"
+#include "model_material_mesh_visits_candidate.h"
 struct OwnedModelMaterialPrebindCandidate {
  std::shared_ptr<const PreparedSessionModelInstanceCandidate>instance;
  StudioProxyPrebindPlanCandidate selection;
+ ModelMaterialMeshVisitsCandidate meshes;
  MaterialOwnedSessionDrawCandidate draw;
  // Explicit caller inputs; absent modelContext inherits the checked source
  // context from instance in the prebind adapter, never an entity observation.
@@ -28,8 +30,9 @@ inline std::optional<OwnedModelMaterialPrebindCandidate>captureOwnedModelMateria
   };
   if(!valid())return {};
   OwnedModelMaterialPrebindCandidate staged;staged.instance=instance;staged.inputs=inputs;
+  staged.meshes=modelMaterialMeshVisitsCandidate(geometry,model.skin,model.body);
   const bool ok=withModelMaterialPrebindDrawCandidate(store,graph,model,model.placement.asset,geometry,bindings,overrides,staged.inputs,[&](const auto&view){
-   if(!valid())return false;staged.selection=view.selection;staged.draw=copyMaterialOwnedSessionDrawViewCandidate(view.draw);return valid();
+   if(!valid()||!modelMaterialMeshVisitsMatchCandidate(staged.meshes,view.selection))return false;staged.selection=view.selection;staged.draw=copyMaterialOwnedSessionDrawViewCandidate(view.draw);return valid();
   },phase,permit,textures);
   if(!ok)return {};
   return std::optional<OwnedModelMaterialPrebindCandidate>{std::move(staged)};
